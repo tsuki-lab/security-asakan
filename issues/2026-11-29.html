@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 11/29（日）</title>
+<meta name="description">レンタルサーバー「ロリポップ！」の運営会社に不正アクセスがあり、約52万件の顧客情報と一部のパスワードが流出。パスワード管理アプリ pCloud Pass にも攻撃。開発者向けには平文パスワードの教訓、npm の emailjs・Python の apprise の修正、eMudhra の Apple の期限（11/30）。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>11月29日（日）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：同じパスワードをいくつものサービスで使い回していないか、今日いちど見直しましょう。1か所から漏れると、使い回した所すべてが危なくなります。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>レンタルサーバー「ロリポップ！」から約52万件の顧客情報、一部はパスワードも</h2>
+  <p class="lede">ホームページを置くためのサービス「ロリポップ！」を運営する GMOペパボが、社内のシステムへの不正アクセスで、利用者 516,564件分の名前・メールアドレスなどが流出したと発表しました。</p>
+  <p>流出したのは名前・郵便番号・都道府県・メールアドレス・生年月日（一部の人）で、クレジットカードと銀行口座の情報は含まれていません。ただ、一部の人はサイトのファイルを置くためのパスワードや、ページに鍵をかける「Basic 認証」の ID とパスワード（約10万件）も、暗号にせずそのままの形で保存されていて流出しました。会社はこれらのパスワードをすでに使えなくし、対象の人にメールで知らせています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>ロリポップ！を使っている人は、会社からのお知らせメールを確認し、管理画面からパスワードを設定し直す（メールのリンクではなく、ブックマークや公式サイトから入る）</li>
+      <li>流出したパスワードを他のサービスでも使っていたら、そちらも変える</li>
+      <li>「ロリポップ！」を名乗るメール・SMS・電話でパスワードやカード番号を聞かれても答えない（会社は聞かないとしています）</li>
+    </ul>
+  </div>
+  <p class="words"><b>Basic 認証</b>：ページを開くときに ID とパスワードを入れさせる、簡単な鍵のしくみ。作りかけのサイトや管理用のページによく使われる。</p>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>パスワード管理アプリ「pCloud Pass」に攻撃、11月で3件目</h2>
+  <p class="lede">スイスのクラウドストレージ会社 pCloud のパスワード管理アプリ「pCloud Pass」が攻撃を受け、一部の利用者のメールアドレスが漏れ、勝手にログインしようとする動きがありました。</p>
+  <p>利用者からは「二段階認証をオンにしていたのに、知らない端末からログインしたという通知が来た」との報告が出ています。会社は、保存したパスワードはマスターパスワードで暗号化されていて無事だとしていますが、何件か・どうやって入られたかはまだ説明していません。パスワード管理サービスへの攻撃は、今月 1Password などに続いて3件目です。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>pCloud Pass を使っていて、覚えのないログインの通知が来ていたら、アプリからマスターパスワードを変える</li>
+      <li>どのパスワード管理アプリでも、マスターパスワードや復旧用の言葉をメール・電話・チャットで聞かれたら答えない（本物の会社は聞かない）</li>
+    </ul>
+  </div>
+  <p class="words"><b>マスターパスワード</b>：パスワード管理アプリ全体を開くための、ひとつだけの親のパスワード。これだけは誰にも教えない。</p>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。週末のため新しい修正・悪用の報告は少なめです。</p>
+
+  <h3>1. GMOペパボ（ロリポップ！）：データ分析基盤から 516,564件、平文のパスワードを含む</h3>
+  <ul>
+    <li>11/24 にデータ分析基盤の監査ログで不審なダウンロードを検知し、使われた認証情報を無効化。11/25 にパスワードを強制リセット、11/27 に公表。認証情報の入手経路・侵入の開始時期は非公表。</li>
+    <li>対象：ロリポップ！レンタルサーバー・デプロイナウ・AIホームページ・AIエージェントクラウド。ヘテムル・ムームードメインなどは調査中。</li>
+    <li>平文で保存されていた：同社が仮設定した FTP・WebDAV パスワード 8,322件、ムームードメイン経由の初期ログインパスワード 4,170件、顧客が設定した Basic 認証の ID・パスワード 105,608件（無効化済み。申込後に変更した FTP 等は対象外）。サーバー上のサイトのファイル・メールへの影響は調査中。</li>
+    <li>やること：Basic 認証で守っていたステージング・管理画面は新しい ID・パスワードを決め、その間のアクセスログを確認。同じ値を他の環境・CI の設定に使っていれば交換。FTP をまだ使っているなら SFTP / SSH 鍵へ。</li>
+    <li>教訓：分析基盤やデータウェアハウスに本番の秘密情報（平文のパスワード・トークン）を流さない。分析用のコピーには監査ログと最小権限を。</li>
+  </ul>
+
+  <h3>2. npm <code>emailjs</code> 5.0.4・Python <code>apprise</code> 1.12.0（cve.now の新着から）</h3>
+  <ul>
+    <li><code>emailjs</code> 3.2.0〜5.0.3：addressparser のトークン分割の欠陥で宛先を差し込まれる（CVE-2026-138293、CVSS 8.3）。ユーザーの入力を宛先に使うフォーム（自動返信など）は <code>5.0.4</code> 以上へ。</li>
+    <li><code>apprise</code> 1.12.0 未満：<code>mailtos://</code> の SMTP で TLS 証明書を検証しない（CVE-2026-138256、CVSS 8.3）。通知の SMTP 認証情報を中間者に取られるおそれ。<code>1.12.0</code> 以上へ。</li>
+    <li>どちらも悪用の報告はない。修正版は cve.now の記載によるもので、公式の advisory は確かめていない。</li>
+  </ul>
+
+  <h3>3. pCloud Pass：メールアドレスの露出と不正なログインの試み</h3>
+  <ul>
+    <li>2FA を有効にしたアカウントにも、pCloud のルクセンブルクの基盤の IP から「pd」という端末のサインインの通知。ログインの成否・暗号化された保管庫の持ち出しの有無は不明。経路・期間は非公表。</li>
+    <li>11 月のパスワード管理の侵害は mSecure・1Password に続き3件目。社内で使っているなら、ベンダーの告知と管理コンソールの端末一覧を確認。</li>
+  </ul>
+
+  <h3>4. 続いている話</h3>
+  <ul>
+    <li>eMudhra：Apple は 11/30 に既存の <code>emSign Root CA - G1</code> の証明書の信頼も終える（eMudhra の告知と二次情報による。Apple のサポート記事 149555 には日付の記載なし）。発行元に emSign / eMudhra / <code>InCommon … G2C</code> がある証明書は今日中に取り直す。</li>
+    <li>Cacti 1.2.31「4HTTP2SHELL」：今朝の時点でも CVE・修正版なし。ゲストの無効化と Web 画面への到達の制限を続ける。</li>
+    <li>Ruby「Ruby2Shell」CVE-2026-132825：実証コードの公開・悪用は今朝の時点で確かめられない。<code>4.0.10</code> / <code>3.4.13</code> / <code>3.3.14</code> へ上げてアプリサーバーを再起動。</li>
+    <li>Drupal SA-CORE-2026-019（CVE-2026-136716、悪用あり）：<code>11.4.14</code> / <code>11.3.23</code> / <code>10.6.23</code>。前回の更新を当てたサイトも、インストールの完了と侵害の有無を確認。</li>
+    <li>CISA KEV 11/25 の10件（Mitel MiCollab・Xen Orchestra・Juniper Session Smart・Danfoss）は 11/28 の期限を過ぎた。11/26 以降の追加は検索で見つからない。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://pepabo.com/news/information/202611271430/">当社サービスに対する不正アクセスによるお客様情報の漏えいについて（GMOペパボ）</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/11/28/110735">GMOペパボへの不正アクセスについてまとめてみた（piyolog）</a></li>
+    <li><a href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html">pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts（The Hacker News）</a></li>
+    <li><a href="https://cve.now/cves">cve.now</a> ／ <a href="https://support.apple.com/en-us/149555">About the compromised eMudhra intermediate CAs（Apple）</a> ／ <a href="https://www.jpcert.or.jp/">JPCERT/CC</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
