@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/1（火）</title>
+<meta name="description">大丸松坂屋の通販でアドレス帳約88万件が流出、六花亭の通販では支払い画面が書き換えられカード情報が盗まれた。開発者向けには Erlang/OTP の TLS の欠陥、npm の cross-spawn、RabbitMQ、RealVNC、easyDNS の AWS 鍵の漏えい。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月1日（火）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：10/21〜11/18 に六花亭のオンラインショップで買い物をした人は、カードの明細を確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>六花亭の通販で、支払い画面が書き換えられカード情報が盗まれた</h2>
+  <p class="lede">六花亭のオンラインショップで、支払いの画面のプログラムが書き換えられ、入力したカード情報などが外へ送られていたことが分かりました。</p>
+  <p>対象は 10 月 21 日から 11 月 18 日までに入力された情報で、名前・住所・電話番号・メールアドレスと、カードの番号・名義・有効期限・裏面のセキュリティコードです。すでにカードの不正利用が1件確認されています。対象の人には順に連絡があります。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>この期間に買った人は、カードの明細に覚えのない請求がないか確かめる</li>
+      <li>心配ならカード会社に連絡して、カードの再発行を相談する</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>大丸松坂屋の通販で、アドレス帳の約88万件が流出</h2>
+  <p class="lede">大丸松坂屋オンラインストアの「アドレス帳」の機能が不正に使われ、882,519件の情報が流出しました。</p>
+  <p>送り主や届け先として登録した名前・住所・電話番号・メモなどで、退会した人の分も含まれます。ギフトの届け先として登録した家族や知人の情報も入っている可能性があります。通販サイトとスマホの注文サービスは一時止まっています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>大丸・松坂屋を名乗るメール・SMS のリンクは押さず、ブックマークやアプリから確かめる</li>
+      <li>ギフトを送った相手にも「荷物のお届け」などを装う連絡に気をつけるよう伝える</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>リモート操作ソフト「RealVNC」に重大な欠陥</h2>
+  <p class="lede">離れた場所のパソコンを操作するソフト RealVNC に、外から悪用されるおそれのある重大な欠陥が見つかり、修正版が出ました。</p>
+  <p>パソコン用のほか、スマホ用のアプリにも修正版が出ています。実際に悪用されたという報告はまだありません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>RealVNC を使っていれば、パソコン・スマホとも最新の版に更新する</li>
+      <li>使っていない遠隔操作のソフトは消しておく</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. Erlang/OTP：TLS クライアントが証明書なしのサーバーを受け入れる CVE-2026-124286（CVSS 9.1）</h3>
+  <ul>
+    <li>TLS 1.2 で署名のない ServerKeyExchange を送るサーバーとのハンドシェイクが証明書なしで完了し、サーバー認証を有効にしたクライアントがそれを本物として扱う。MITM でなりすまし・盗聴・改ざんができる。</li>
+    <li>対象：OTP 17.0 以降（ssl 5.3.4 以降）で TLS クライアントとして動くもの。TLS 1.3 は対象外。</li>
+    <li>修正版：OTP <code>29.0.3</code> / <code>28.5.0.9</code> / <code>27.3.4.14</code>（ssl 11.7.3 / 11.6.0.8 / 11.2.12.10）。すぐ上げられなければクライアントを TLS 1.3 に限る。悪用の報告はない。Elixir のアプリ・Erlang を同梱したコンテナは作り直す。</li>
+  </ul>
+
+  <h3>2. RabbitMQ：管理画面の OAuth2 ログイン中継で匿名に管理者トークン（GHSA-cfvg-5q96-8mhm、CVSS 9.1）</h3>
+  <ul>
+    <li>条件：management と OAuth2 のプラグインを有効にし、<code>management.oauth_client_secret</code> を設定、管理ポートに届く。公式の 4.4.0 の Docker イメージで、管理者アカウントの作成と AMQP での全 vhost への接続まで実証された。</li>
+    <li>修正版：<code>4.4.1</code> / <code>4.3.8</code>（11/16）。4.2 系はコミュニティの修正なし。CVE は採番待ち。悪用の報告はない。</li>
+    <li>当座の策：client secret の設定を外す、管理ポートの前に認証を置く。更新後も、作られた管理者アカウントは残るので一覧を確認。</li>
+  </ul>
+
+  <h3>3. npm：<code>cross-spawn</code> の Windows でのコマンド注入（CVE-2026-137199、CVSS 9.2）ほか</h3>
+  <ul>
+    <li><code>cross-spawn</code> 6.0.7 より前・7.0.0〜7.1.0 より前。Windows で <code>cmd.exe</code> を通るコマンド（バッチファイル・<code>npm.cmd</code> など）に信頼できない引数を渡すと注入される（CVE-2026-137198 / -137197 も）。修正は <code>6.0.7</code> / <code>7.1.0</code>（GHSA-ghv9-86vm-4v8m）。npm には 6.0.10 / 7.1.2 / 8.0.0 も出ている。<code>%~1</code> を引用符なしで使うバッチは更新しても危ない。</li>
+    <li>多くのツールの推移的な依存なので、<code>npm ls cross-spawn</code> / <code>pnpm why cross-spawn</code> で版を確かめる。</li>
+    <li>同じ週の新着：<code>vite-plus</code> 1.5.1 より前（<code>vp</code> の初回セットアップで、リポジトリの <code>.npmrc</code> が指すレジストリから pnpm を取って実行、CVE-2026-137191）、<code>react-router</code> の ReDoS ほか（CVE-2026-139998 など、<code>7.18.3</code> / <code>8.3.1</code> で修正）。悪用の報告はない。</li>
+  </ul>
+
+  <h3>4. RealVNC CVE-2026-137738（CVSS 9.8）・libexpat CVE-2026-137992</h3>
+  <ul>
+    <li>RealVNC：UDP 接続の領域外書き込み。修正は Viewer <code>8.6.2</code>・Classic Viewer <code>7.18.3</code>・Server <code>7.19.1</code>・Connect <code>8.6.2</code>・On-Demand Assist <code>3.5.0</code>。TCP だけの直接接続は対象外。</li>
+    <li>libexpat 2.11.0 以前に DoS（CVSS 4.0 で 8.7）。修正リリースはまだ。信頼できない XML を受けるサービスは、修正が出たら OS・ランタイムの更新で当てる。</li>
+  </ul>
+
+  <h3>5. easyDNS：顧客が預けた AWS の鍵が盗まれ悪用</h3>
+  <ul>
+    <li>Route 53 連携（easyRoute53）のためにコントロールパネルに保存された AWS のアクセスキーが盗まれ、不正利用の報告がある。easyMail のパスワードはソルトなしの SHA-256 で流出。</li>
+    <li>やること：預けた鍵を交換し、CloudTrail・新しい IAM キー / ロール / ポリシー・全リージョンの資源・請求を確認。一般に、外部サービスに渡すクラウドの鍵は必要最小の権限にし、定期的に交換する。</li>
+  </ul>
+
+  <h3>6. 続いている話</h3>
+  <ul>
+    <li>CISA が 11/27 に Drupal CVE-2026-136716 と GeoServer CVE-2026-129243 / CVE-2026-120705 を悪用済みに追加（期限 11/30）。Drupal は <code>11.4.14</code> / <code>11.3.23</code> / <code>10.6.23</code>、GeoServer は <code>3.0.2</code> / <code>2.28.6</code> / <code>2.27.7</code>。</li>
+    <li>RubyGems.org：gem のメタデータの YAML の正規表現タグからコード実行に届く欠陥（GHSA-7h7w-m82c-x2xg、9.0）は 11/4 に修正済み。gem の利用者の対応は不要。Ruby 本体は <code>4.0.10</code> / <code>3.4.13</code> / <code>3.3.14</code> へ（Ruby2Shell と同じ修正。実証コードの公開は今朝も確かめられない）。</li>
+    <li>eMudhra：Apple の <code>emSign Root CA - G1</code> の期限（11/30）が過ぎた。新しい発表は見つからない。発行元に emSign / eMudhra / <code>InCommon … G2C</code> がある証明書は取り直す。</li>
+    <li>Cacti 1.2.31「4HTTP2SHELL」：今朝の時点でも修正版は見つからない。ゲストの無効化と到達の制限を続ける。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.security-next.com/193155">通販サイトに不正アクセス、個人情報流出のおそれ - 六花亭（Security NEXT）</a></li>
+    <li><a href="https://www.security-next.com/193488">通販サイトのアドレス帳情報が外部流出 - 大丸松坂屋（Security NEXT）</a></li>
+    <li><a href="https://www.security-next.com/193514">「RealVNC」に深刻なRCE脆弱性（Security NEXT）</a> ／ <a href="https://www.security-next.com/193508">libexpat に脆弱性（Security NEXT）</a> ／ <a href="https://www.security-next.com/193502">「Drupal」や「GeoServer」の脆弱性悪用に注意喚起（Security NEXT）</a></li>
+    <li><a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html">Erlang/OTP TLS flaw（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html">RabbitMQ OAuth2 flaw（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html">RubyGems flaw（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html">easyDNS breach（The Hacker News）</a></li>
+    <li><a href="https://cve.now/CVE-2026-137199.md">CVE-2026-137199（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-137191.md">CVE-2026-137191（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-139998.md">CVE-2026-139998（cve.now）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
