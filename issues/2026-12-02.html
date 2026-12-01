@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/2（水）</title>
+<meta name="description">三井ショッピングパークアプリで会員約312万人分、NHK文化センターで受講者約121万人分の個人情報が流出。古い iOS の iPhone を狙う攻撃で WhatsApp が更新を必須に。開発者向けには Movable Type・WP Rocket の悪用、Cacti、Apache Struts、Docker Sandboxes、USB2Shell。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月2日（水）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：三井ショッピングパーク・NHK文化センターを名乗るメールや SMS のリンクは押さず、公式のアプリやサイトから確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>三井ショッピングパークアプリで、会員約312万人分の情報が流出</h2>
+  <p class="lede">ららぽーとなどで使う「三井ショッピングパークポイント」のアプリに不正なアクセスがあり、会員約311万9千人分の情報が流出しました。</p>
+  <p>流出したのは名前・生年月日・性別・住所・電話番号・メールアドレス・会員番号です。11 月 18 日に不正なアクセスが見つかり、アプリのサービスは止まっています。対象の人にはメールなどで順に連絡があります。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>三井・ららぽーとなどを名乗るメール・SMS のリンクは押さず、アプリや公式サイトから確かめる</li>
+      <li>「ポイントが失効する」「本人確認が必要」など急がせる連絡に気をつける</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>NHK文化センターで、受講者約121万人分の情報が流出</h2>
+  <p class="lede">カルチャー教室の NHK文化センターのサイトがサイバー攻撃を受け、過去5年に受講を申し込んだ人、約121万人分の情報が持ち出されました。</p>
+  <p>窓口・電話・Web のどれで申し込んだ人も対象とみられ、名前・住所・電話番号・生年月日・性別・会員番号・メールアドレスなどです。サイトは一時止まっていて、くわしい原因は調べている最中です。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>NHK文化センターを名乗る連絡（返金・受講料の案内など）のリンクは押さない</li>
+      <li>家族が受講していたら、同じように気をつけるよう伝える</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>古い iPhone を狙う攻撃が広がり、WhatsApp が iOS の更新を必須に</h2>
+  <p class="lede">Web ページや広告を開くだけで古い iPhone に入り込む攻撃が広がっているとして、WhatsApp が古い iOS の利用者に更新を求め始めました。</p>
+  <p>WhatsApp は攻撃の兆しがある人をいったんログアウトさせ、iOS を更新しないと入り直せないようにしています。数週間のうちに、古い iOS の人は全員更新が必要になります。新しい iOS では成功した攻撃は見つかっていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>iPhone・iPad を最新の iOS に更新する（設定 → 一般 → ソフトウェアアップデート）</li>
+      <li>更新できない古い端末では、ネットの閲覧や買い物・ログインをなるべくしない</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. Movable Type：<code>mt-wizard.cgi</code> の OS コマンド注入 CVE-2026-125615（CVSS v3 9.8）— 悪用あり</h3>
+  <ul>
+    <li>インストールウィザードに細工した要求を送ると任意の OS コマンドを実行される。シックス・アパートが攻撃を観測し、JPCERT/CC が 12/1 に注意喚起。</li>
+    <li>修正版：Movable Type <code>9.3.2</code> / <code>9.0.12</code> / <code>8.8.8</code>、Premium <code>9.3.2</code> / <code>9.0.12</code> / <code>2.20</code>。クラウド版は更新済み。対象の版は JVN73624238 で確認。</li>
+    <li>インストール後は <code>mt-wizard.cgi</code> を外から届かないようにし、CGI の置き場所に覚えのないファイルが無いか確かめる。</li>
+  </ul>
+
+  <h3>2. WordPress の WP Rocket：認証なしで PHP を書き込まれる CVE-2026-125812（9.8）— 悪用あり</h3>
+  <ul>
+    <li>3.24.2 より前で「LazyLoad for CSS background images」か「Host Fonts Locally」を有効にしている場合（どちらも既定は無効）。11/25 から攻撃が始まり、11/26 は数万件。</li>
+    <li>修正版：<code>3.24.2</code>。更新しても置かれたファイルは残るので、<code>wp-content/</code>・<code>uploads/</code>・<code>wp-rocket-config/</code> の <code>wp-media-*.php</code>、不審な <code>rocket_beacon</code> 要求、<code>nip.io</code>・<code>trycloudflare.com</code> への外向き通信を確かめる。</li>
+  </ul>
+
+  <h3>3. CISA KEV（11/30）：Rejetto HFS・TYPO3 ／ Cacti は攻撃の試み</h3>
+  <ul>
+    <li>Rejetto HFS CVE-2026-61500（CVSS v4 9.3、期限 12/3）：弱い乱数で Cookie の署名鍵を割り出し、管理者を偽ってコード実行。修正は 3.2.1。Check Point 管理サーバーを狙う攻撃の中継に使われた。</li>
+    <li>TYPO3 CVE-2026-125160（期限 12/14）：アップロード失敗時のエラーで保存先が漏れる。<code>10.4.63</code> / <code>11.5.57</code> / <code>12.4.52</code> / <code>13.4.40</code> / <code>14.3.12</code>。アップロード先に厳しい CSP を。</li>
+    <li>Cacti 1.2.31 の「4HTTP2SHELL」（GHSA-5x85-g4vc-gq53）：11/28 に修正がリポジトリに入り、正式版は 1.2.32 の予定。11/27 にハニーポットで攻撃の試みが観測された。ゲストの無効化と Web 画面への到達の制限を続ける。</li>
+  </ul>
+
+  <h3>4. Apache Struts：10件の修正</h3>
+  <ul>
+    <li>CVE-2026-133642（Important）：コンテナが認可したパスとフレームワークが処理するパスが食い違い、URL パターンでの外側のアクセス制御を回避される（アクション側で認可していれば影響なし）。</li>
+    <li>CVE-2026-133637（Moderate）：Bean Validation プラグインで入力を含む検証メッセージが式として評価され、コード実行のおそれ。修正版の番号は struts.apache.org の告知で確認する。</li>
+  </ul>
+
+  <h3>5. Docker Sandboxes（<code>sbx</code>）：承認済みのエージェントキットの更新で API キーが外へ CVE-2026-136998</h3>
+  <ul>
+    <li>0.43.0〜0.54.x。承認したドメインを要求の時点で確かめておらず、キットの新しい版が挙げる送り先に、ホストのプロキシが Anthropic・OpenAI・GitHub などの本物の鍵を付けて送れた。承認は sandbox を消しても残る。</li>
+    <li>修正版：<code>0.55.0</code>。<code>~/.config/sbx/credentials.yaml</code> の第三者キットの承認を消す、キットをコミットで固定、<code>sbx secret set --sandbox</code> で範囲を絞る、承認後に変わったキットがあれば鍵を交換。悪用の報告はない。</li>
+  </ul>
+
+  <h3>6. Linux「USB2Shell」CVE-2026-98232 ／ EDK II の PXE CVE-2026-97631</h3>
+  <ul>
+    <li>USB2Shell：カーネル 6.5 以降で、細工した USB ストレージを挿すだけで root（SCSI の Command Duration Limits）。上流は 9月に修正。キオスクや展示機など外に USB ポートがある機械は、<code>usb-storage</code> / <code>uas</code> を読み込ませない・USBGuard で許可制に。</li>
+    <li>EDK II の PXE ドライバのバッファあふれ（9.5）：ネットワーク起動中に同じネットワークから送られると、Secure Boot を越えられる。サーバーはベンダーの BIOS 更新を当て、PXE が要らなければ無効に。</li>
+  </ul>
+
+  <h3>7. npm の悪性パッケージ・偽のゲームのチート</h3>
+  <ul>
+    <li>12/1 に悪性と判定：<code>@autoheal/core</code>・<code>@bellachu/baileys</code>・<code>@bellachu/litebails</code>・<code>tunnel-zx</code>（<code>-linux-amd64</code> / <code>-linux-arm64</code>）・<code>tunnel-xinyi</code>・<code>shadowx-tiksr</code>・<code>shadowx-ytdl</code>・<code>lx-nimble-localization</code>。入れた機械は侵害された前提で、別の端末から鍵を交換。</li>
+    <li>Hugging Face の Spaces 3,501・GitHub のリポジトリ 1,559 が偽のチートで情報窃取マルウェアを配布（JFrog）。C2 は Ethereum のコントラクトから読む。IOC：<code>buggergame[.]onl</code>・<code>rateclue[.]com</code>・<code>simpol[.]info</code>。</li>
+  </ul>
+
+  <h3>8. 続いている話</h3>
+  <ul>
+    <li>「AI が RSA-2048 を破った」との噂は根拠が示されていない。発端のコメントの筆者も RSA を名指ししていないと追記した。鍵・証明書の取り替えは不要。</li>
+    <li>eMudhra：Apple の <code>emSign Root CA - G1</code> の期限（11/30）が過ぎたが、新しい発表は見つからない。発行元に emSign / eMudhra / <code>InCommon … G2C</code> がある証明書は取り直す。</li>
+    <li>前号の Erlang/OTP（<code>29.0.3</code> / <code>28.5.0.9</code> / <code>27.3.4.14</code>）・RabbitMQ（<code>4.4.1</code> / <code>4.3.8</code>）・<code>cross-spawn</code>（<code>6.0.7</code> / <code>7.1.0</code>）は引き続き更新を。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.security-next.com/193159">三井ショッピングパークアプリで会員情報が流出（Security NEXT）</a> ／ <a href="https://www.security-next.com/193565">サイバー攻撃で受講者の個人情報が流出 - NHK文化センター（Security NEXT）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html">WhatsApp to Force iPhone Users to Update iOS（The Hacker News）</a></li>
+    <li><a href="https://www.security-next.com/193580">「Movable Type」に深刻な脆弱性（Security NEXT）</a> ／ <a href="https://www.jpcert.or.jp/">JPCERT/CC</a> ／ <a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html">WP Rocket flaw（The Hacker News）</a></li>
+    <li><a href="https://www.security-next.com/193550">Rejetto HFS・TYPO3 の悪用に注意喚起（Security NEXT）</a> ／ <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html">Rejetto HFS / CISA（The Hacker News）</a> ／ <a href="https://www.security-next.com/193556">Cacti（Security NEXT）</a> ／ <a href="https://www.security-next.com/193563">Apache Struts（Security NEXT）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html">Docker Sandboxes flaw（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html">USB2Shell（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html">EDK II UEFI flaw（The Hacker News）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html">Fake game cheat malware（The Hacker News）</a> ／ <a href="https://radar.offseq.com/threat/malicious-code-in-tunnel-zx-npm-8e302cf107b92248">tunnel-zx（OffSeq Radar）</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/01/141605">RSA-2048がAIで破られたとする噂（piyolog）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
