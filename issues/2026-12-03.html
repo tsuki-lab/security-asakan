@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/3（木）</title>
+<meta name="description">Chrome が多数の重大な欠陥を修正、更新と再起動を。医療情報サービスのメディカルノートで会員約57.7万件などが流出。Android の 12 月の更新。開発者向けには Chrome 158.0.8127.107、Django4Shell、Android、Joomla 6.2.2。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月3日（木）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：Chrome を開いて「Google Chrome について」から更新し、再起動しましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>Chrome が重大な欠陥 21件を含む大型の修正</h2>
+  <p class="lede">Google が Chrome の更新を出し、全部で 229件の欠陥を直しました。うち 21件は最も深刻な区分です。</p>
+  <p>細工したページを開くと乗っ取りにつながるおそれのある欠陥が含まれます。今のところ悪用されているという情報はありませんが、ブラウザは毎日使うものなので早めの更新が安心です。Chrome は更新しても、再起動するまで古いまま動きます。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>Chrome のメニュー → ヘルプ → 「Google Chrome について」を開いて更新し、「再起動」を押す</li>
+      <li>Edge・Brave なども同じ部品を使うので、順に更新される。メニューから更新を確かめる</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>医療情報サービス「メディカルノート」で会員など約57.7万件が流出</h2>
+  <p class="lede">病気の情報サイトや病院の Web 予約を手がけるメディカルノートに不正なアクセスがあり、会員 ID 約57.7万件などが流出しました。</p>
+  <p>会員 ID は主にメールアドレスで、ほかに病院の予約 12,428件（名前・連絡先・予約内容）、医療相談 5,858件（相談内容）、同社に届いたメールも含まれます。一部の会員はパスワードを勝手に変えられていました。予約に使っていた病院（厚木市立病院・富山赤十字病院など）も影響を公表しています。対象の人には 12 月 1 日からメールで順に連絡があります。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>メディカルノートや病院を名乗るメール・SMS・電話で、パスワードや支払いを求められても応じない（同社は求めないとしている）</li>
+      <li>会員なら、ログインできるか確かめる。同じパスワードを他のサービスで使っていれば変える</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>Android の 12 月の更新が配信開始</h2>
+  <p class="lede">Google が Android の 12 月の更新を出し、85件の欠陥を直しました。</p>
+  <p>動画の読み込みや通話の仕組みに、何もしなくても外から入り込まれるおそれのある欠陥が含まれます。悪用の報告はありません。機種によって届く時期は違い、数か月かけて順に配られます。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>設定 → セキュリティ（またはデバイス情報）で「セキュリティパッチ」の日付を確かめ、更新が届いたら当てる（2026-12-01 以降なら対応済み）</li>
+      <li>更新が長く届かない古い機種では、知らないリンクやアプリを開かない</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. Chrome 158.0.8127.107 / .108（12/1）：229件、クリティカル 21件</h3>
+  <ul>
+    <li>クリティカルのうち 14件が Use After Free。ANGLE のバッファオーバーフロー（CVE-2026-141729・CVE-2026-141885）、Writing Assistance（CVE-2026-141751）、Web Authentication（CVE-2026-141857）など。悪用の記載はない。</li>
+    <li>Linux は <code>158.0.8127.107</code>、Windows / Mac は <code>.107</code> / <code>.108</code>。Puppeteer・Playwright・CI のイメージで固定している Chromium、Electron のアプリは別に更新が要る。</li>
+  </ul>
+
+  <h3>2. Django 6.1.4 / 6.0.11 / 5.2.20：「Django4Shell」CVE-2026-124827（9.0）ほか</h3>
+  <ul>
+    <li>条件：<code>django.contrib.gis</code> の <code>RasterField</code> を ModelForm か既定の管理画面に出している、GDAL の EHdr ドライバー、ワーカーが書き込める場所。主な条件はスタッフ権限とされる。CVE-2026-87890 の修正が不十分だった。</li>
+    <li>同じ更新：range / in の lookup の SQL インジェクション CVE-2026-132092、<code>truncatechars_html</code> の XSS CVE-2026-115868、パスのドット区切りでのキャッシュ汚染 CVE-2026-125673。GeoDjango を使っていなくても更新を。</li>
+    <li>悪用・実証コードの報告はない。</li>
+  </ul>
+
+  <h3>3. Android 12 月の更新（パッチ 2026-12-01、85件）</h3>
+  <ul>
+    <li>MPEG-2 デコーダーの領域外書き込み CVE-2026-59024（CISA 9.8）、IMS の競合 CVE-2026-59039（8.1）は遠隔からのコード実行のおそれ。CVE-2026-58897 は操作なしの権限回避（CISA 9.8）。Google の評価で Critical は APEX の CVE-2026-45530（ローカル）。悪用の報告はない。</li>
+    <li>業務用の端末を管理しているなら、MDM でパッチレベル 2026-12-01 を基準にする。</li>
+  </ul>
+
+  <h3>4. Joomla 6.2.2 / 5.4.12（12/1）</h3>
+  <ul>
+    <li>ファイルキャッシュの PHP オブジェクト注入 CVE-2026-133347（CVSS v4 9.4、高い権限が要る）。前週の 6.2.1 / 5.4.11 では足りない。すぐ更新できなければキャッシュのハンドラーをファイル以外に。</li>
+  </ul>
+
+  <h3>5. 続いている話</h3>
+  <ul>
+    <li>Rejetto HFS CVE-2026-61500 の CISA の期限は今日 12/3（修正は 3.2.1）。Movable Type（<code>9.3.2</code> / <code>9.0.12</code> / <code>8.8.8</code>）・WP Rocket（<code>3.24.2</code>）の悪用も続報待ち。</li>
+    <li>eMudhra：新しい発表は見つからない。発行元に emSign / eMudhra / <code>InCommon … G2C</code> がある証明書は取り直す。</li>
+    <li>HPE（10.0 の欠陥 2件）・Red Hat OpenShift（クラスタ管理権限の奪取）・Exim（修正の不足で再更新）にも修正が出ている。使っていれば各社の告知を。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.security-next.com/193637">「Chrome」が脆弱性229件を修正（Security NEXT）</a></li>
+    <li><a href="https://piyolog.hatenadiary.jp/entry/2026/12/02/115235">メディカルノートへの不正アクセスについてまとめてみた（piyolog）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html">Google Fixes Android Video Decoder and IMS Flaws（The Hacker News）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html">New Django4Shell Vulnerability（The Hacker News）</a> ／ <a href="https://www.security-next.com/193621">「Joomla」にあらたな脆弱性（Security NEXT）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
