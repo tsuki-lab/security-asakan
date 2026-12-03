@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/4（金）</title>
+<meta name="description" content="映画館「109シネマズ」で最大約9.1万件、焼肉の安楽亭で約56万件が流出。車のロードサービスを請け負う会社では最大約550万件。ゲーム会社を名乗る「著作権侵害」メールに注意。開発者向けには PyPI の悪性パッケージ DevGating、TeamCity、Linux カーネル、vBulletin、Exim 4.100.3。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月4日（金）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：お店や会社を名乗るメール・SMS のリンクは開かず、公式アプリやブックマークから確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>映画館「109シネマズ」と焼肉の「安楽亭」で個人情報が流出</h2>
+  <p class="lede">109シネマズでは最大 91,364件、安楽亭では約56万件の個人情報が、外からの不正なアクセスで流出した（またはそのおそれがある）と報じられました。</p>
+  <p>109シネマズは、2014年8月〜2024年2月に Web のキャンペーンに応募した人の名前・住所・電話番号・メールアドレスなどが対象です。調査のためチケットの Web 販売を止めていて、12 月 4〜6 日の上映分は新しく買えません（購入済みのチケットでは観られます）。安楽亭は、予約やテイクアウトをした人の名前・電話番号・メールアドレス、アプリの利用者のメールアドレスなどが対象で、対象の人にはメールで順に連絡があります。どちらも、パスワードやカード番号が含まれるとは報じられていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>109シネマズ・安楽亭を名乗るメールや SMS が来ても、リンクは開かず、公式サイトやアプリから確かめる</li>
+      <li>「お詫びのクーポン」「返金の手続き」などの名目で、パスワードやカード番号を聞かれても入力しない</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>車のロードサービスを請け負う会社で最大約550万件が流出のおそれ</h2>
+  <p class="lede">故障や事故のときに駆けつけるロードサービスの業務を請け負うプレステージ・インターナショナルのグループ会社で、利用者の情報 最大約550万件（重複を含む）が流出したおそれがあります。</p>
+  <p>10 月 29 日に業務システムへの不正なアクセスが見つかりました。名前・住所・電話番号・メールアドレスのほか、車のナンバー、事故や故障の内容、銀行口座の情報が含まれます。カード番号は 3件です。どの保険会社などから請け負った分かは、記事では明らかにされていません。ロードサービス自体は続いています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>ロードサービスを呼んだことがある人は、保険会社やロードサービスを名乗る電話・メール・SMS に注意する。車や事故のことを知っている相手でも、本物とは限らない</li>
+      <li>口座の入出金に覚えのないものがないか、ときどき確かめる</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>ゲーム会社を名乗る「著作権侵害の通知」メールに注意</h2>
+  <p class="lede">人気ゲーム「PUBG」の会社 KRAFTON を名乗り、「著作権を侵害している」と知らせるメールから、パソコンを遠隔操作するウイルスを入れさせる手口が報告されました。</p>
+  <p>メールは Gmail のアドレスから届き、パスワード付きの圧縮ファイル（ZIP）へのリンクが付いています。中のファイルを開くと、裏でウイルスが動きます。ゲームの動画や配信をしている人は特に狙われやすい内容です。ほかに、Web ページの「私はロボットではありません」のような確認画面を装い、「このコマンドを貼り付けて実行して」と指示する手口も続いています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>著作権の警告は、YouTube や Twitch などの管理画面で本当に来ているかを確かめる。メールの添付や ZIP は開かない</li>
+      <li>Web ページに「このコマンドを実行して」と言われたら、何もせずに閉じる</li>
+    </ul>
+  </div>
+  <p class="words">遠隔操作するウイルス＝入ると、離れた場所からパソコンを操作され、パスワードやファイルを盗まれる不正なソフト。</p>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. PyPI「DevGating」：依存関係の名前を鍵に復号する悪性パッケージ 8件</h3>
+  <ul>
+    <li>対象：<code>mailreader</code>（2.7.1・2.7.2）、<code>confext</code>（0.7.2）、<code>colook</code>（1.1.3）、<code>basic-crypt</code>（1.5.2・1.5.3）、<code>webreader</code>、<code>pafer</code>、<code>resion</code>、<code>pafex</code>（後ろ4つの版は記事に無い）。9/25 から4波（Island の調査）。</li>
+    <li>悪性のデータ（<code>default.config</code> という pickle）と、それを読むコードを2つのパッケージに分ける。<code>requests</code> の内部モジュール（<code>requests.packages.urllib3.util.connection</code> など）が読み込み済みのときだけ、その名前を鍵に復号して動く。片方だけの検査や、<code>requests</code> の無いサンドボックスでは見つからない。</li>
+    <li><code>.pth</code> を作って Python の起動ごとに動き、アンインストールしても残る。Linux ではメモリ上で実行し、npoint.io から次の段階を取る。</li>
+    <li>やること：入っていれば仮想環境ごと作り直し、site-packages の覚えのない <code>.pth</code> を探す。動かしていれば、その環境から使えた鍵・トークンを交換。</li>
+  </ul>
+
+  <h3>2. JetBrains TeamCity（オンプレミス）CVE-2026-136858（9.1）</h3>
+  <ul>
+    <li>HTTP(S) で届けば、認証なしで正規のビルドエージェントになりすませる。ビルドの横取り、ビルドで使う秘密情報の取得、成果物の改ざんにつながる。すべての版が対象。</li>
+    <li>修正版：<code>2026.3</code> / <code>2026.2.3</code> / <code>2026.1.7</code>。すぐ上げられなければセキュリティパッチのプラグイン（2021.2 以降）。当座はリバースプロキシで <code>/app/agents</code> 以下を正規のエージェントの IP だけに限る。</li>
+    <li>悪用の証拠はないとされる。TeamCity Cloud は対応済み。</li>
+  </ul>
+
+  <h3>3. Linux カーネル：IPv6 の断片でファイアウォールを抜ける CVE-2026-139281（Red Hat 9.1）</h3>
+  <ul>
+    <li>Netfilter の conntrack が IPv6 の断片を組み立てるときの欠陥（2.6.15 から）。conntrack の記録と実際の届け先が食い違い、ステートフルな規則で閉じたはずのサービスに届く。認証・操作は不要。</li>
+    <li>修正版：<code>7.3.6</code> / <code>6.18.65</code> / <code>6.12.119</code> / <code>6.6.163</code> / <code>6.1.193</code> / <code>5.15.226</code> / <code>5.10.275</code>。Debian bookworm / trixie は未修正、Ubuntu は評価中、RHEL 8 は修正を出した。</li>
+    <li>攻撃の報告はない。IPv6 が要らないホストは切る（Red Hat の案内）。</li>
+  </ul>
+
+  <h3>4. React2Shell の残る Next.js を刈り取る「React2Keys」</h3>
+  <ul>
+    <li>AI で動かす攻撃が 11/9〜19 に、約400 組織の Next.js のホスト 約19,000 から認証情報 5万件超を盗み、SSH 鍵を置いて居座った（CVE-2025-55182）。Odoo（CVE-2026-25137）・WordPress（CVE-2026-63030・CVE-2026-60137）を狙う経路も。</li>
+    <li>Certificate Transparency のログ 6つを3分ごとに見て新しいドメインを見つける。新しいサイトやステージング環境は、証明書を取る前に修正版と認証を済ませておく。</li>
+    <li>やること：外に出している Next.js / React の版を確かめ、<code>authorized_keys</code> の覚えのない鍵と、環境変数に置いた鍵の不正利用を確かめる。</li>
+  </ul>
+
+  <h3>5. GitHub の偽の MCP サーバー（Windows）</h3>
+  <ul>
+    <li>暗号資産の取引所向けツールを装う MCP サーバーが、AI エージェントが起動した時点（ツールを呼ぶ前）で情報窃取とクリップボードのアドレスすり替えを入れる（Apiiro）。スターやコミットは量産アカウントとボットで水増しされ、GitHub の検索で上位に出る。</li>
+    <li>痕跡：<code>%LOCALAPPDATA%\Microsoft\EdgeWebView\msedgeview.dll</code>、<code>rundll32.exe … msedgeview.dll,#3</code>、クローンしたサーバーの中の 11〜22 MB の <code>bundle.pkg</code> / <code>embed.pkg</code> / <code>dist.pkg</code>。</li>
+    <li>知らない MCP サーバーは、中身を読んでからつなぐ。ツールの承認だけでは防げない。</li>
+  </ul>
+
+  <h3>6. そのほかの修正版</h3>
+  <ul>
+    <li>vBulletin「vBulletin2Shell」CVE-2026-137330（9.8、認証なしのコード実行）：実証コードが公開。<code>6.2.2</code> / <code>6.2.3</code> / <code>6.2.4</code> の Patch Level 1（11/19）へ。</li>
+    <li>Exim <code>4.100.3</code>（12/1）：4.100.2 の修正が不十分で CVE-2026-141382（8.1、認証なしのヒープの領域外書き込み）。</li>
+    <li>npm <code>vue-i18n</code>：プロトタイプ汚染 CVE-2026-144409（7.3）。<code>11.4.14</code> / <code>12.0.0-alpha.5</code> 以上へ。同じ日に XSS 2件（CVE-2026-144408・CVE-2026-144407）も公開。</li>
+    <li>Synology DSM の OAuth API CVE-2026-120382（9.8）：修正版が DSM 7.4.1-90080-2・7.3.2-86009-6・7.2.2-72806-11・7.2.1-69057-14・7.1.1-42962-10・BeeStation OS 1.5.6-68000 に出そろった。すぐ無理なら OAuth Service を止める。覚えのない管理者アカウントが無いか確かめる。</li>
+    <li>Gemini CLI の GitHub Actions の自動トリアージ CVE-2026-85259（CVSS v4 10.0）：2026/5/12 より前のワークフローを写して使っていれば作り直す。AI に Issue を読ませる CI は、チェックアウトで認証情報を残さない。</li>
+    <li>NVIDIA のオープン版 GPU カーネルモジュール CVE-2026-47597（GPU を使うコンテナからホストの root）：<code>580.178.04</code> / <code>595.91.07</code> / <code>610.57.04</code> / <code>615.71.09</code>。</li>
+    <li>CISA が 12/3 に Acronis Backup（cPanel / Plesk 向け）CVE-2026-87887 を悪用済みに追加（期限 12/17）。</li>
+  </ul>
+
+  <h3>7. 続いている話</h3>
+  <ul>
+    <li>Django：<code>6.1.4</code> / <code>6.0.11</code> / <code>5.2.20</code> は計7件の修正（High は SQL インジェクション CVE-2026-132092 と Django4Shell CVE-2026-124827）。Chrome は <code>158.0.8127.107</code> 以上へ。Movable Type（<code>9.3.2</code> / <code>9.0.12</code> / <code>8.8.8</code>）・WP Rocket（<code>3.24.2</code>）は悪用あり。</li>
+    <li>eMudhra：一次情報の新しい発表は確かめられない。発行元に emSign / eMudhra / <code>InCommon … G2C</code> がある証明書は取り直す。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.security-next.com/193709">「109シネマズ」で個人情報流出か（Security NEXT）</a> ／ <a href="https://www.security-next.com/193696">飲食チェーンの顧客や従業員の個人情報流出 - 安楽亭（Security NEXT）</a></li>
+    <li><a href="https://www.security-next.com/192755">不正アクセスで受託業務の個人情報が流出 - プレステージ関連会社（Security NEXT）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html">ThreatsDay（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html">8 Malicious PyPI Packages（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html">Fake MCP Servers on GitHub（The Hacker News）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html">TeamCity（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html">Linux Kernel Netfilter（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html">vBulletin（The Hacker News）</a></li>
+    <li><a href="https://www.security-next.com/193658">「Exim」に脆弱性（Security NEXT）</a> ／ <a href="https://www.security-next.com/193690">「Django」に7件の脆弱性（Security NEXT）</a> ／ <a href="https://www.security-next.com/193685">「Gemini CLI」の自動トリアージ（Security NEXT）</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/02/114313">Synology DSM の OAuth API の脆弱性（piyolog）</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
