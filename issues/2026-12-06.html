@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/6（日）</title>
+<meta name="description" content="家事代行のベアーズで約18.4万人（口座・鍵の管理情報も）、資産管理サービス「みんかぶアセットプランナー」で約15.3万人の情報が流出。AI を使った自動の攻撃が広がり、FBI が注意を呼びかけ。開発者向けには Chrome の P-256 CA の続報、OpenEMR の悪用、WordPress のプラグイン、CISA の期限 12/7。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月6日（日）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：流出した会社を名乗るメールや電話が来ても、リンクは開かず、公式サイトやアプリから自分で確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>家事代行のベアーズと、資産管理サービス「アセプラ」で個人情報が流出</h2>
+  <p class="lede">家事代行のベアーズで約18万4千人分、お金の管理サービス「みんかぶアセットプランナー（アセプラ）」で約15万3千人分の情報が、外からの不正なアクセスで流出しました。</p>
+  <p>ベアーズは利用者約9万8千人と従業員約8万6千人が対象で、名前・住所・電話番号・メールアドレス・生年月日・口座の情報、預かった鍵の管理の情報などが含まれます（人によって違います）。カード番号は持っていないため含まれません。アセプラは、メールアドレスのほか、一部の人の資産額や生年月日が含まれます。口座番号や銀行のパスワードは持っていないとしています。どちらも対象の人にはメールなどで連絡するとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>ベアーズやみんかぶ、銀行・証券会社を名乗るメールや電話が来ても、リンクや添付は開かず、公式サイトやアプリから確かめる</li>
+      <li>「資産が増える」「特別な投資の案内」など、持っているお金を知っているような勧誘には乗らない</li>
+      <li>ベアーズに鍵を預けている人は、鍵の扱いを会社に問い合わせておくと安心</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>AI を使って自動で攻めてくる攻撃が広がる — アカウントの守りを固める</h2>
+  <p class="lede">米国の FBI（連邦捜査局）が、AI を使って弱いところ探しから情報の持ち出しまでを自動で進める攻撃が広がっていると注意を呼びかけました。</p>
+  <p>政府機関や企業が主に狙われていますが、使い回したパスワードや、外に出しっぱなしの管理画面など「すきのある所」が短い時間で見つけられてしまいます。個人でできることは、日ごろの基本を固めることです。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>大事なアカウント（メール・銀行・SNS）は、パスキーか二段階認証（ログイン時の確認コード）をオンにする</li>
+      <li>同じパスワードを使い回していたら、大事なものから変える</li>
+    </ul>
+  </div>
+  <p class="words">パスキー＝パスワードの代わりに、スマホの顔認証や指紋でログインするしくみ。偽のサイトに入力させられる心配が少ない。</p>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。週末のため新しい公表は少なめです。</p>
+
+  <h3>1. 続報：Chrome の P-256 鍵の CA（2027/3/15）— 対象の範囲が明確に、GTS は ECDSA の発行を一時停止</h3>
+  <ul>
+    <li>Chrome Root Program が dev-security-policy で回答（12/4）：リーフから Chrome Root Store のルートまでの経路上に P-256 鍵の CA 証明書が1つでもあれば対象で、ルート自身も含む。明示的に信頼したプライベート CA の証明書は対象外。</li>
+    <li>Google Trust Services：今の ECDSA の中間が P-256 のため、P-384 以上の中間を置くまで ECDSA の発行を止める（再開時期は未定）。RSA は変えない。中間をピン留めしない・RSA と ECDSA の両方のチェーンを受け入れるよう求めている。</li>
+    <li>規模（ctlogs.dev の集計、The Hacker News）：11 月の新しい TLS 証明書の 27.5%（約1億7,320万件）が P-256 の CA から。主な発行者は GTS・ZeroSSL・SSL.com・Sectigo。</li>
+    <li>やること：チェーンを確かめる。自動更新で ECDSA から RSA に変わったとき、鍵の種類を決め打ちしたクライアントやピン留めが壊れないか確かめる。</li>
+  </ul>
+
+  <h3>2. OpenEMR：8件の CVE が悪用 — 8.5.0 へ</h3>
+  <ul>
+    <li>CVE-2026-24849（9.9）・CVE-2026-32238（9.1）・CVE-2026-124469 / CVE-2026-124490（9.4）・CVE-2026-124450（9.3）・CVE-2026-124446・CVE-2026-124488・CVE-2026-126443。11/9 以降に 1,000件超の攻撃（VulnCheck）。CISA の KEV には未登録。</li>
+    <li>侵入後に DB の認証情報の窃取・ウェブシェル・SSH の裏口。修正は <code>8.5.0</code>。すぐ無理なら外から直接届かないようにし、ウェブシェル・覚えのない SSH 鍵を探す。</li>
+  </ul>
+
+  <h3>3. FBI：AI で動く攻撃の枠組み（ARTEX・Cairn・PentAGI・HexStrike・Cyber Strike AI）</h3>
+  <ul>
+    <li>ARTEX の公開コンソールは 8,427（うち 7,596 は GitHub からの削除後に出現）。10 月から政府・警察・重要インフラが狙われている。</li>
+    <li>勧め：外に出た資産の棚卸しと管理画面の制限、フィッシングに強い MFA、重要な API の回数制限と大量取得の警告、長期の機械用の鍵を短命のトークンへ、信頼できない入力を読む AI に承認なしで重要な操作をさせない。</li>
+    <li>痕跡：UA・アカウント名の <code>artex</code>、数秒で作られるアカウント、偵察の通信の集中。Perplexity への攻撃（失敗）の報告では、別の会社が「消したはずの git の履歴」に残った OAuth の認証情報や、公開されていたデモ用の管理 API から鍵を取られた。</li>
+  </ul>
+
+  <h3>4. WordPress のプラグイン（cve.now の新着、悪用の報告なし）</h3>
+  <ul>
+    <li>Quiz And Survey Master 11.3.3 より前：認証なしの PHP オブジェクト注入 CVE-2026-141056（9.8）。<code>11.3.3</code> へ。</li>
+    <li>WooCommerce Multilingual &amp; Multicurrency 5.9.2 より前（CVE-2026-141060、9.4）、Tim's Nextcloud SSO OAuth2 2.1.0 より前（CVE-2026-136071、9.8）、Newsletters 4.18.3 より前・Loops &amp; Logic 4.3.4 より前・VikBooking 1.8.23 より前（9.8）など。修正版は cve.now の記載。</li>
+    <li>ほか：SQLite 3.53.2 より前の zipfile 拡張（CVE-2026-145576）、ProFTPD 1.3.9f 以前（CVE-2026-145552）、Teleport 17.7.30 / 18.11.3 より前（CVE-2026-144489）。</li>
+  </ul>
+
+  <h3>5. 情報漏洩</h3>
+  <ul>
+    <li>ベアーズ：基幹システムから計 183,886人（口座情報・鍵の管理情報・スタッフ用のログイン情報を含む）。みんかぶアセプラ：会員 152,924人、外部事業者のソフトの欠陥が原因。</li>
+    <li>Acquia（Drupal のホスティング）：環境変数・<code>secrets.settings.php</code> の認証情報・SAML の秘密鍵が写された可能性。認証情報の作り直し・SAML 鍵の再生成・Acquia DAM Drupal Module <code>1.1.21</code> への更新・11/19 以降のログの確認を。</li>
+  </ul>
+
+  <h3>6. 続いている話・予定</h3>
+  <ul>
+    <li>CISA KEV：12/5 の追加はなし。Azure API Management（Classic）CVE-2026-139934・PingIDM の連邦機関の期限は 12/7。</li>
+    <li>Node.js のセキュリティリリースは 12/9（26.x / 24.x / 22.x）、Next.js は 12/15（修正は 16.5 系だけ）。</li>
+    <li>eMudhra：新しい公式の発表は見つからない。発行元に emSign / eMudhra / <code>InCommon … G2C</code> がある証明書は取り直す。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.happy-bears.com/news/detail36041/">ベアーズのお知らせ</a> ／ <a href="https://www.gamebusiness.jp/article/2026/12/06/29022.html">みんかぶアセプラ（GameBusiness.jp）</a> ／ <a href="https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/">Acquia（SecurityWeek）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html">FBI の警告（The Hacker News）</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/05/032943">Perplexity への攻撃（piyolog）</a></li>
+    <li><a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/CncDkKI6ivc">dev-security-policy：P-256 の適用範囲</a> ／ <a href="https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults.md.txt">Google Trust Services の告知</a> ／ <a href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html">The Hacker News</a></li>
+    <li><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html">OpenEMR（The Hacker News）</a> ／ <a href="https://cve.now/CVE-2026-141056.md">Quiz And Survey Master（cve.now）</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
