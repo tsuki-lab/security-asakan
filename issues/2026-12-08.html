@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/8（火）</title>
+<meta name="description" content="西武の会員組織「SEIBU PRINCE CLUB」で約286万人分の個人情報が漏えい（PASMO番号も）。遠隔操作ソフト TeamViewer に最も深刻な欠陥、今すぐ更新を。開発者向けには Exchange Server の悪用中のゼロデイ、Apereo CAS への AI 支援の侵入、Shibboleth SP、npm の mongoose・css-what。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月8日（火）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：西武の「SEIBU PRINCE CLUB」の会員の人は、西武グループを名乗るメールや SMS のリンクを開かないようにしましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>西武の会員組織「SEIBU PRINCE CLUB」で約286万人分の情報が漏えい</h2>
+  <p class="lede">西武ホールディングスなどは 12/7、ポイントの会員組織「SEIBU PRINCE CLUB」の約286万人分の名前・住所・電話番号・メールアドレス・PASMO の番号などが、外からの不正なアクセスで漏えいしたと発表しました。</p>
+  <p>会員の情報を表示する仕組みに 11/19〜12/1 に繰り返しアクセスされていました。ログインのパスワードとクレジットカードの番号は含まれないとしています。対象の人には登録のメールアドレスなどに順に連絡が届きます。西武はパスワードやカード番号をメール・SMS・電話で聞くことはないとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>西武グループ・プリンスホテルを名乗るメール・SMS・電話のリンクや添付は開かない。案内は公式サイトで確かめる</li>
+      <li>名前や PASMO の番号を言い当てる連絡でも、本物とは限らないと考える</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>遠隔操作ソフト「TeamViewer」に最も深刻な欠陥、今すぐ更新を</h2>
+  <p class="lede">パソコンを離れた場所から操作するソフト「TeamViewer」に、ネットワーク越しに乗っ取られるおそれのある最も深刻な欠陥が見つかり、12/7 に修正版が出ました。</p>
+  <p>今のところ悪用された形跡はないとされていますが、深刻度は10段階の10です。家族のパソコンのサポートやテレワークで入れたままになっていることがあります。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>TeamViewer が入っているパソコンは、今日アプリを開いて最新版に更新する</li>
+      <li>使っていないならアンインストールする。家族のパソコンにも入っていないか確かめる</li>
+    </ul>
+  </div>
+  <p class="words">遠隔操作ソフト＝離れた場所から別のパソコンの画面を見たり操作したりするソフト。サポート詐欺で入れさせられることもある。</p>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. Exchange Server（オンプレミス）の OWA にゼロデイ CVE-2026-145693 — 悪用あり・修正なし</h3>
+  <ul>
+    <li>CVSS 9.3 の XSS。細工したメールを開くと、読む人の OWA のセッションでスクリプトが動き、メールを読まれ・送られる。Microsoft が悪用を確認、CISA が 12/7 に KEV へ追加（連邦機関の期限 12/10）。</li>
+    <li>対象は Subscription Edition のすべての更新レベル。2016 / 2019 は修正が出ない。Exchange Online は対象外。恒久的な修正は日程未定。</li>
+    <li>緩和策は 5 月の CVE-2026-42897 と同じもの。6 月以降のビルドは緊急緩和サービス（EM）が自動で当てるが、7 月の案内で外して再適用を止めた所は戻らない。<code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code> と Health Checker で確認し、EM が使えない環境は EOMT（<code>-CVE "CVE-2026-42897"</code>）。IE / Edge の IE モードでは守られない。</li>
+  </ul>
+
+  <h3>2. TeamViewer Remote・Tensor・ONE：CVE-2026-125690（CVSS 10.0）</h3>
+  <ul>
+    <li>ネットワーク越しのコード実行に届く欠陥の連鎖（TV-2026-1017）。12/7 に全プラットフォームの更新。悪用の兆候はないとされる。DEX・Frontline・Engage は対象外。</li>
+    <li>サーバー側で、更新前のクライアントは過去につないだ相手からの接続だけ受ける暫定の守りが入った。更新できない端末はアプリとサービスを止める。修正版の番号は公表記事に無い。</li>
+  </ul>
+
+  <h3>3. 認証基盤：Apereo CAS への AI 支援の侵入・Shibboleth SP の SAML 偽造</h3>
+  <ul>
+    <li>Apereo CAS：9 月に修正された、公開ログイン画面への細工したテーマのヘッダーからの認証なしのコマンド実行（SpEL インジェクションとみられる、CVE なし）を突かれ、10/4〜9 に米国の3組織で TOTP の種 約9,000件・Kerberos keytab・SAML / OAuth / JWT の署名鍵に到達された（CrowdStrike）。修正の適用を確かめ、<code>authorized_keys</code> の <code>root@blackfyre</code> などを探す。侵入されていれば MFA の種と署名鍵をすべて作り直す。</li>
+    <li>Shibboleth SP（OpenSAML C++）：偽造した SAML アサーションでアクセス制御を回避できる CVE-2026-145755（CVSS v4 9.1、開発チームの評価は Critical）。修正版が出ているので告知で版を確かめて更新。</li>
+    <li>Apache Submarine（引退済み）の認証回避 CVE-2026-129817（9.8）は修正が出ない。外から届かないようにし、移行を。</li>
+  </ul>
+
+  <h3>4. npm：mongoose・css-what</h3>
+  <ul>
+    <li><code>mongoose</code>（CVE-2026-142597、6.5）：<code>sanitizeProjection</code> が射影の式を外さず、隠した項目の値を別の名前で返す。<code>7.8.14</code> / <code>8.24.10</code> / <code>9.12.2</code> 以上へ（advisory の 6.13.14 は npm のレジストリに無いので、6 系は 7 系以上へ）。</li>
+    <li><code>css-what</code>（CVE-2026-141400、5.3）：深く入れ子のセレクターでスタックあふれ。<code>8.1.0</code> 以上へ（cheerio・css-select などの依存の奥にあるのでロックファイルで確認）。</li>
+    <li>どちらも悪用の報告はない。</li>
+  </ul>
+
+  <h3>5. 情報漏洩・続いている話・予定</h3>
+  <ul>
+    <li>西武（SEIBU PRINCE CLUB、12/7）：約286万人。照会の仕組みへの繰り返しのアクセス（11/19〜12/1）。お客さま番号・氏名・生年月日・性別・住所・電話・メール・ポイント数・PASMO番号など。パスワード・カード番号は含まない。参照系の API にも、利用者ごとの回数制限と大量取得の検知を。</li>
+    <li>厚生労働省の「共育プロジェクト」サイト（再委託先が運営）：6,508人分のメール・電話番号など。</li>
+    <li>証明書：Chrome の P-256 鍵の CA の扱い（2027/3/15）と eMudhra は、前号より後の新しい公式の発表なし。チェーンの各 CA 証明書の鍵を確かめ、中間のピン留め・鍵の種類の決め打ちを外す対応は変わらない。</li>
+    <li>Node.js のセキュリティリリースは 12/9（26.x / 24.x / 22.x、最高で High）、Next.js は 12/15 の予定。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://smartscope.blog/blog/seibu-prince-club-data-breach-about-2-86-2026">SEIBU PRINCE CLUB（SmartScope）</a> ／ <a href="https://www.tokyo-np.co.jp/article/533425">西武、286万人分漏えい（東京新聞）</a> ／ <a href="https://www.security-next.com/193759">厚労省 共育プロジェクト（Security NEXT）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html">TeamViewer（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html">Exchange のゼロデイ（The Hacker News）</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+    <li><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html">Apereo CAS（The Hacker News）</a> ／ <a href="https://www.security-next.com/193829">Shibboleth SP（Security NEXT）</a> ／ <a href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html">Apache Submarine（The Hacker News）</a></li>
+    <li><a href="https://cve.now/CVE-2026-142597.md">mongoose（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-141400.md">css-what（cve.now）</a> ／ <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js の予告</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
