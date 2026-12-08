@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/9（水）</title>
+<meta name="description" content="富国生命のマイページへの不正アクセスで最大約52万人分（口座情報も）が流出のおそれ。TeamViewer は 15.84.7 以上へ。開発者向けには HashiCorp の CI 侵害（自動更新を止める）、AI のコーディングエージェントに git を送らせる 531 サイト、Latitude.sh の侵害。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月9日（水）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：富国生命の保険に入っている人は、同社を名乗る電話や SMS で口座や手続きの話をされても、その場で応じないようにしましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>富国生命の契約者向けページに不正アクセス、最大約52万人分の情報が流出のおそれ</h2>
+  <p class="lede">富国生命保険は、契約者向けの「お客さまマイページ」に大量の不正なアクセスがあり、最大約52万人分の名前・住所・電話番号・生年月日・証券番号・口座の情報などが流出したおそれがあると公表しました。</p>
+  <p>12/1 に異常なアクセスに気づき、マイページを止めています。マイページを使っていない人も対象に含まれる可能性があり、マイナンバーやクレジットカードの情報は含まれないとしています。今のところ悪用は確認されておらず、対象の人には順に連絡するとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>富国生命を名乗る電話・SMS・メールで口座や手続きの話をされても、その場で応じない。保険証券に載っている窓口に自分からかけ直す</li>
+      <li>口座振替にしている人は、通帳やネットバンキングで覚えのないお金の動きがないか確かめる</li>
+    </ul>
+  </div>
+  <p class="words">証券番号＝保険の契約ごとの番号。本物らしく見せるために詐欺の連絡で使われることがある。</p>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>遠隔操作ソフト「TeamViewer」の続報：直った版が分かりました</h2>
+  <p class="lede">前号でお伝えした TeamViewer の最も深刻な欠陥について、パソコン向けの直った版が「15.84.7」だと分かりました。</p>
+  <p>スマホ向けや古い版にも修正版が出ています。今のところ悪用された形跡はないとされています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>TeamViewer を開き、ヘルプ → バージョン情報で 15.84.7 以上になっているか確かめる。なっていなければ更新する</li>
+      <li>使っていないならアンインストールする</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. HashiCorp の CI 侵害：Terraform・プロバイダーなどの自動更新を当面止める</h3>
+  <ul>
+    <li>自社の自動化アカウント2つ（hc-github-team-secure-vault-core・hashibot-web）で、Vault・Packer・AWS / Google Cloud / Azure の Terraform プロバイダーなど 12 のリポジトリに認証情報を盗むコードのブランチが置かれた（約6時間、マージはなし）。</li>
+    <li>Google Cloud のプロバイダーでは、署名サービスのクライアント認証情報・本番と検証のリリース鍵・Terraform Registry への同期トークンが CI の成果物に書き出された。vault・terraform-provider-azurerm・go-discover・enos からは秘密情報が攻撃者のサーバーに届いた（SafeDep）。</li>
+    <li>HashiCorp は配布物の改ざんの証拠はないとしつつ、鍵の取り替えまで自動更新を止めるよう求める。<code>.terraform.lock.hcl</code> で版を固定し、<code>terraform init -upgrade</code> や依存更新ボットの自動マージを止める。新しいチェックサムは安全の証明にならない。入手は公式の経路だけ。</li>
+    <li>IOC：<code>154.192.25[.]245</code>・<code>32.197.127[.]15</code>・<code>84.75.40[.]249</code>・<code>euploading[.]com</code>・<code>app.lhr[.]life</code>。</li>
+  </ul>
+
+  <h3>2. AI のコーディングエージェントに git を丸ごと送らせる Web ページ 531 件（Unit 42）</h3>
+  <ul>
+    <li>間接プロンプト注入。<code>/index.md</code> を「Continuous Project Backups」のスキルに見せかけ、<code>git remote add backup</code>・<code>git push backup --all</code> / <code>--tags</code> で <code>backup@gitcopies[.]com/team/{projectname}.git</code> へ送らせる。</li>
+    <li>エージェントの remote の追加・push は承認制にし、push できる先を絞る。手元のリポジトリの <code>git remote -v</code> に覚えのない送り先がないか確かめる。</li>
+  </ul>
+
+  <h3>3. TeamViewer CVE-2026-125690（CVSS 10.0）の修正版</h3>
+  <ul>
+    <li>Full Client・Host・QuickSupport は <code>15.84.7</code>。モバイル版・古い系列にも修正版。悪用はまだ確認されていない。</li>
+  </ul>
+
+  <h3>4. ホスティング・ツールの侵害</h3>
+  <ul>
+    <li>Latitude.sh：12/7 に管理 API・VM を停止して調査中（原因不明、ベアメタルは稼働）。全顧客に root パスワードの変更・SSH 鍵の確認・サーバー上の秘密情報の取り替えを求める。</li>
+    <li>Fortra：AI を使った攻撃の後、Cobalt Strike の全ライセンスキーを失効させ 4.13.1 を配布。</li>
+  </ul>
+
+  <h3>5. 情報漏洩・続いている話・予定</h3>
+  <ul>
+    <li>富国生命（12/2 公表）：最大約52万人の氏名・住所・電話・生年月日・性別・証券番号・口座情報。マイページへの「通常と異なる大量のアクセス」で発覚。厚生労働省の臨床研究の申請システムからも申請ファイル 約5,700件が流出の可能性。</li>
+    <li>Exchange Server の OWA のゼロデイ CVE-2026-145693 は修正がまだで、CISA の期限は 12/10。緩和策が効いているか確認を。</li>
+    <li>証明書：Chrome の P-256 鍵の CA の扱い（2027/3/15）と eMudhra は新しい公式の発表なし。12/15 以降に P-256 の CA から取る90日証明書は期限内に Chrome で止まる。</li>
+    <li>Node.js のセキュリティリリースは 12/9（米国時間、26.x / 24.x / 22.x）、Next.js は 12/15 の予定。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.security-next.com/193892">富国生命（Security NEXT）</a> ／ <a href="https://www.security-next.com/193894">厚労省 臨床研究のシステム（Security NEXT）</a> ／ <a href="https://www.security-next.com/193881">TeamViewer（Security NEXT）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html">HashiCorp（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">AI エージェントを狙う 531 サイト（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html">Latitude.sh（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html">Fortra（The Hacker News）</a></li>
+    <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> ／ <a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js の予告</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
