@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/10（木）</title>
+<meta name="description" content="Windows の 12 月の更新と Chrome 159・Firefox 162 が出た。日本サッカー協会の公式アプリで約250万件が漏えいのおそれ。WhatsApp も最新に。開発者向けには ASP.NET の NemesIIS（悪用あり）、Node.js 22.24.0 / 24.24.0 / 26.15.0、WordPress の ExtendThemes 系プラグインの乗っ取り、Edge の P-256 の扱い、glibc。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月10日（木）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：Windows の更新と、Chrome・Edge・Firefox などのブラウザの更新を今日当てて、パソコンを再起動しましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>Windows とブラウザに今月の大きな更新、パソコンは今日更新を</h2>
+  <p class="lede">マイクロソフトが 12 月の定例の更新を出し、Google の Chrome と Firefox も多くの欠陥を直した新しい版を出しました。</p>
+  <p>マイクロソフトの更新は 1,300 件を超える欠陥を直す、過去最多の規模です。そのうちサーバーの欠陥のひとつは、公表から数時間で攻撃に使われ始めています。Chrome は 273 件、Firefox は 114 件の欠陥を直しました。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>Windows は「設定 → Windows Update」で更新を確かめ、当てたら再起動する</li>
+      <li>Chrome は「メニュー → ヘルプ → Google Chrome について」を開き、更新されたら「再起動」を押す。Edge・Firefox も同じように更新を確かめる</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>日本サッカー協会の公式アプリ、約250万件の情報が漏れたおそれ</h2>
+  <p class="lede">日本サッカー協会は、公式アプリに外部から不正なアクセスがあり、利用者の名前や生年月日など約250万件の個人情報が漏れたおそれがあると発表しました（NHK の報道）。</p>
+  <p>協会は 10 月にも公式アプリ「JFA Passport」への不正なアクセスを公表していました。パスワードなどが含まれるかは、報道では分かっていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>サッカー協会・チケット・ファンクラブを名乗るメールや SMS が来ても、リンクを押さない。確かめるときはアプリや公式サイトから</li>
+      <li>アプリと同じパスワードをほかのサービスでも使っていれば、そちらを変えておく</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>WhatsApp の欠陥が実際に悪用、アプリを最新に</h2>
+  <p class="lede">アメリカの政府機関（CISA）が、メッセージアプリ「WhatsApp」の欠陥を「実際に攻撃に使われているもの」の一覧に加えました。</p>
+  <p>Android 版の欠陥で、詐欺のメッセージに使われた可能性があるとされています。直った版はすでに出ています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>WhatsApp を使っている人は、App Store・Google Play でアプリを最新にする</li>
+      <li>知らない相手からのメッセージのリンクは押さない</li>
+    </ul>
+  </div>
+  <p class="words">CISA＝アメリカのサイバーセキュリティの政府機関。悪用が確認された欠陥の一覧を公開している。</p>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. .NET Framework（IIS の classic ASP.NET）「NemesIIS」CVE-2026-142748（9.8）：悪用中、CISA の期限 12/12</h3>
+  <ul>
+    <li>URL パスの細工した文字が ASP.NET の実行時コンパイルに入り、認証なし・HTTP 要求1回で IIS のワーカーの権限のコードが動く。.NET Framework 3.5・4.6.2〜4.8.1（Windows Server 2016〜2025 ほか）。ASP.NET Core・.NET 5 以降は対象外。classic ASP.NET の他社製品も対象。</li>
+    <li>公表の数時間後から攻撃。Huntress は約200組織・約400台の IIS でコード実行と偵察コマンドを確認。CISA が 12/9 に KEV に追加。</li>
+    <li>12 月の .NET Framework の更新を当てて再起動（部品のパッケージが入ったか確認）。当てられなければ <code>Switch.System.IO.UseLegacyPathHandling=false</code>（VulnCheck）・Azure WAF の規則。Windows のカスタムコンテナは作り直し。痕跡：<code>w3wp.exe</code> が <code>vbc.exe</code> を2回起動。</li>
+    <li>同じ月例（12/8、1,300件超・Critical 105）で HTTP.sys「IIS2Bleed」CVE-2026-145705（7.5、machineKey の漏えいからコード実行に届くと研究者）、Entra Connect Sync「Syncjacking」CVE-2026-20961 も。</li>
+  </ul>
+
+  <h3>2. Node.js 22.24.0 / 24.24.0 / 26.15.0（12/9 のセキュリティリリース）</h3>
+  <ul>
+    <li>17件（High 4）。HTTP/2 の <code>respondWithFD()</code> の use-after-free でサーバーが落ちる CVE-2026-143941、TLS の再ネゴシエーション後も <code>socket.authorized</code> が true の CVE-2026-143942、<code>[::1]</code> 形式の IPv6 で IP の SAN の照合を飛ばす CVE-2026-143943、<code>Proc-Type</code> 付きの PEM 公開鍵でイベントループが止まる CVE-2026-143948。</li>
+    <li>Medium に TLS のセッション再開・SNI ごとの CA / CRL・<code>checkServerIdentity</code> の抜け、プロキシの認証情報がエラー文に出る件など。llhttp・OpenSSL・undici・zstd も更新。手元・CI・コンテナ・本番の Node を上げる。</li>
+  </ul>
+
+  <h3>3. WordPress：ExtendThemes 系8プラグインの「お知らせ」配信を乗っ取り、隠れた管理者を作る</h3>
+  <ul>
+    <li>対象：Kubio AI Page Builder 2.9.5 以前、Colibri Page Builder 1.0.392 以前、Mesmerize / One Page Express / Materialis Companion、SiteLeads、iConvert Email Marketer / Promoter。プラグインのコードではなく、配布元の REST API のお知らせに攻撃者の記事が入り、エスケープ漏れの XSS で管理者のブラウザから管理者を2つ作る（最初の被害は 12/6）。</li>
+    <li>痕跡：<code>wp-content/mu-plugins/</code> の <code>class-wp-query-filter-</code> / <code>wp-session-handler-</code> / <code>class-wp-cache-</code> / <code>wp-core-utils-</code> ＋16進6桁の <code>.php</code>、偽のプラグイン「WP Object Cache Extension」、<code>kiingxross[.]com</code> への通信。Kubio は 2.9.5.1 以上。見つかればアカウント・ファイルを消し、全管理者のパスワードとセッションを作り直す。</li>
+  </ul>
+
+  <h3>4. 証明書：Edge・WebView2 も P-256 鍵の CA を 2027/3/15 から信頼しない</h3>
+  <ul>
+    <li>Microsoft Edge のブログ（12/4）：チェーンのどこか（ルートを含む）に ECDSA P-256 の CA 鍵があれば全面の警告。WebView2 のアプリにも及ぶ。CNSA 1.0 に沿う CA への切り替え、サイト自身の鍵の移行、X25519MLKEM768 の有効化を勧める。</li>
+    <li>Windows の信頼リストから P-256 のルートを 2027/2/23 に外すという報道もある（Microsoft の原文は未確認）。Chrome より早い可能性があるので、チェーンの確認は前倒しで。</li>
+  </ul>
+
+  <h3>5. Exchange・KEV・その他の修正</h3>
+  <ul>
+    <li>Exchange の OWA のゼロデイ CVE-2026-145693 は CISA の期限が今日 12/10。12 月の月例でも恒久的な修正はなく、緊急緩和サービス・EOMT（<code>-CVE "CVE-2026-42897"</code>）の緩和策が効いているか確かめる。</li>
+    <li>CISA KEV 12/9：F5 BIG-IP APM CVE-2026-145717・Cisco Secure Email Gateway CVE-2026-131530・Linux カーネル BPF reuseport CVE-2026-52910（期限 12/12）、WhatsApp CVE-2026-23871・F5 AI Guardrails CVE-2026-144435（期限 12/23）。</li>
+    <li>glibc CVE-2026-136270（7.8、setuid で <code>OUTPUT_CHARSET</code> が残るローカルの権限昇格、2.2〜2.44）：Debian 12 <code>2.36-9+deb12u15</code>・13 <code>2.41-12+deb13u6</code>、Ubuntu 24.04 <code>2.39-0ubuntu8.13</code>・22.04 <code>2.35-0ubuntu3.19</code>。ベースイメージを作り直し、ホストは再起動。</li>
+    <li>Chrome 159.0.8154.58 / .59（クリティカル 6件）、Firefox 162。Ivanti ITSM CVE-2026-126124（10.0）・VTM 22.9R7、WatchGuard Fireware 2026.5 / 12.12.5、SAP Commerce Cloud・BTP Kyma（10.0）も修正版。</li>
+  </ul>
+
+  <h3>6. 続いている話</h3>
+  <ul>
+    <li>HashiCorp の CI 侵害：鍵の取り替えの新しい告知は見つからない。版の固定と自動更新の停止は続ける。</li>
+    <li>Chrome の P-256 の扱い（2027/3/15）は変わらず。12/15 以降に P-256 の CA から取る90日証明書は期限内に止まる。Next.js のセキュリティリリースは 12/15 の予定。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.security-next.com/193939">MS 12 月の月例（Security NEXT）</a> ／ <a href="https://www.security-next.com/193953">Chrome 159（Security NEXT）</a> ／ <a href="https://www.security-next.com/193949">Firefox 162（Security NEXT）</a> ／ <a href="https://news.web.nhk/newsweb/na/nd-20261209de89296">日本サッカー協会（NHK）</a> ／ <a href="https://kumanichi.com/articles/2048083">JFA Passport 10/18（熊本日日新聞）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html">Microsoft 12 月の月例（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html">NemesIIS</a> ／ <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html">NemesIIS の悪用</a> ／ <a href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html">WordPress のお知らせ配信の乗っ取り</a> ／ <a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html">glibc</a> ／ <a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html">Ivanti・SAP・WatchGuard</a></li>
+    <li><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">Node.js 12 月のセキュリティリリース</a> ／ <a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Edge の P-256 の扱い</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
