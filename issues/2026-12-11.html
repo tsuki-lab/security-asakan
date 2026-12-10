@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/11（金）</title>
+<meta name="description" content="モンベルでのべ約439万件、学研の Gakken ID で最大約263万件の個人情報が漏れたおそれ。Windows には緊急の更新。開発者向けには IIS の CVE-2026-105519（悪用あり）、NemesIIS の続報、CISA KEV 12/10、Apache 2.4.72、修正版のない orjson、NHN テコラスの DKIM 鍵。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月11日（金）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：モンベルや学研を名乗るメール・SMS のリンクは開かず、同じパスワードをほかでも使っているなら今日変えましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>モンベルの会員情報、のべ約439万件が漏れたおそれ</h2>
+  <p class="lede">アウトドア用品のモンベルで、会員などの名前・住所・電話番号・メールアドレスや、暗号のような形に変えたパスワードが外部に取られたおそれがあると報じられました。</p>
+  <p>2015年10月から今月2日までの「モンベルクラブ」の会員や、サイトで申し込みをした人が対象です。サイトでクレジットカードを登録した人は、カード番号の一部と有効期限も含まれます。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>モンベルと同じパスワードをほかのサービスでも使っていれば、そちらを今日変える</li>
+      <li>カードの利用明細に覚えのない請求がないか確かめる</li>
+      <li>モンベルを名乗るメールや SMS のリンクは押さない。確かめるときは公式サイトやアプリから</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>学研の「Gakken ID」、最大約263万件の個人情報が漏れたおそれ</h2>
+  <p class="lede">学研は、学習サービスなどで使う「Gakken ID」のサイトに不正なアクセスがあり、名前・生年月日・住所・電話番号・メールアドレスなどが漏れたおそれがあると発表しました。</p>
+  <p>子どもの情報も含まれます。ログインのパスワードやクレジットカードの情報は含まれていないとしています。関連のサイトは止まっていて、再開の時期は決まっていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>学研グループを名乗る不審なメールのリンクや添付ファイルを開かない。返信もしない</li>
+      <li>サービスが再開したら、パスワードを変える</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>Windows に緊急の更新、届いたら当てて再起動を</h2>
+  <p class="lede">マイクロソフトが、定例日以外に Windows の緊急の更新を出しました。すでに攻撃に使われている欠陥を直すものです。</p>
+  <p>主にホームページなどを動かすサーバーの機能の欠陥ですが、ふだん使いの Windows 10・11 向けにも更新が出ています。今週火曜日の定例の更新もまだなら、一緒に当てましょう。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>「設定 → Windows Update」で更新を確かめ、当てたら再起動する</li>
+    </ul>
+  </div>
+  <p class="words">定例外の更新＝毎月決まった日の更新を待たずに出す、急ぎの更新。</p>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. IIS CVE-2026-105519：Microsoft が定例外の更新（12/10）、悪用あり・CISA の期限 12/13</h3>
+  <ul>
+    <li>Microsoft の評価は Critical（数値の CVSS は無し）。認証なしでアプリのアクセス制限を回避され、構成により情報の露出・保護された機能への到達・DoS・コード実行。公表済みで悪用を確認。CISA の記載では ASP.NET の Forms 認証と設定によるアクセス制限を使う構成のパスの同一視の欠陥。</li>
+    <li>KB5143579（Windows 11 24H2 / 25H2 / 26H2）・KB5143578（26H1）・KB5143583（Windows 10 21H2 / 22H2）・KB5143581 / KB5143582（1607 / 1809）・KB5143580（Server 2025）・KB5143584（Server 2022）、Hotpatch は KB5143587 / KB5143588。.NET Framework の最新の更新も。</li>
+    <li>設定の変更は更新の代わりにならない。Azure Front Door の WAF のカスタム規則は当座の策。侵害を疑えば調査して machineKey を交換（交換だけでは攻撃者のアクセスは消えない）。</li>
+  </ul>
+
+  <h3>2. NemesIIS CVE-2026-142748 の続報：被害の IIS は 3,004 台</h3>
+  <ul>
+    <li>Huntress の数えで 532 台（12/9）から 3,004 台（12/10）へ。ウェブシェル・暗号資産の採掘・machineKey の窃取を観測。ランサムウェアの試みは報告が分かれる。JPCERT/CC も 12/10 に注意喚起。</li>
+    <li>12/8 の .NET Framework の更新を当てても machineKey は変わらない。外に出していた classic ASP.NET のサーバーは交換し、ウェブシェル・不審なプロセスを探す。</li>
+  </ul>
+
+  <h3>3. CISA KEV 12/10：TeamCity・FortiAnalyzer / FortiManager・PAN-OS</h3>
+  <ul>
+    <li>TeamCity CVE-2026-136858（9.1、ビルドエージェントのなりすまし）：2026.3 / 2026.2.3 / 2026.1.7。期限 12/13。</li>
+    <li>FortiAnalyzer / FortiManager（Cloud を含む）CVE-2026-147577（9.6、認証回避）：8.0.3 / 7.6.9。痕跡 <code>/tmp/a_auth_keys.bak</code>。期限 12/13。</li>
+    <li>PAN-OS CVE-2026-0342（8.3）：SAML 認証プロファイルを有効にしているときの署名検証の欠陥。12.2.4-h5・11.2.16-h4 など。期限 12/24。</li>
+    <li>Ivanti ITSM CVE-2026-126124（10.0）は 12/9 の修正の翌日にハニーポットで攻撃の試み（KEV には未掲載）。</li>
+  </ul>
+
+  <h3>4. Apache HTTP Server 2.4.72（12/9）：mod_http2 の重大な欠陥ほか14件</h3>
+  <ul>
+    <li>Critical の CVE-2026-137827：mod_http2 のヒープ破壊、コード実行のおそれ。2.4.17〜2.4.71 で HTTP/2 を有効にし、<code>Require host</code> か <code>HostnameLookups On</code> を使う構成。</li>
+    <li>Important：mod_ssl の use-after-free CVE-2026-121991 / CVE-2026-130807、mod_http2 の DoS CVE-2026-138782 / CVE-2026-141404。悪用・公開の実証コードは無い。Debian 12 は <code>2.4.72-1~deb12u1</code>。</li>
+  </ul>
+
+  <h3>5. PyPI <code>orjson</code>：修正版のない欠陥 4件（12/10 公表）</h3>
+  <ul>
+    <li>CVE-2026-111182（キーのすり替え、2.0.10〜3.13.0）・CVE-2026-120506（ヒープあふれ、3.10.6〜3.13.0）・CVE-2026-111186（3.12.0 / 3.13.0）・CVE-2026-111189（use-after-free、3.5.0〜3.13.0）。コード実行の実証あり、悪用は無い。保守者が応答せず修正版なし、版を下げても直らない。</li>
+    <li>外から来た JSON は標準の <code>json</code> か <code>pydantic_core</code> で読む。Trail of Bits のフォーク meteorjson も選択肢。</li>
+  </ul>
+
+  <h3>6. NHN テコラスへの侵入：メール配信 MMDS の DKIM の秘密鍵が漏れたおそれ</h3>
+  <ul>
+    <li>12/6 に侵入、12/7 から全サービス停止（12/10 15時時点）。MMDS の DKIM 署名鍵・送信ログ・本文・ハッシュ化したパスワードが漏れたおそれ。使っていれば MMDS の DKIM のレコードを DNS から消し、使い回した認証情報を変える。</li>
+    <li>Cygames（ウマ娘など）は緊急メンテナンスで AWS へ移行、LivePocket は 12/7 の送信メール（氏名・注文内容・認証コード）が漏れたおそれ。</li>
+  </ul>
+
+  <h3>7. 続いている話</h3>
+  <ul>
+    <li>Chrome・Edge の P-256 鍵の CA の不信任（2027/3/15）・eMudhra・HashiCorp の署名鍵：新しい公式の発表は見つからない。チェーンの確認と版の固定は続ける。</li>
+    <li>Exchange の OWA のゼロデイ CVE-2026-145693 は CISA の期限（12/10）を過ぎたが恒久的な修正はまだ。緩和策が効いているか確認を。Next.js のセキュリティリリースは 12/15 の予定。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.security-next.com/194002">モンベル（Security NEXT）</a> ／ <a href="https://www.gakken.co.jp/ja/news/20269370289940480.html">学研 Gakken ID（学研）</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/09/004056">NHN テコラス（piyolog）</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/10/074352">NemesIIS の続報（piyolog）</a></li>
+    <li><a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">IIS の定例外の更新（MSRC）</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> ／ <a href="https://httpd.apache.org/security/vulnerabilities_24.html">Apache HTTP Server 2.4 の脆弱性</a></li>
+    <li><a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html">orjson</a> ／ <a href="https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html">Fortinet</a> ／ <a href="https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html">PAN-OS</a> ／ <a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html">Ivanti ITSM</a> ／ <a href="https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html">Apache 2.4.72</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
