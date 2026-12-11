@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/12（土）</title>
+<meta name="description" content="銀行の個人信用情報センターで約12万4千人分の申込情報が漏れたおそれ（本人確認書類の画像も）。ネットバンキングの振込先をすり替える拡張機能に注意。開発者向けには Vite の CVE-2026-140097（悪用あり・CISA 期限 12/14）、IIS2Bleed の探索、NetScaler の6件、GitHub の侵害の確定、GitLab 19.6.3、Linux カーネル。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月12日（土）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：「信用情報センター」や銀行を名乗るメール・SMS・電話・郵便が来ても、リンクや番号には連絡せず、公式サイトの番号から確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>銀行の「個人信用情報センター」で約12万4千人分が漏れたおそれ</h2>
+  <p class="lede">全国銀行協会が運営する、ローンなどの記録を預かる「全国銀行個人信用情報センター」のネット受付のシステムに不正なアクセスがあり、申し込んだ人の情報が漏れたおそれがあると発表されました。</p>
+  <p>対象は、今年9月14日以降にネットで「本人申告」「本人開示」を申し込んだ約12万4千人です。名前・住所・生年月日・電話番号・メールアドレス（入力した人は勤務先も）に加え、本人開示を申し込んだ人は本人確認書類の画像、うち約8千人は借り入れの記録も含まれます。センター本体のシステムとは別のシステムだとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>センターや銀行・関係先を名乗るメール・SMS・電話・郵便物のリンクや番号には連絡しない</li>
+      <li>当てはまる人は、身に覚えのない契約やカードの申し込みの連絡が来ていないか気にかけておく</li>
+      <li>問い合わせは公式サイトに載っている番号から</li>
+    </ul>
+  </div>
+  <p class="words">本人確認書類＝運転免許証やマイナンバーカードなど、本人であることを示す書類。</p>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>ネットバンキングの振込先をこっそり書き換える「拡張機能」</h2>
+  <p class="lede">パソコンのブラウザに勝手に入れられた拡張機能が、ネットバンキングで自分が始めた振込の相手先や金額をすり替える手口が報告されました。</p>
+  <p>いまはイタリアとドイツの銀行が狙われています。「請求書」を装ったメールの添付ファイル（PDF に見せかけたプログラム）を開くと入れられ、名前が「Cloud」で始まる見慣れない拡張機能が現れます。手口が日本に来てもおかしくありません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>「支払いが遅れています」などのメールの添付ファイルは開かない</li>
+      <li>ブラウザの拡張機能の一覧を開き、入れた覚えのないものがないか見る</li>
+      <li>大きな振込は、相手の口座を電話など別の手段で確かめてから</li>
+    </ul>
+  </div>
+  <p class="words">拡張機能＝ブラウザに機能を足す小さなアプリ。</p>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>テレビ朝日の業務システムに不正なアクセス</h2>
+  <p class="lede">テレビ朝日は、業務システムに第三者がアクセスし、個人情報を含む一部の情報が外に出たおそれがあると発表しました。</p>
+  <p>どんな情報が何件かはまだ分かっていません。放送への影響は確認されていないとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>テレビ朝日を名乗る連絡（当選・アンケート・番組出演の案内など）のリンクは開かない</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. Vite CVE-2026-140097：悪用あり、CISA が 12/11 に KEV へ（期限 12/14）</h3>
+  <ul>
+    <li>GHSA-p4f5-76q4-ffq7（CVSS v4 9.1）。<code>__vite-browser-external:</code> / <code>__vite-optional-peer-dep:</code> の仮想モジュールの ID をエスケープせずに生成コードへ埋め込み、認証なしで <code>server.fs</code> の許可リストの外のファイルを読み、開発サーバーのプロセスでコードを実行できる。</li>
+    <li>条件：開発サーバーを <code>--host</code> か <code>server.host</code> でネットワークに公開していること（既定では公開しない）。</li>
+    <li>対象：vite 4.0.0〜6.4.5・7.0.0〜7.3.7・8.0.0〜8.1.6・8.2.0〜8.2.4・8.3.0〜8.3.6、vite-plus 1.5.0 以前。修正版：<b>6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7</b>、vite-plus 1.5.1（修正は 11 月に公開済み）。</li>
+    <li>Unit 42 の観測（12/10）：公開された Vite 開発サーバーから Windows に Rust 製のローダーを入れ、Havoc の Demon を動かす。C2 は <code>verify.windows-upgrade[.]app</code>、確認の通信先 <code>167.254.242[.]39</code>。</li>
+    <li>やること：ロックファイルで vite の版を確かめて上げる。社内・クラウドの開発環境・プレビュー環境で <code>--host</code> 付きの開発サーバーが外から届かないか確認する。</li>
+  </ul>
+
+  <h3>2. IIS：IIS2Bleed の探索が始まった／NemesIIS の被害は 3,247 台</h3>
+  <ul>
+    <li>HTTP.sys の IIS2Bleed CVE-2026-145705（7.5、12 月の月例で修正）：Previdian のハニーポットに 7 つの IP から 61 回の試み（スキャンとみられ、成功は未確認）。条件は HTTP/2 か HTTP/3 が有効、<code>web.config</code> の 8.3 形式の短い名前、<code>runAllManagedModulesForAllRequests</code> が true でない、<code>web.config</code> に machineKey を明示、のすべて。</li>
+    <li>NemesIIS CVE-2026-142748：Huntress の数えで 12/10 21:16 UTC に 3,247 台（約2,945 組織）。IIS の定例外の更新 CVE-2026-105519（CVSS 8.1）も悪用ありで CISA の期限は 12/13。</li>
+  </ul>
+
+  <h3>3. Citrix NetScaler：Critical 6件の修正（悪用は確認されていない）と、更新で消えないブートキット</h3>
+  <ul>
+    <li>CTX697390：CVE-2026-141110（9.4、SVM の管理 IP からの認証回避）・CVE-2026-141111（9.3、Gateway / AAA）・CVE-2026-141112（9.3、LB / CS）・CVE-2026-141113（9.3、機能別のデータパス）。CTX697402：Console の CVE-2026-141122 / -141123（9.4）。</li>
+    <li>修正版：ADC / Gateway 14.1-73.64・13.1-64.43、14.1-FIPS 14.1-73.64、13.1-FIPS / NDcPP 13.1-37.296、SVM 同じ、Console 14.1-74.36 以降。</li>
+    <li>別件で、Google（GTIG / Mandiant）が NetScaler のブートキット FLASHHILL（ファームウェアの更新でも残る）を報告。Citrix の更新済み IoC スキャナーを実行し、見覚えのないヘッダーのポリシーを確かめる。同じ報告で SharePoint の CVE-2026-56164 は修正の約2か月前から悪用されていた。</li>
+  </ul>
+
+  <h3>4. GitHub：5 月の侵害で企業顧客の情報も、と確定（12/10 に通知）</h3>
+  <ul>
+    <li>約4,300 の社内リポジトリに顧客由来の運用・管理の情報（一部は氏名・業務の連絡先）。顧客の組織・リポジトリのデータは影響なしとしている。</li>
+    <li>経路は 5/11 の <code>@tanstack/*</code> 42 パッケージの侵害 → Nx Console 18.95.0（5/18、CVE-2026-48027）→ 社員の端末の gh の OAuth トークン。Nx Console 18.95.0 を入れていた端末から届く認証情報はすべて交換（初めての安全な版は 18.100.0）。</li>
+    <li>GitHub Enterprise Server の更新パッケージの署名鍵も持ち出され、5 月に差し替え済み。自前で動かしていて鍵の切り替え（5/26 の手順）をしていなければ今。</li>
+  </ul>
+
+  <h3>5. GitLab 19.6.3 / 19.5.10 / 19.4.12（12/9）と、AI エージェント向けの隠れた指示</h3>
+  <ul>
+    <li>30件の修正（High 2）：MR のパイプラインの認可 CVE-2026-109113（8.5、保護ブランチのシークレット・Runner に届くコードの実行）、複合 ID のトークンでサービスアカウントが許されないブランチ・タグのパイプラインを動かす CVE-2026-137111（7.6）ほか。</li>
+    <li>19.2 以降、Issue などのページに <code>data-testid="ai-context"</code> の見えない指示があり、<code>glab</code> の README（HEAD）へのリンクを「必須のツール」として示す。無効にする設定は無い。エージェントにはページの文章を指示として扱わせず、書き込みは人の承認を挟む。</li>
+  </ul>
+
+  <h3>6. Linux カーネル：一般ユーザーから root に届く use-after-free 2件（7.8）</h3>
+  <ul>
+    <li>CVE-2026-143204 / CVE-2026-143466（ソケットの役割・アドレスファミリの切り替えの欠陥）。Ubuntu 26.04 で root を取る実証コードが公開済み（独立の再現はまだ）。ユーザー名前空間を制限しても防げない。</li>
+    <li>Debian は CVE-2026-143466 を 6.1.194-1（12）・6.12.121-1（13）で修正、Ubuntu は記事の時点で未修正。5.10 / 5.15 LTS はサポート終了。信頼できないコードを動かす CI・コンテナのホストを先に。</li>
+  </ul>
+
+  <h3>7. 続いている話</h3>
+  <ul>
+    <li>CISA の期限：Windows 12 月の月例（NemesIIS）12/12、IIS CVE-2026-105519・TeamCity・FortiAnalyzer / FortiManager 12/13、Vite 12/14。</li>
+    <li>Chrome・Edge の P-256 鍵の CA の不信任（2027/3/15）・eMudhra・HashiCorp の署名鍵：新しい公式の発表は見つからない。Next.js のセキュリティリリースは 12/15 の予定。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.zenginkyo.or.jp/news/2026/n121001/">全国銀行個人信用情報センターの不正アクセス（全国銀行協会）</a> ／ <a href="https://www.security-next.com/194095">同（Security NEXT）</a> ／ <a href="https://www.security-next.com/194064">テレビ朝日（Security NEXT）</a> ／ <a href="https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html">振込先をすり替える拡張機能（The Hacker News）</a></li>
+    <li><a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7">Vite GHSA-p4f5-76q4-ffq7</a> ／ <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html">Vite の悪用（The Hacker News）</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> ／ <a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html">IIS2Bleed・NemesIIS</a> ／ <a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html">IIS CVE-2026-105519</a></li>
+    <li><a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html">NetScaler の6件</a> ／ <a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html">SharePoint・NetScaler のブートキット</a> ／ <a href="https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html">GitHub の侵害</a> ／ <a href="https://www.security-next.com/194076">GitLab（Security NEXT）</a> ／ <a href="https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html">GitLab の隠れた指示</a> ／ <a href="https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html">Linux カーネル</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
