@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/13（日）</title>
+<meta name="description" content="暗号資産のハードウェアウォレット Ledger の一部で秘密鍵が漏れるおそれ（更新して資金を移す）。3D プリンター用ソフトの公式の配布物に不正なプログラム。総務省の統計の窓口で 2,274件。開発者向けには HCP Terraform の侵害、NemesIIS と ARTEX、Vite の CISA 期限 12/14。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月13日（日）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：ソフトの「更新のお知らせ」はメールやメッセージのリンクから開かず、アプリの中や公式サイトから更新しましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>暗号資産の「ハードウェアウォレット」Ledger の一部で、鍵が漏れるおそれ</h2>
+  <p class="lede">暗号資産を保管する小さな機器「Ledger」の一部のアプリに、使い続けると秘密の鍵を割り出されるおそれのある欠陥が見つかり、Ledger は更新したうえで資金を新しいアカウントへ移すよう呼びかけています。</p>
+  <p>対象はビットコインの「Taproot」（<code>bc1p</code> で始まるアドレス）と、ほか7つのアプリです。すでに行った取引の記録は公開されているので、更新するだけでは足りず、資金の移動が必要とされています。被害とみられる引き出しも見つかっています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>Ledger を使っている人は、公式アプリ「Ledger Wallet」から機器とアプリを更新し、案内どおり資金を新しいアカウントへ移す</li>
+      <li>「更新してください」というメールやメッセージのリンクは開かない。復元用の 24 個の単語は誰にも教えない（Ledger が聞くことはない）</li>
+    </ul>
+  </div>
+  <p class="words">ハードウェアウォレット＝暗号資産の鍵をネットから切り離して保管する専用の機器。</p>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>公式サイトから配られていたソフトに不正なプログラム（3D プリンター用）</h2>
+  <p class="lede">3D プリンター用ソフト「Lychee Slicer」の Windows 版の公式の配布ファイルが、11月30日から12月3日まで、パソコンを遠くから操られる不正なプログラム入りのものに差し替えられていました。</p>
+  <p>約1,000人がダウンロードした可能性があります。ソフトを消しても不正なプログラムは残ります。Mac と Linux は対象外です。公式サイトからでも、こうしたことは起こりえます。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>この期間に Windows 版を入れた人は、別の端末からパスワードを変え、パソコンを初期化する（くわしくは開発元の案内を確かめる）</li>
+      <li>ソフトを入れるときは、Windows に表示される「発行元」が正しい会社かを見る</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>総務省の統計データの申し込み窓口から 2,274件</h2>
+  <p class="lede">総務省は、統計データの利用を申し込む窓口「e-Micro」に不正なアクセスがあり、利用者の名前・メールアドレス・所属先 2,274件が漏れたと発表しました。</p>
+  <p>パスワードは漏れていないとしています。窓口は止めてあり、当てはまる人には個別に連絡するとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>総務省・統計センターを名乗るメールや電話が来たら、公式サイトで確かめてから対応する</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. HashiCorp：HCP Terraform に不正アクセス、一部の顧客に影響（サービスは停止中）</h3>
+  <ul>
+    <li>12/10 に不正アクセスを報告してサービスを停止、12/11 に告知を更新し「一部の顧客」に影響、対象には直接通知。経路・開始時期・顧客のデータが見られたかは未公表。HCP Waypoint も影響の一覧に入っている。再開の時期は未定。</li>
+    <li>自前の Vault・Terraform・Packer・Boundary・Consul・Nomad は影響なし。公開済みのリリース・Terraform プロバイダー・Vault プラグインの完全性は確かめた、署名鍵 Signore1 が盗まれた証拠はなく、5日分の署名の記録に不正な署名はないとしている（鍵の取り替えの記載はない）。先週の CI の侵害との関係は書かれていない。</li>
+    <li>やること：通知の確認、監査ログと告知の IoC の確認。ワークスペース変数・変数セットの認証情報、state 内の秘密情報、user / team / organization / agent のトークンを書き出し、交換に備える（Aikido の勧め）。ロックファイルで版を固定し、Terraform・プロバイダーの自動更新は止めたまま、入手は Terraform Registry など公式の経路だけ。</li>
+  </ul>
+
+  <h3>2. NemesIIS：ARTEX が侵入した IIS で machineKey・DB の認証情報・Vault の参照を探す</h3>
+  <ul>
+    <li>Microsoft が多くの攻撃で AI の攻撃フレームワーク ARTEX を観測。コード実行の約1秒後から21分間、machineKey・アカウントとパスワードのハッシュ・HashiCorp Vault の参照を探し、ウェブシェルや GodPotato も試した。</li>
+    <li>被害は Huntress の数えで 3,374 台・約3,051 組織（12/11 夜 UTC）。新しい被害は1時間あたり約145台から約3台に減ったが、更新しないまま戻したサーバーは 5〜15 分で再び攻撃された。</li>
+    <li>やること：CVE-2026-142748（.NET Framework の 12 月の更新）と CVE-2026-105519（12/10 の定例外の更新）を当てて再起動（IIS の再起動・アプリケーションプールのリサイクルでは完了しない。CISA の期限は 12/13）。侵害を疑えば machineKey を交換（Web ファームは全台に同じ新しい鍵）し、DB の認証情報・Vault のトークン・接続文字列も交換。隠れた管理者・有効にされた WinRM / RDP・覚えのないタスク・w3wp.exe の不審な子プロセスを探す。Windows Server 2012 / 2012 R2 は更新がなく、外から外すのが勧め。</li>
+  </ul>
+
+  <h3>3. Ledger：共通 SDK の乱数の偏りで ECDSA / Schnorr の使い捨ての値が偏り、秘密鍵の割り出しに</h3>
+  <ul>
+    <li>Ledger の共通 SDK の乱数の API が値を一様に散らさず、署名がたまると鍵を復元できる。Bitcoin アプリ 2.6.0 で修正（変更履歴には明記されていない）。ほかに Kaspa・Qtum・Acre・Babylon Vault・Core・Hashi・Solar。</li>
+    <li>Galaxy Research は1つのアドレスで約55の署名入力の後に鍵が露出したとみる。暗号の実装で自前の乱数ヘルパーを使っている所は、RFC 6979 の決定的な nonce などに沿っているか見直す機会（こちらの推奨）。</li>
+  </ul>
+
+  <h3>4. Lychee Slicer 8.0.5（Windows）：公式インストーラーが 11/30 04:00〜12/3 11:00 UTC に差し替え</h3>
+  <ul>
+    <li>遠隔操作ツール入り。1分ごとに起き直し、タスク スケジューラから隠れる。痕跡はインストール先の <code>gadget.7z</code>・<code>Programs\python</code>。実行していれば端末を切り離し、別の端末から認証情報を交換し、Windows を初期化。正規版は同じ版番号なので署名の発行元（Mango 3D）を確かめる。</li>
+  </ul>
+
+  <h3>5. 続いている話</h3>
+  <ul>
+    <li>CISA の期限：IIS CVE-2026-105519・TeamCity・FortiAnalyzer / FortiManager 12/13、Vite CVE-2026-140097（vite 6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7、vite-plus 1.5.1）12/14。CISA の新しい追加は 12/11 の Vite の後に無い。</li>
+    <li>Chrome・Edge の P-256 鍵の CA の不信任（2027/3/15）・eMudhra：新しい公式の発表は見つからない。Next.js のセキュリティリリースは 12/15 の予定。</li>
+    <li>PyPI の <code>zotero-mcp-server</code> 0.18.1 / 0.18.2 が侵害されたとの集約サイトの記載がある（元の報告は未確認）。PyPI では最新が 0.18.0 で、0.18.1 / 0.18.2 は無い。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html">Ledger の署名の欠陥（The Hacker News）</a> ／ <a href="https://hackaday.com/2026/12/11/this-week-in-security-shaky-curves-nemesiis-hashicorp-keys-malicious-slicers/">Lychee Slicer の改ざん（Hackaday）</a> ／ <a href="https://sbbit.jp/article/cont1/189233">総務省 e-Micro（ビジネス+IT）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html">HCP Terraform の侵害（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html">NemesIIS と ARTEX（The Hacker News）</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> ／ <a href="https://pypi.org/project/zotero-mcp-server/">zotero-mcp-server（PyPI）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
