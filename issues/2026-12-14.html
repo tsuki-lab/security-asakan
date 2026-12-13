@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/14（月）</title>
+<meta name="description" content="イベントの申し込みサービス「eventos」から74社・約198万件が漏れたおそれ（東京ディズニーリゾートの一部の販売・抽選も）。開発者向けには npm の悪性パッケージ8件、Vite の CISA 期限 12/14、HCP Terraform の続報。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月14日（月）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：イベントやチケットの申し込み先を名乗るメール・SMS が来ても、リンクは開かず、公式サイトやアプリから確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>イベントの申し込みサービス「eventos」から約198万件が漏れたおそれ（ディズニーの一部も）</h2>
+  <p class="lede">イベントの申し込みやチケット販売に使われるサービス「eventos」の管理画面が破られ、これを使う74社のイベント会員の情報 約198万件が漏れたおそれがあると、運営会社が12月11日に発表しました。</p>
+  <p>漏れたおそれがあるのは、名前・連絡先・住所・生年月日・チケットの購入の記録・アンケートの答えなどで、イベントによって違います。クレジットカード番号とパスワードは含まれないとしています。東京ディズニーリゾートを運営する会社も12月12日に、ファンクラブ会員向けの鑑賞席の販売やグッズの抽選などが対象と発表しました（パークのチケットやホテル予約は対象外）。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>イベント・ライブ・展示会などの主催者を名乗るメールや SMS、電話のリンクは開かず、公式サイトから確かめる</li>
+      <li>買った物や申し込んだ内容を知っている連絡でも、本物とは限らない。お金や個人情報を求められたら疑う</li>
+      <li>同じパスワードをいろいろなサービスで使い回している人は、この機会に変える</li>
+    </ul>
+  </div>
+  <p class="words">管理画面＝サービスの運営者が中身を管理するための画面。ここが破られると、まとめて情報を取られやすい。</p>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。週末のため新しい動きは少なめです。</p>
+
+  <h3>1. eventos（bravesoft）：管理画面への総当たりで連携用の鍵が見られ、74社・約198万件</h3>
+  <ul>
+    <li>12/7 深夜から管理画面にパスワード総当たり、12/8 0:35 に管理用アカウント1件へ不正ログイン。管理画面に表示されていたシステム連携用の接続キーを閲覧され、そのキーで 12/8〜9 に74社のイベント会員情報を取得されたおそれ（12/10 に確認）。一部で書き換えの操作も。</li>
+    <li>対策として、不正アカウントの削除・接続元の制限・パスワードと接続キーの入れ替え済み。今後、2段階認証・WAF の強化・ログイン試行回数の制限の見直し・管理画面でのキーの非表示化を進める。</li>
+    <li>自分たちの管理画面でも、2段階認証、試行回数の制限、API キーを画面に平文で出さない（作成時だけ表示する）、キーの権限と接続元の制限を見直す機会（こちらの推奨）。</li>
+  </ul>
+
+  <h3>2. npm：12/13 に悪性と判定されたパッケージ8件（5件は macOS 向けバイナリの名前）</h3>
+  <ul>
+    <li><code>plasmite</code> 2.0.3、<code>dsh-blender-hud</code> 0.1.0 / 0.1.1、<code>@disjukr/execute</code> 0.1.11、<code>@threadedstack/wmd-darwin-arm64</code> 0.1.113 / 0.1.117 / 0.1.135、<code>@ttsc/graph-darwin-arm64</code> 0.39.8、<code>@undefineds.co/xpod-darwin-arm64</code> 0.4.38、<code>pairtty-darwin-arm64</code> 0.2.1、<code>@appthreat/parsa-darwin-x64</code> 2.0.3（OSV MAL-2026-21800〜21812）。</li>
+    <li>動作の説明は記録に無い。プラットフォーム別パッケージは本体の任意の依存として入るので、ロックファイルで名前と版を確かめる（<code>pnpm why</code> / <code>npm ls</code>）。入っていれば端末を侵害されたものとして扱い、別の端末から認証情報を交換する。</li>
+  </ul>
+
+  <h3>3. 続いている話</h3>
+  <ul>
+    <li>Vite CVE-2026-140097：CISA の期限は今日 12/14。vite 6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7、vite-plus 1.5.1 へ。<code>--host</code> で公開した開発サーバーは止める。CISA の新しい追加は 12/11 の Vite の後に無い。</li>
+    <li>HCP Terraform：12/11 の更新（一部の顧客に影響、対象には直接通知）の後、新しい告知は無く、サービスは停止のまま。顧客の秘密情報が取られたかは未公表。ロックファイルでの版の固定と自動更新の停止は続ける。</li>
+    <li>NemesIIS / IIS CVE-2026-105519：CISA の期限（12/12・12/13）は過ぎた。更新と再起動、侵害を疑えば machineKey と接続文字列の交換。</li>
+    <li>Chrome・Edge の P-256 鍵の CA の不信任（2027/3/15）・eMudhra：新しい公式の発表は見つからない。Next.js のセキュリティリリースは 12/15 の予定。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://news.yahoo.co.jp/articles/cf20c5730bcc1265dbc328bb5fe7310833631983">eventos に不正ログイン、74社の会員約198万件（ビジネス+IT／Yahoo!ニュース）</a> ／ <a href="https://news.web.nhk/newsweb/na/nd-20261211de90466">ブレイブソフト 約198万件（NHK）</a></li>
+    <li><a href="https://osv.dev/vulnerability/MAL-2026-21803">OSV MAL-2026-21803（@ttsc/graph-darwin-arm64）</a> ／ <a href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W">HCP Terraform の状況ページ</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
