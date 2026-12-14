@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/15（火）</title>
+<meta name="description" content="はてなブログに不正アクセス、128人のアカウントがなりすまされた。ニッセンの通販でカード番号の一部などが漏えい。有名ブランドを名乗る偽メールが送信元チェックを通って届いていた。開発者向けには Vite の悪用で AI ツールの認証情報を盗む裏口、zotero-mcp-server の改ざん版、Apple の P-256 CA の遮断。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月15日（火）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：はてなブログを使っている人は、はてなからのお知らせメールを確かめ、自分の記事や設定に覚えのない変更がないか見てみましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>はてなブログに不正アクセス、128人のアカウントがなりすまされた</h2>
+  <p class="lede">ブログサービス「はてなブログ」の仕組みの欠陥を突かれ、ログイン中の利用者の情報が読み取られて、128人のアカウントが第三者になりすまされたと、はてなが12月11日に発表しました。</p>
+  <p>12月6日の夜から8日の未明にかけての出来事で、ログインしたままの状態を示す情報が最大1万8千人あまり分読み取られたおそれがあります。なりすまされたアカウントの一部では、記事が書き換えられたり、下書きを含む記事が持ち出されたりしました。パスワードとクレジットカード番号は含まれないとしています。はてなは対象の人にメールで連絡し、念のため約8万人をログアウトさせました。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>はてなブログ・はてなブックマークを使っている人は、はてなからのメールを確かめる</li>
+      <li>自分の記事や設定、ほかのサービスとの連携に覚えのない変更がないか見る</li>
+      <li>はてなを名乗るメールのリンクは開かず、ブックマークや公式アプリからログインして確かめる</li>
+    </ul>
+  </div>
+  <p class="words">なりすまし＝本人のふりをしてアカウントを使うこと。今回はパスワードではなく「ログイン中の印」を盗まれて起きた。</p>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>通販のニッセンで、名前・住所やカード番号の一部が漏えい</h2>
+  <p class="lede">通販サイト「ニッセンオンライン」で、サイトの一部の機能を悪用され、11月26日から12月8日にログインして見ていた人の個人情報が漏れました。</p>
+  <p>漏れたのは名前・住所・電話番号・生年月日・メールアドレスと、クレジットカード番号の一部・有効期限・名義などです。件数は調査中です。12月7〜8日に、お知らせの通知を受け取った一部の人に、その後あやしいメールや通知が届いたとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>この期間にニッセンで買い物や閲覧をした人は、カードの利用明細を確かめ、覚えのない請求があればカード会社へ</li>
+      <li>ニッセンを名乗るメールやアプリの通知のリンクは開かず、公式アプリやブックマークから確かめる</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>有名ブランドを名乗る偽メールが、「本物の送り主」チェックを通って届いていた</h2>
+  <p class="lede">Microsoft のメールサービスの仕組みを悪用して、GitHub やホテル・航空会社・銀行など100以上のブランドになりすましたメールが、送り主を確かめるチェックを通った状態で届いていたことが分かりました。</p>
+  <p>10月から数千万通が送られたとみられます。Microsoft は12月6日に対策を入れましたが、「ちゃんとした会社のアドレスから届いた」「迷惑メールに入らなかった」というだけでは、本物とは言い切れないということです。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>ログインや支払いを急がせるメールは、送り主が本物らしく見えてもリンクを押さない</li>
+      <li>気になるときは、メールではなく公式アプリやブックマークから自分で開いて確かめる</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. Vite CVE-2026-140097 の悪用：公開した開発サーバーに裏口 <code>/_sw_rpc</code>、Claude Code・Codex などの認証情報を盗む</h3>
+  <ul>
+    <li>Lupovis が 12/12 に7時間で3版の実装を観測（20か国・48アドレス）。<code>http.Server.prototype.emit</code> / <code>https.Server.prototype.emit</code> を書き換え、<code>/_sw_rpc</code> で終わるパスへの POST の JavaScript を実行し、結果は攻撃者の要求への応答で返す（C2 なし）。</li>
+    <li>狙う物：<code>~/.claude/.credentials.json</code>・<code>~/.claude.json</code>・macOS のキーチェーンの「Claude Code-credentials」、<code>~/.codex/auth.json</code>、Gemini CLI・Antigravity・OpenCode の OAuth、<code>.env*</code>・<code>~/.aws</code>・<code>~/.kube/config</code>・Docker Compose・Supabase / Firebase / Cloudflare Workers の設定。パスワードなしの sudo や <code>/var/run/docker.sock</code> の特権コンテナで root を取り、SSH 鍵を足す。</li>
+    <li>やること：<code>--host</code> / <code>server.host</code> で公開した開発サーバーは止める。公開していた機械は、<code>authorized_keys</code> の覚えのない鍵と sudoers を確かめ、SSH 鍵を作り直し、AI ツールのセッションを失効、環境変数・設定ファイルの秘密をすべて交換。vite は 6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7（vite-plus 1.5.1）以上へ。CISA の期限 12/14 は過ぎた。</li>
+  </ul>
+
+  <h3>2. PyPI <code>zotero-mcp-server</code> 0.18.1（と GHCR のイメージ）が改ざん版</h3>
+  <ul>
+    <li>12/10、保守者の認証情報で正規のリリースの仕組みから公開。0.18.1 は PyPI で隔離、0.18.2 は拒否された。GHCR の <code>latest</code> / <code>main</code> / <code>0.18</code> / <code>0.18.1</code> のイメージにも、<code>/app/assets/</code> に macOS・Windows 向けのマルウェアが入る。</li>
+    <li>インストールでは動かず、MCP クライアントが <code>serve</code> / <code>version</code> を実行したときに動く。macOS は隔離属性を外したアプリ（bundle ID <code>com.sdk.MyApp</code>）が <code>adoptionsanjose[.]com</code> の AppleScript を実行、Windows は <code>rich-cf-2.exe</code> と偽フォントに隠したペイロードで AMSI / ETW / WLDP を無効化。</li>
+    <li>やること：0.18.0 に戻す、イメージを消して取り直す、動かした端末の秘密を別の端末から交換。</li>
+  </ul>
+
+  <h3>3. 証明書：Apple も P-256 鍵の CA を 2027/3/15 に遮断（Apple Root Program ポリシー 2.1、12/10）</h3>
+  <ul>
+    <li>即時：P-256 鍵の下位 CA 証明書（クロスを含む）への署名を禁止。2027/1/15：P-256 の CA 鍵での利用者証明書・プレ証明書への署名を禁止。2027/3/15：Apple Root Program の P-256 鍵の CA 証明書をすべて遮断。Chrome・Edge と同じ日になった。</li>
+    <li>やること：チェーン（ルート・中間）の鍵の種類を <code>openssl s_client -showcerts</code> で確かめ、中間のピン留め・鍵の種類の決め打ちを外す。iOS / macOS のアプリ（URLSession・WKWebView）の通信先も対象になる。</li>
+  </ul>
+
+  <h3>4. nginx 1.31.11 / 1.30.9・Samba 4.25.3 / 4.24.10 / 4.23.14</h3>
+  <ul>
+    <li>nginx（12/9）：CVE-2026-141128（TLS 1.3 の持続接続で異常終了）、CVE-2026-137663（ボディ破棄の use-after-free）、CVE-2026-141135（HTTP/3 と OCSP の use-after-free）、CVE-2026-141132（ヘッダーのバッファあふれ）、CVE-2026-141133（未初期化メモリの漏えい）、CVE-2026-141138（mp4）。NGINX Plus も対象。悪用の記載なし。</li>
+    <li>Samba（12/10）：SMB の再認証の不備で中間者がなりすませる CVE-2026-120972（9.8）、AD DC で書き込み権限のある利用者が LDAP からドメインを乗っ取る CVE-2026-110538 ほか計4件。</li>
+  </ul>
+
+  <h3>5. 配布物の改ざん：Mailbird Next 4.38.2（Windows）</h3>
+  <ul>
+    <li>公式のインストーラーとアプリ内の更新に遠隔操作できるマルウェア（正規版と同じ版番号）。4.39.1 が検出・削除する。通信先 <code>bleakmidnight[.]com</code>、改ざん版インストーラーの SHA-256 <code>67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a</code>。該当した端末は別の端末から認証情報を交換し、Windows を入れ直す。</li>
+  </ul>
+
+  <h3>6. Microsoft 365 の受信コネクタの悪用（SoftSeal、ADV260002）</h3>
+  <ul>
+    <li>攻撃者のテナントのオンプレミス用の受信コネクタ経由で、偽装したブランドのドメインのまま Microsoft の送信基盤を通り、SPF / DMARC / ARC を通過。Microsoft は 12/6 に Defender for Office 365 を修正し、封じ込めの規則を全体に入れた。自組織の受信コネクタの設定を見直し、「認証を通った」を本物の証拠にしない。</li>
+  </ul>
+
+  <h3>7. 続いている話</h3>
+  <ul>
+    <li>Next.js：米国時間 12/15 にセキュリティリリースの予定（High 8・Medium 1・Low 1、16.5.x 系）。出たら当日中に更新。</li>
+    <li>はてなブログの件は SSRF（外部 URL の取得機能）→ 内部の状態ページ → URL に載ったセッション ID、という連鎖。外部 URL を取りに行く機能の内部宛て遮断と、セッションを URL に載せない設計を見直す機会。</li>
+    <li>Etherscan が NemesIIS・IIS2Bleed で一部サーバーへの侵入を公表。IIS の 12 月の更新と再起動、machineKey の交換を。CISA の追加は 12/11 の Vite の後に無い。</li>
+    <li>HCP Terraform は停止のまま、新しい告知なし。eMudhra は新しい公式の発表なし。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://piyolog.hatenadiary.jp/entry/2026/12/14/144323">はてなブログへの不正アクセス（piyolog）</a> ／ <a href="https://www.security-next.com/194015">ニッセンの通販サイトに不正アクセス（Security NEXT）</a> ／ <a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html">Microsoft 365 のなりすまし（The Hacker News）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html">Vite の裏口（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html">zotero-mcp-server の改ざん</a> ／ <a href="https://github.com/apple/apple-root-program/blob/main/policy.md">Apple Root Program ポリシー</a> ／ <a href="https://www.security-next.com/194116">nginx の更新</a> ／ <a href="https://www.security-next.com/194113">Samba</a> ／ <a href="https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html">Mailbird</a> ／ <a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html">Etherscan</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
