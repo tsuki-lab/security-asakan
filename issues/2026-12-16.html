@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/16（水）</title>
+<meta name="description" content="セコムトラストシステムズのサイトの身分証（証明書）約14万件が12/19に無効になり、一部のサイトで警告が出るおそれ。コーセー「コスメデコルテ」のオンライン相談で顔写真など約3千人分が流出。大学の証明書発行サービスにも不正アクセス。開発者向けには Next.js 16.5.2 / 15.5.31、自己増殖する NemesIIS のワーム、vCenter の悪用、GitLab の緊急更新。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月16日（水）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：12月19日以降、いつも使うサイトで「この接続は安全ではありません」と出たら、そのまま進んで入力せず、時間をおくか運営元に知らせましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>12月19日、国内の一部サイトで「安全ではありません」の警告が出るおそれ</h2>
+  <p class="lede">セコムトラストシステムズ（サイトの身元を保証する会社）が発行した、サイトの身分証（証明書）約14万件が、12月19日に一斉に無効になります。</p>
+  <p>身分証の番号の作り方が決まりを満たしていなかったため、ブラウザの会社の判断を受けて無効にすることになりました。情報が漏れたわけではありません。ただ、期限までに新しい身分証に入れ替えていないサイトは、ブラウザに警告が出たり、つながらなくなったりします。役所・大学・病院などのサイトも含まれる可能性があります。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>19日以降に警告が出たサイトでは、パスワードやカード番号を入れない（「詳細」から無理に進まない）</li>
+      <li>急ぎの手続きは、電話や窓口など別の方法を使い、運営元に警告が出ていることを知らせる</li>
+    </ul>
+  </div>
+  <p class="words">サイトの身分証（証明書）＝「このサイトは本物です」とブラウザに示す電子的な証明。無効になると、ブラウザが「本物か確かめられない」と警告を出す。</p>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>コーセー「コスメデコルテ」のオンライン相談で、顔写真など約3千人分が流出</h2>
+  <p class="lede">化粧品のコーセーは12月15日、「コスメデコルテ」のオンラインカウンセリングに不正アクセスがあり、2,958人分の顔写真や、氏名・住所などが流出したと発表しました。</p>
+  <p>流出したのは顔写真のほか、メールアドレス・氏名・住所・生年月日・電話番号・肌の解析結果などで、パスワードとクレジットカードの情報は含まれないとしています。12月8日夜に入られ、サービスは止めています。一部の人には、身に覚えのない案内メールが届きました。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>このサービスを使ったことがある人は、コーセーやコスメデコルテを名乗るメール・SMS のリンクを開かない</li>
+      <li>顔写真や肌の悩みに触れて信用させようとする連絡にも注意し、確かめるときは公式サイトから</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>大学の在籍・卒業証明書をネットで頼むサービスに不正アクセス</h2>
+  <p class="lede">NTT西日本が大学などに提供する「証明書発行サービス」に不正アクセスがあり、一部の大学で学生の証明書が不正にダウンロードされたおそれがあります。</p>
+  <p>12月10日に止められ、再開は決まっていません。漏れたおそれの連絡を受けたと公表した大学は少なくとも7校あり、ほかにも確認中の大学があります。件数や、どの証明書が取られたかは、まだ公表されていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>在学生・卒業生は、自分の大学のお知らせを確かめる</li>
+      <li>大学や NTT西日本を名乗る、成績や在籍に触れた不審なメール・SMS・電話に注意する</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. セコムトラストシステムズの TLS / S/MIME 証明書の大量失効（12/19）</h3>
+  <ul>
+    <li>シリアル番号の生成が Java の SHA1PRNG を起動時刻由来の値でシードしており、再現できた（Bugzilla 2096366）。Mozilla が 12/11 に BR 非適合と判断し、STS は失効を決めた。対象は15の発行 CA、有効な TLS 141,218件・S/MIME 1,961件（11/30 時点）。鍵の漏えいはない。</li>
+    <li>セコムパスポート for Web：OV と SR3.0 のうち、有効期間の開始が 11/5 19:57 より前のもの（EV は対象外）を 12/19 に失効。JPRS サーバー証明書（従来版・ACME 版）：11/5 23:00 より前の発行分を 12/19 0 時から順次失効。UPKI（NII Open Domain CA G7 / G8 と S/MIME）は NII の案内に従う。</li>
+    <li>やること：発行者と有効期間の開始日時で対象か確かめ、19日より前に再発行して入れ替える。JPRS の ACME 版は ARI 対応のクライアントなら自動で更新される。証明書を同梱・固定している機器・アプリにも注意。</li>
+  </ul>
+
+  <h3>2. Next.js 16.5.2 / 15.5.31（12/15 のセキュリティリリース）</h3>
+  <ul>
+    <li>High 6件：Server Action のリダイレクトの連鎖で外部にプラットフォームの認証情報が漏れる（GHSA-4f2j-f7g9-g3gf）、<code>distDir</code> が公開ディレクトリと重なると Server Action の暗号鍵が漏れる（GHSA-rq6j-fh97-5944）、ストリーミングの Route Handler への HEAD で DoS（GHSA-88fg-wmqf-r2vf）、クロスオリジンの Link の prefetch で XSS（GHSA-v7pf-f7p7-pj9g）、画像最適化の TIFF・極端な縦横比の PNG で DoS（GHSA-8887-pcm3-cj28 / GHSA-7v27-pfr2-q832）。Medium：重複したクエリでの middleware の認可回避、Turbopack のフォント取得が侵害された CA を信頼。</li>
+    <li>今回から Proxy（middleware）の回避は脆弱性として扱わない。認可は Server Components・Server Actions・Route Handler・データアクセス層で行う。</li>
+    <li>やること：<code>next@16.5.2</code> か <code>next@15.5.31</code> へ。16.4 以前は 16.5 への更新が必要。</li>
+  </ul>
+
+  <h3>3. NemesIIS（CVE-2026-142748）に自己増殖するワーム、トレンドマイクロも被害</h3>
+  <ul>
+    <li>ESET が「NemesIIS Autohunt」を公表。国ごとの /16 を 80 / 443 で走査し、IIS / ASP.NET を見つけて感染を広げる。その後に Cobalt Strike・情報窃取・採掘・ランサムウェア（Mallox など）、隠しの管理者 <code>nmsadm</code> と RDP / WinRM の有効化。被害は Huntress の数えで 3,395台以上（12/12）。</li>
+    <li>トレンドマイクロはパートナーポータルの IIS サーバーから、一部顧客の氏名・会社名・メール・ユーザー名とポータルのログインパスワードが取られたと公表。</li>
+    <li>やること：12 月の更新を当てて再起動、IIS のログを保全、ウェブシェルを探し、machineKey と認証情報を交換。</li>
+  </ul>
+
+  <h3>4. CISA KEV（12/15）：VMware vCenter・ONLYOFFICE Workspace</h3>
+  <ul>
+    <li>vCenter の VMware Directory Service の認証回避 CVE-2026-123903（9.8、11/24 の VMSA-2026-0011）と ONLYOFFICE Workspace の CVE-2026-142119。期限はどちらも 12/18。vCenter の修正版は 8.0 U3m・9.0.2.0300・9.1.2 と報じられている（公式の告知で確かめてから）。</li>
+    <li>Citrix NetScaler SVM の CVE-2026-141110 は、AI エージェントとみられる攻撃者が公開 PoC で設定を盗んだ例（Defused）。14.1-73.64 / 13.1-64.43 以降へ、SVM の管理画面を外に出さない。</li>
+  </ul>
+
+  <h3>5. GitLab 19.6.4 / 19.5.11 / 19.4.13（同梱の ExifTool、Critical）</h3>
+  <ul>
+    <li>同梱の ExifTool 13.20〜13.68 未満の欠陥 CVE-2026-151084。自前の GitLab は更新を。</li>
+  </ul>
+
+  <h3>6. サプライチェーン</h3>
+  <ul>
+    <li>npm で悪性と判定（OSV、12/14〜15）：<code>claude-code-privacy-guard</code> 1.0.4、<code>stillwatch</code> 0.1.0-alpha.3、<code>@xuansi/darwin-arm64</code> 0.8.0、<code>dgedgyuyb</code>。入れた端末は侵害されたものとして、秘密を別の端末から交換。</li>
+    <li>GitHub の <code>bex-co/bex</code>：保守者の名義で main に直接 push され、CI が kubeconfig を外へ送り、秘密をエンコードして公開ログに出した（ログの印 <code>EXFILB64::</code>）。公開リポジトリの CI ログも流出経路になる前提で、値に基づくマスクを過信しない。</li>
+  </ul>
+
+  <h3>7. 続いている話</h3>
+  <ul>
+    <li>Vite CVE-2026-140097 の裏口 <code>/_sw_rpc</code>：公開していた開発機は鍵と AI ツールのセッションを交換。</li>
+    <li>P-256 鍵の CA：Chrome・Edge・Apple とも 2027/3/15 に遮断。eMudhra・HCP Terraform は新しい公式の発表なし。</li>
+    <li>iOS 27.3 で iCloud プライベートリレーの実 IP の漏れ（WebTransport）が再発したと研究者。修正までロックダウンモードで回避できる。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://piyolog.hatenadiary.jp/entry/2026/12/15/074637">セコムトラストシステムズのサーバー証明書の失効（piyolog）</a> ／ <a href="https://news.yahoo.co.jp/articles/f9277da0b10f1b51ce137fe05bb61d1377858536">コスメデコルテの顧客の顔写真が流出（WWDJAPAN / Yahoo!ニュース）</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/15/074222">NTT西日本の証明書発行サービスへの不正アクセス（piyolog）</a></li>
+    <li><a href="https://nextjs.org/blog/december-2026-security-release">Next.js December 2026 Security Release</a> ／ <a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html">NemesIIS のワーム（The Hacker News）</a> ／ <a href="https://www.security-next.com/194244">トレンドマイクロの流出（Security NEXT）</a> ／ <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> ／ <a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">NetScaler の悪用</a> ／ <a href="https://www.security-next.com/194234">GitLab の緊急更新</a> ／ <a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html">bex の CI 侵害</a> ／ <a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html">iOS 27.3 の Private Relay</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
