@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/17（木）</title>
+<meta name="description" content="iPhone・Mac に、すでに悪用された欠陥の修正を含む更新（iOS 27.3 / macOS 27.3）。お名前.com レンタルサーバー・ConoHa WING で一部のサーバーのデータが見られたおそれ。ゴルフ用品の通販で約3万人分の問い合わせ情報が流出。開発者向けには CISA の 22件の追加（Next.js CVE-2025-29927・Cisco ASA）、Redis の GitHub の乗っ取り、Linux の Dirty Wrap。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月17日（木）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：iPhone・iPad・Mac の「ソフトウェアアップデート」を開いて、今日のうちに最新にしましょう。Chrome・Firefox も再起動で更新されます。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>iPhone・Mac に、すでに悪用された欠陥の修正を含む更新</h2>
+  <p class="lede">Apple は12月14日、iPhone・iPad・Mac などの更新（iOS 27.3・macOS 27.3 ほか）を出し、すでに攻撃に使われていた欠陥を含む100件以上を直しました。</p>
+  <p>直された欠陥のひとつは、細工したWebページを開くだけで端末のメモリを壊されるおそれがあるもので、11月にはGoogleがChromeで攻撃に使われていたと明らかにしていました。少し古い iPhone や Mac 向けにも同じ日に更新が出ています。Chrome（12月15日）と Firefox（12月15日）にも新しい修正版が出ました。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>iPhone・iPad は「設定 → 一般 → ソフトウェアアップデート」、Mac は「システム設定 → 一般 → ソフトウェアアップデート」で最新に</li>
+      <li>Chrome・Firefox は一度閉じて開き直す（再起動で更新が終わる）</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>お名前.com レンタルサーバー・ConoHa WING に不正アクセス</h2>
+  <p class="lede">GMOインターネットは、ホームページを置くレンタルサーバー「お名前.com レンタルサーバー」「ConoHa WING」に不正アクセスがあり、一部のお客さまのサーバーのデータが見られたおそれがあると12月16日に発表しました。</p>
+  <p>12月12日夜に気づき、翌日すべてのWebサーバーを止めました。新しい環境にバックアップから戻して順に再開していますが、予定より遅れています。個人情報の漏えいは確認されていないとしていますが、件数や見られたデータの中身はまだ調査中です。少なくとも80の会社・団体がサイトの停止を告知しています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>自分のサイトやお店のサイトを置いている人は、GMOからのメールを確かめ、再開後にサイトの中身がおかしくないか見る</li>
+      <li>サイトの管理画面などのパスワードは、念のため変えておく</li>
+      <li>よく使うお店のサイトが止まっていても、「別のサイトで払って」と誘うメール・SNSには乗らない</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>ゴルフ用品の通販で、問い合わせをした約3万人分が流出</h2>
+  <p class="lede">中古ゴルフ用品のゴルフ・ドゥは12月16日までに、通販サイト「ゴルフドゥ！オンラインショップ」から問い合わせをした29,750人分の情報が流出したと公表しました。</p>
+  <p>マイページから問い合わせた人は氏名、商品ページから問い合わせた人は氏名・メールアドレス・問い合わせ内容です。12月14日にお客さんから「覚えのないパスワード再設定のメールが届いた」と連絡があり、見つかりました。対象の人にはメールで知らせるとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>問い合わせをしたことがある人は、ゴルフ・ドゥを名乗るメールのリンクを開かず、公式サイトから確かめる</li>
+      <li>頼んでいないパスワード再設定のメールが来たら、そのメールのリンクは使わない</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. Apple 12/14・Chrome 12/15・Firefox 12/15</h3>
+  <ul>
+    <li>iOS / iPadOS 27.3・26.7.4、macOS Golden Gate 27.3・Tahoe 26.7.4・Sequoia 15.8.4、Safari 27.3、Xcode 27.3 ほか。iOS 27.3 は 137件（カーネル 9・WebKit 27）。libxslt の二重解放 CVE-2026-125350（11/9 に Chrome で悪用済みと公表）を含む。</li>
+    <li>Chrome 159.0.8154.107 / .108（Linux は .107）：236件、Critical 22件（うち18件が use-after-free）。悪用の記載なし。</li>
+    <li>Firefox 162.0.1：レイアウト処理の CVE-2026-151049（CVSS 8.8）。</li>
+    <li>CISA は 12/16 に古い Apple の CVE-2022-32793 / CVE-2022-26771（期限 12/19）、Chromium の CVE-2024-3157（期限 12/30）も KEV に追加。CI の macOS ランナー・検証用の古い端末も見直す。</li>
+  </ul>
+
+  <h3>2. CISA KEV（12/16、22件）：Next.js CVE-2025-29927・Cisco ASA / FTD ほか</h3>
+  <ul>
+    <li>Next.js CVE-2025-29927（<code>x-middleware-subrequest</code> で middleware の認可を飛ばす）。修正は 15.2.3 / 14.2.25 / 13.5.9 / 12.3.5 だが、今は 12/15 の 16.5.2 / 15.5.31 へ。認可を middleware だけに頼らない。期限 12/19。</li>
+    <li>Cisco ASA / FTD CVE-2026-131524（CVSS 10.0）：SSL VPN か IKEv2 リモートアクセス VPN（client services）が有効なとき、認証なしで root のコード実行。11 月から悪用。ASA 9.20.4.54 / 9.22.3.50 / 9.24.10.3、FTD は 7.4.12-HZ-3 / 7.6.10-ES-1 / 10.1.1 の hot fix。回避策なし、侵害の痕跡も調べる。同時に SSL VPN の認証まわり 4件（CVE-2026-131525 ほか）。</li>
+    <li>ほか：IIS2Bleed CVE-2026-145705、SAP NetWeaver CVE-2026-120017、FortiWeb CVE-2026-142383、Veeam Service Provider Console CVE-2026-58072 / 58073、F5 BIG-IP CVE-2026-41225、Apache Tomcat CVE-2023-45648、Apache HTTP Server CVE-2024-38474、Argo CD CVE-2024-37152、Grafana CVE-2025-4123、Liferay、ADOdb、Claris FileMaker Server、Adobe AEM、Zyxel。</li>
+  </ul>
+
+  <h3>3. Redis の GitHub が乗っ取られ、APT の署名鍵が狙われた</h3>
+  <ul>
+    <li>12/13 に侵入、12/14 に盗んだトークンで 9 リポジトリに約15分で27コミット（秘密を公開ログに出すワークフロー）。memtier_benchmark の 12/8 リリースの署名ジョブが packages.redis.io の APT の秘密鍵を読み込んだ。持ち出しは未確認だが鍵は交換中。26 の DB のバックアップ 8.4MB も取られた。</li>
+    <li>影響しうるもの：公式イメージ redis 8.2 / 8.4 / 8.6 / 8.8（保護されていないタグからモジュールをビルド）、Redis Cloud の Terraform プロバイダー 2.21.0（検証中）。改ざんは今のところ見つかっていない。</li>
+    <li>やること：12/14 以降に入れた・作り直したものを棚卸しし、12/14 より前の版・イメージの digest に固定。新しい署名鍵の指紋は別の経路で確かめる。APT の署名確認は切らない。</li>
+  </ul>
+
+  <h3>4. Linux「Dirty Wrap」CVE-2026-145930（実証コード公開）</h3>
+  <ul>
+    <li>kTLS の欠陥で、読めるだけのファイルのページキャッシュを書き換えて root に（4.20 以降）。Ubuntu・Debian・RHEL・Fedora の既定で成功、kTLS が読み込まれたホストでは Docker から抜けられる。</li>
+    <li>修正：6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 / 7.3.9。Debian bookworm・RHEL・Ubuntu は対応待ち。当座は <code>install tls /bin/false</code> を <code>/etc/modprobe.d/</code> に書いて <code>modprobe -r bonding tls</code>（単なる blacklist では bonding から読み込まれる）。</li>
+  </ul>
+
+  <h3>5. サプライチェーン</h3>
+  <ul>
+    <li>npm（OSV、12/15〜16）：<code>email-template-generator</code> 1.1.0〜1.1.4（外から取ったテンプレートを <code>ejs.render()</code> で実行する裏口）、<code>eslint-plugin-intelligent-network</code> 1.0.0（postinstall で外へ通知）、<code>@realtimex/signals-pp-cli-darwin-arm64</code> 0.2.39、<code>@onecrew/lite-win32-x64</code> 0.9.23、<code>@umage.ai/decks-viewer-win32-x64</code> 6.11.0、社内パッケージ名を狙う <code>softswiss</code>・<code>gs-uitk-*-utils</code>（9.9.9・999.0.1 など）。</li>
+    <li>PyPI：<code>asyn-scan</code> 1.4.0〜1.4.3、<code>tickmetric</code> 1.0、<code>port-thread</code> 1.0 / 1.1、<code>pyhrev99〜102</code>。</li>
+    <li>Julia の CI の侵害：AWS の鍵・PyPI の公開用トークン（enzyme-ad / enzyme-jax、使われた記録なし）などが漏れ、GPG の署名鍵と Apple のコード署名証明書を失効。古い Julia は署名の確認で落ちることがあるので 1.13.5 / 1.10.14 へ。</li>
+    <li>SaaS 管理のジョーシス：利用企業が登録した外部連携の API キーが盗まれたおそれ（11/30〜12/3）。使っていればキーを無効化・再発行し、連携先のログを確かめる。</li>
+  </ul>
+
+  <h3>6. 続いている話</h3>
+  <ul>
+    <li>セコムトラストシステムズの TLS 証明書（約14万件）の失効は 12/19。セコムパスポート for Web の OV・SR3.0、JPRS、UPKI は今日・明日のうちに入れ替える。</li>
+    <li>NemesIIS のワーム・Vite CVE-2026-140097 の裏口：前号までのとおり。</li>
+    <li>P-256 鍵の CA：Chrome・Edge・Apple とも 2027/3/15 に遮断。eMudhra も含め、新しい公式の発表はなし。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://support.apple.com/en-us/100100">Apple のセキュリティアップデート</a> ／ <a href="https://www.security-next.com/194262">iOS 27.3（Security NEXT）</a> ／ <a href="https://www.security-next.com/194253">Chrome 159 の更新（Security NEXT）</a> ／ <a href="https://www.security-next.com/194289">Firefox 162.0.1（Security NEXT）</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/17/015951">お名前.com レンタルサーバーへの不正アクセス（piyolog）</a> ／ <a href="https://www.security-next.com/194275">中古ゴルフ用品通販サイトに不正アクセス（Security NEXT）</a></li>
+    <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> ／ <a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html">Cisco ASA / FTD（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html">Redis の GitHub の乗っ取り</a> ／ <a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html">Linux Dirty Wrap</a> ／ <a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html">Julia の CI の侵害</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/16/091043">ジョーシスへの不正アクセス（piyolog）</a> ／ <a href="https://api.osv.dev/v1/vulns/MAL-2026-21909">OSV MAL-2026-21909</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
