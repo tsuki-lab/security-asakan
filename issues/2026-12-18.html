@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/18（金）</title>
+<meta name="description" content="THE NORTH FACE などのゴールドウイン公式通販で最大744万件の個人情報が漏えいしたおそれ。ソニー銀行で121人の口座番号などが漏えい、銀行を名乗るSMSにも注意。明日12/19から一部のサイトで証明書の警告が出るおそれ。開発者向けには PHP のクリティカル5件、Node.js 26 の JSON.parse（CVE-2026-143945）、Drupal・Barracuda の悪用。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月18日（金）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：THE NORTH FACE などゴールドウインの公式通販で買い物をしたことがある人は、同じパスワードを使っているほかのサービスのパスワードを変えましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>THE NORTH FACE などの公式通販で、最大744万件の個人情報が漏れたおそれ</h2>
+  <p class="lede">「THE NORTH FACE」「HELLY HANSEN」などを展開するゴールドウインは12月16日、公式通販サイトへの不正アクセスで、最大744万3198件の個人情報が持ち出されたおそれがあると発表しました。</p>
+  <p>対象は過去に公式通販で買った人や届け先になった人で、退会した人も含みます。氏名・住所・電話番号・メールアドレス・生年月日・会員ID・注文の日時や金額のほか、暗号のような形に変えたパスワード、一部の人はカード番号の下4けたも含まれます。カード番号の全部・有効期限・セキュリティコードは含まれないとしています。公式通販と一部のアプリの機能は止まっていて、再開は未定です。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>ゴールドウインの通販で使ったのと同じパスワードを、ほかのサービスでも使っていたら、そちらを変える</li>
+      <li>ゴールドウインやブランドを名乗る「お詫び」「返金」などのメール・SMSのリンクは開かず、公式サイトから確かめる</li>
+      <li>カードの明細に覚えのない請求がないか、ときどき見る</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>ソニー銀行で121人の口座番号などが漏えい。銀行を名乗るSMSにも注意</h2>
+  <p class="lede">ソニー銀行は12月17日、Webサイトの顧客情報を照会する仕組みに不正アクセスがあり、121人の氏名・住所・支店番号・口座番号が漏れたと発表しました。</p>
+  <p>パスワードやデビットカードの番号、本人確認書類は含まれず、不正な取引も確認されていないとしています。対象の人には個別に連絡しています。また、りそな銀行を名乗り「セキュリティ強化」「口座の一時停止」を理由にリンクを開かせる偽のSMSも出回っていて、年末年始はこうした詐欺が増えやすい時期です。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>銀行を名乗るSMS・メールのリンクは開かず、いつも使っているアプリやブックマークから確かめる</li>
+      <li>電話やメッセージで暗証番号・パスワード・確認コードを聞かれても、絶対に答えない</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>明日12月19日から、一部のサイトで「安全ではない」と警告が出るおそれ</h2>
+  <p class="lede">サイトの身元を保証する国内の会社（セコムトラストシステムズ）が、作り方に問題のあった約14万件の「サイトの身分証」を12月19日から無効にします。</p>
+  <p>身分証を入れ替えていないサイトを開くと、ブラウザに「この接続ではプライバシーが保護されません」などの警告が出ることがあります。国内の役所・大学・病院などのサイトで使われているものが含まれます。これはサイト側の入れ替え待ちで、見る人のスマホやPCの故障ではありません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>警告が出たら、そのサイトでパスワードやカード番号を入れず、時間をおいて開き直す</li>
+      <li>「警告を消すにはこのアプリを入れて」と誘う案内には従わない</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. PHP 12/17 のセキュリティリリース（クリティカル5件）</h3>
+  <ul>
+    <li>修正版：8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1（全15件）。悪用の報告・KEV への追加はなし。PHP 8.2 は 12/31 でサポート終了。</li>
+    <li>CVE-2026-151070（9.3）：接続の文字コードが gb18030 のとき、不正なバイトで <code>mysqli_real_escape_string()</code>・<code>PDO::quote()</code>・PDO_MySQL の既定（エミュレート）のプリペアドステートメントのエスケープを抜けて SQL インジェクション。サーバー側のプリペアドステートメント・utf8mb4 は対象外。外部の MySQL クライアントライブラリでビルドしているならそちらも更新。</li>
+    <li>CVE-2026-150630 / CVE-2026-151113（9.2）：Apache の mod_php だけの use-after-free（<code>virtual()</code>・SSI の途中終了、入れ子のリクエスト）。PHP-FPM・CGI は対象外。</li>
+    <li>CVE-2026-128988（9.2）：GBK・Big5・Shift_JIS などの古いマルチバイトのロケール（Windows の2バイトのコードページ）で <code>escapeshellcmd()</code>・<code>mail()</code> の第5引数を抜けてコマンド実行。CVE-2026-150691（9.2）：OPcache の共有メモリに古いポインタが残る。</li>
+    <li>すぐ上げられないとき：ロケールを C / UTF-8 に、MySQL は utf8mb4 かサーバー側のプリペアドステートメントに、Apache のエラーページを PHP で作らない、JIT は無効のまま。</li>
+  </ul>
+
+  <h3>2. Node.js 26.15.1：JSON.parse の use-after-free（CVE-2026-143945、CVSS 9.8）</h3>
+  <ul>
+    <li>V8 の <code>JSON.parse()</code> の欠陥。深く入れ子になった壊れた JSON で認証なしに落とせ、条件がそろえばコード実行（非公開の実証。前に nginx を置くと止まった）。Express などの標準の JSON のボディパーサーでは防げない。</li>
+    <li>対象：26.15.0 までの 26 系と 27.0.0-alpha.0.3.0 まで。22 / 24 系は対象外。修正：26.15.1（27 系は 27.0.0-alpha.0.4.0）。回避策なし。悪用の報告はない。</li>
+    <li>やること：26 系なら更新し、古いベースイメージのコンテナも作り直して再起動。<code>.nvmrc</code>・<code>.tool-versions</code>・Dockerfile の固定も見直す。</li>
+  </ul>
+
+  <h3>3. 悪用あり：Drupal の JSON:API・Barracuda ESG</h3>
+  <ul>
+    <li>Drupal SA-CORE-2026-020 / CVE-2026-154269：JSON:API の権限確認の不備で、認証なしに非公開のデータを読める（悪用あり）。12.0.1 / 11.5.1 / 11.4.15、サポート終了した 10 系は例外で 10.6.24。すぐ上げられないなら JSON:API を外す。拡張の JSON:API Resources は 8.x-1.10 へ（コアと一緒に）。</li>
+    <li>Barracuda Email Security Gateway CVE-2026-151754（CVSS v4 9.2）：メールのログ処理で認証なしの OS コマンドインジェクション。root の取得・ログの削除まで確認。Barracuda の案内で修正と侵害の調査を。</li>
+    <li>ほか：FortiWeb は悪用で作られた管理者が更新後も残る。管理者の一覧を確かめる。Cisco ASA / FTD CVE-2026-131524 は JPCERT/CC も 12/17 に注意喚起（前号のとおり）。</li>
+  </ul>
+
+  <h3>4. サプライチェーン</h3>
+  <ul>
+    <li>PyPI（OSV、12/17）：<code>httpx-retry-kit</code>・<code>request-id-logging</code>・<code>ttl-cache-py</code> 1.6.0。import 時に環境を調べ、C2 が指定したファイル・環境変数を外へ送り、追加のコードを実行する。</li>
+    <li>npm（OSV、12/16〜17）：<code>@reachdog/mcp</code> 0.1.1（GitHub の判定。入れた端末は侵害されたものとして扱う）、<code>@senpi/runtime</code> 3.0.510〜3.0.540（<code>child_process</code> の名を分割して読み込み、導入時の確認をすり抜ける）、<code>@expofp/floorplan</code> 3.73.0〜3.74.0（個人の GitHub リポジトリを版の固定なしで依存に入れていた）。</li>
+    <li>AI エージェントの「スキル」が参照する未登録のパッケージ名・消えた GitHub アカウントが 3,749 か所。研究者が名前を取ると 48 時間で 20 万回以上落とされた。スキル・プラグインは、中のインストールの命令が指す名前と版を固定し、入れる前に確かめる。</li>
+  </ul>
+
+  <h3>5. 続いている話</h3>
+  <ul>
+    <li>セコムトラストシステムズの TLS 証明書（約14万件）は明日 12/19 に失効。セコムパスポート for Web の OV・SR3.0、JPRS、UPKI（NII）は今日中に入れ替える。JPRS の ACME 版は ARI 対応のクライアントなら自動。</li>
+    <li>Redis の GitHub の乗っ取り・Linux の Dirty Wrap・Next.js CVE-2025-29927（KEV の期限 12/19）：前号のとおり。</li>
+    <li>P-256 鍵の CA：Chrome・Edge・Apple とも 2027/3/15 に遮断、Windows のルートは 2027 年 2 月、Mozilla は日付未定。eMudhra も含め、新しい公式の発表はなし。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://news.yahoo.co.jp/articles/fccb6025e9327158480e8b1cd3803039ea25e018">ゴールドウイン 第3報（アスキー）</a> ／ <a href="https://news.yahoo.co.jp/articles/5826880ea9e196dc9c99b106999168ad0fcc04fc">ゴールドウイン（時事通信）</a> ／ <a href="https://www.itmedia.co.jp/news/article/2612/17/2000004153/">ソニー銀行に不正アクセス（ITmedia NEWS）</a> ／ <a href="https://www.security-next.com/194365">セコムトラストの証明書約14万件が失効対象に（Security NEXT）</a></li>
+    <li><a href="https://www.php.net/archive/2026.php">PHP のお知らせ</a> ／ <a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html">PHP のクリティカル5件（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html">Node.js 26 の JSON.parse（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html">Drupal の JSON:API（The Hacker News）</a> ／ <a href="https://www.security-next.com/194356">Barracuda ESG（Security NEXT）</a> ／ <a href="https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html">AI エージェントのスキルの未登録の名前（The Hacker News）</a> ／ <a href="https://api.osv.dev/v1/vulns/MAL-2026-21951">OSV MAL-2026-21951</a> ／ <a href="https://www.jpcert.or.jp/">JPCERT/CC</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
