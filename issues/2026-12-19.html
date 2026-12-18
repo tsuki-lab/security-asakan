@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/19（土）</title>
+<meta name="description" content="コナミの通販「コナミスタイル」で登録者 最大約224万件・配送先 延べ最大約600万件が流出したおそれ。今日から一部サイトで証明書の警告が出るおそれ。「コマンドを貼り付けて」と言う偽の確認画面に注意。開発者向けには LiteLLM Proxy の5件、SonicWall SMA 1000、CISA の悪用済みリストの追加。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月19日（土）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：コナミの通販「コナミスタイル」を使ったことがある人は、同じパスワードを使っているほかのサービスのパスワードを変えましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>コナミの通販「コナミスタイル」で、最大約224万件の個人情報が漏れたおそれ</h2>
+  <p class="lede">ゲームなどのグッズを売るコナミの公式通販「コナミスタイル」が12月16日に不正アクセスを受け、登録した人の情報が最大約224万件、届け先の情報が延べ最大約600万件漏れたおそれがあると報じられました。</p>
+  <p>対象は2003年7月から2026年12月16日までに登録した人で、氏名・住所・電話番号・生年月日・メールアドレス・買った物の履歴・ログインIDなどです。届け先として指定された人の氏名・住所・電話番号も含まれます。サービスは止まっていて、対象の人にはメールで知らせるとしています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>コナミスタイルで使ったのと同じパスワードを、ほかのサービスでも使っていたら、そちらを変える</li>
+      <li>コナミを名乗る「お詫び」「返金」「再登録」などのメール・SMSのリンクは開かず、公式サイトから確かめる</li>
+      <li>買い物の届け先にしたことがある家族や友人にも、知らせておく</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>今日から、一部のサイトで「安全ではない」と警告が出るおそれ</h2>
+  <p class="lede">サイトの身元を保証する国内の会社（セコムトラストシステムズ）が、作り方に問題のあった約14万件の「サイトの身分証」を今日12月19日から無効にします。</p>
+  <p>入れ替えが間に合わなかったサイトを開くと、ブラウザに「この接続ではプライバシーが保護されません」などの警告が出ることがあります。国内の役所・大学・病院などのサイトで使われているものが含まれます。これはサイト側の問題で、見る人のスマホやPCが壊れたわけではありません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>警告が出たら、そのサイトでパスワードやカード番号を入れず、時間をおいて開き直すか、電話など別の方法で手続きする</li>
+      <li>「警告を消すにはこのアプリを入れて」「この設定を変えて」と誘う案内には従わない</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>「このコマンドを貼り付けて実行して」と言う偽の確認画面に注意</h2>
+  <p class="lede">乗っ取られたふつうのサイトに「ロボットではないことを確認」などの偽の画面を出し、指示どおりに操作させて Windows にウイルスを入れる手口が、また報告されました。</p>
+  <p>画面の指示は「キーを押して、貼り付けて、Enter」のように簡単ですが、実際には裏で用意された命令を自分のPCで動かしてしまい、遠くから操作されるようになります。サイトの部品を配る会社が改ざんされ、多くのサイトに広がっていました。本物の確認画面が、キー操作や貼り付けを求めることはありません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>サイトの画面に「Windowsキー＋R」「貼り付けてEnter」などと出たら、何もせずにそのページを閉じる</li>
+      <li>うっかり実行してしまったら、そのPCをネットから外し、別の端末から大事なアカウントのパスワードを変える</li>
+    </ul>
+  </div>
+  <div class="words"><b>ことば</b>：コマンド＝パソコンに直接出す命令の文字列。貼り付けて実行すると、ふつうのアプリを入れるのと同じくらい何でもできてしまいます。</div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。前号で既出の話は続報だけ載せています。</p>
+
+  <h3>1. LiteLLM Proxy の5件（12/18 報道、CVE なし）</h3>
+  <ul>
+    <li>GHSA-6g5v-v6mm-qqfv（CVSS 9.9）：有効な仮想キーがあれば、プロバイダーへの送り先を変えて設定済みの API キーを受け取れ、マスターキーを含む環境変数も読める。GHSA-pr9m-xfj5-j534 は同じ注入の段階に認証なしで届く経路。</li>
+    <li>GHSA-w3rf-r5cc-8jcg（8.8）：spend ログの欄の検証漏れで <code>proxy_admin</code> を作れ、custom_code のガードレールでサンドボックスを抜ける。GHSA-9wxp-g93x-vmcv（8.2）：spend の偽装で proxy 全体の予算を使い切らせ、マスターキーまで止める。GHSA-p8hg-wgxh-3m7x（7.5）：MCP の OAuth で発見したエンドポイントを確かめずに使い、内部のサービス・クラウドのメタデータへ。</li>
+    <li>修正版：1.108.33 / 1.112.9 / 1.113.7 / 1.114.1（1.114.0 は対象。1.108.21 / 1.111.1 は認証なしの経路だけの修正）。悪用の報告はないが実証コードがある。</li>
+    <li>すぐ上げられないとき：前段のプロキシで Content-Type のメディア型が小文字でない要求を拒否、<code>disable_spend_logs</code> と <code>disable_error_logs</code> を true、custom_code のガードレールを使わない、MCP の OAuth のエンドポイントは明示。外に出していたなら edge と spend のログ（<code>api_base</code>・<code>call_type</code>）を確かめ、マスターキーとプロバイダーの鍵を交換。</li>
+  </ul>
+
+  <h3>2. 悪用・悪用の試み：CISA KEV 12/18 と SonicWall SMA 1000</h3>
+  <ul>
+    <li>CISA が 12/18 に PingAM CVE-2026-133146（予約されたユーザー名を登録して一時的に高い権限、9.5）・Barracuda ESG CVE-2026-151754（9.4.0.033 で修正）・Drupal CVE-2026-154269 を追加（連邦機関の期限 12/20）。Drupal は GraphQL などほかの Web サービスのモジュールを使うサイトも最新に。</li>
+    <li>同じ記事が挙げる悪用済みの古い欠陥：Next.js CVE-2025-29927・Apache Tomcat CVE-2023-45648・Apache HTTP Server CVE-2024-38474・Grafana CVE-2025-4123・Argo CD CVE-2024-37152・ADOdb CVE-2025-46337・Chromium CVE-2024-3157 ほか。古い版を固定したままのものがないか確かめる。</li>
+    <li>SonicWall SMA 1000 CVE-2026-152654（9.8）：管理コンソールの REST API の認証回避。6210 / 7210 / 8200v の 12.4.3-03670 以前が対象（12.5 系・SMA 100 は対象外）、12.4.3-04052 で修正。SonicWall は悪用の試みの疑いを把握。管理画面をネットに出さない。</li>
+  </ul>
+
+  <h3>3. ClickFix で配られる SUOMIRAT と、WordPress のプラグイン「wmedia-optimizer」</h3>
+  <ul>
+    <li>信頼されたウィジェット提供元の JavaScript が改ざんされ、KongTuke（振り分けの仕組み）経由で ClickFix の偽画面を出す。実行させたコマンドはバッチ → curl で署名付きの実行ファイルと悪性の DLL を取り、Rust 製の SUOMIRAT を動かす（Windows）。</li>
+    <li>訪問者が WordPress の管理者でログイン中なら、JS を差し込み自分を隠すプラグイン <code>wmedia-optimizer</code> を入れる。運用しているサイトのプラグイン一覧と、外部のウィジェットの読み込みを確かめる。</li>
+  </ul>
+
+  <h3>4. 1Password の侵害の経緯（偽の採用課題から本番デプロイまで）</h3>
+  <ul>
+    <li>偽の LinkedIn の採用担当が送ったコーディング課題を社員が私物の PC で実行 → 社内の Linux 機から GitHub のトークン → 非公開リポジトリを複製 → 審査なしのコミットをリリースのタグにして 21 分で3回本番へ。保護されていないブランチのワークフローを書き換えてシークレットを CI のログに出させ、GitHub App の秘密鍵も使った。</li>
+    <li>盗まれたのは米国の環境の利用者の氏名・メール・公開鍵・SRP の値など（保管庫と鍵は無事）。教訓：採用課題や他人のコードは使い捨ての環境で動かす、トークンは短命・最小権限、リリースのタグ付けと本番デプロイにレビューと保護ブランチを必須にする。</li>
+  </ul>
+
+  <h3>5. 続いている話</h3>
+  <ul>
+    <li>セコムトラストシステムズの TLS 証明書（セコムパスポート for Web の OV・SR3.0、JPRS、UPKI。有効期間の開始が 2026/11/5 19:57 JST より前）は今日 12/19 から順次失効。時刻は指定できない。入れ替えが済んでいなければ今すぐ。</li>
+    <li>PHP 12/17 のクリティカル5件（8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1）・Node.js 26.15.1（JSON.parse CVE-2026-143945）：前号のとおり。</li>
+    <li>P-256 鍵の CA：Chrome・Edge・Apple とも 2027/3/15 に遮断、Windows のルートは 2027 年 2 月、Mozilla は日付未定。eMudhra も含め、新しい公式の発表はなし。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.security-next.com/194414">「コナミスタイル」、登録者や配送先が流出した可能性（Security NEXT）</a> ／ <a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html">SUOMIRAT と ClickFix（The Hacker News）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html">LiteLLM Proxy の5件（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html">CISA の悪用済み 21件（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html">SonicWall SMA 1000（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html">1Password の侵害の経緯（The Hacker News）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
