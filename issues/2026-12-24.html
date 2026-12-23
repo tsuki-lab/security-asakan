@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/24（木）</title>
+<meta name="description" content="見るだけで iPhone の中身を盗む攻撃が海外のニュースサイトに。銀行アプリも古い iOS の対応を終了中。じゃんぱら約78万件・損保ジャパン最大約2,757万件などの情報漏えい。ゲームなどのダウンロードサイト乗っ取り。開発者向けには Grafana・LIFF・better-auth・Go の更新、Movable Type の悪用、セコムの証明書の期限、Firefox の P-256 の期限。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月24日（木）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：iPhone は今日、最新に更新しましょう。古いままだと、サイトを見るだけで中身を盗まれるおそれがあり、銀行アプリも使えなくなります。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>古い iPhone は、サイトを見るだけで危ない。銀行アプリも使えなくなる</h2>
+  <p class="lede">海外のニュースサイト9か所に、古い iPhone で開くだけでパスワードやメッセージを盗む攻撃が仕込まれていたと報じられました。</p>
+  <p>狙われたのは、更新していない iPhone です。日本でも全国銀行協会が12月21日に「広告を表示しただけで感染するおそれがある」と注意を呼びかけました（この攻撃との関係は分かっていません）。三井住友銀行・三菱UFJ銀行は12月23日から、みずほ銀行は25日から、iOS 18 より古い iPhone でのアプリや振込の利用を順に止めます。りそなグループなどは28日から、iOS 18.7.7 以上が必要になります。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>iPhone は「設定」→「一般」→「ソフトウェアアップデート」を開いて、今日のうちに最新にする</li>
+      <li>更新できない古い機種で銀行アプリを使っているなら、年末年始の前に、銀行のサイトでほかの使い方を確かめる</li>
+      <li>Android は、メールや SMS のリンクからアプリを入れない</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>じゃんぱら 約78万件、損保ジャパン 最大約2,757万件などの情報漏えい</h2>
+  <p class="lede">中古パソコン・スマホの「じゃんぱら」が12月23日、会員や買取の利用者などの情報 780,673件が漏れたと発表しました。</p>
+  <p>氏名・住所・電話番号のほか、読めない形に変えたパスワード、一部の人は銀行口座も含まれます。損保ジャパンでは、アンケートを頼んでいた会社から契約者の連絡先や証券番号など最大約2,757万件が漏れた可能性があります（12月21日発表、件数は確認中）。大丸松坂屋の「コネスリーニュ」で最大約45万件、セブン‐イレブンの問い合わせチャットで約2.5万件、インプレスの会員サービス（件数は未公表）でも、漏れたおそれがあると発表されました。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>じゃんぱら・CLUB Impress と同じ（似た）パスワードを使っているサービスは、今日のうちに変える</li>
+      <li>「保険の確認」「買取の件」などの電話やメールで口座番号や暗証番号を聞かれても、答えない。用があれば公式サイトの番号にかけ直す</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>ゲームやソフトのダウンロードサイトが乗っ取られ、ウイルス入りに</h2>
+  <p class="lede">海外のダウンロードサイト5か所が乗っ取られ、Windows のパソコンを遠くから操るウイルスが配られていたと報じられました。</p>
+  <p>名前が挙がったのは、Vimm's Lair・MyRealGames・Ziperto・Windows10Download・ETS2World です。ゲームなどのファイルが、見た目の名前はそのままで中身だけ入れ替えられていました。いつからいつまでかは分かっていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>ゲームやソフトは、作った会社のサイトか、Steam・Microsoft Store などの公式のお店から入れる</li>
+      <li>最近この5つから落として開いた人は、パソコンをネットから切り、スマホなど別の端末で大事なパスワードを変える</li>
+      <li>冬休みにパソコンを使うお子さんとも、「まとめサイトから落とさない」を話しておく</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. Movable Type の2件を CISA が悪用済みに追加（期限 12/26）</h3>
+  <ul>
+    <li>CVE-2026-144980（Data API から認証なしで情報を取られる）と CVE-2026-125615（<code>mt-wizard.cgi</code> から認証なしで OS のコマンドを実行）。9.3.3 / 9.0.13 / 8.8.9 へ。</li>
+    <li>上げて終わりにせず、<code>mt-data-api.cgi</code>・<code>mt-wizard.cgi</code> のアクセスログで侵入の跡を見る。</li>
+  </ul>
+
+  <h3>2. Grafana CVE-2026-142621（9.2）の修正版が分かった・MongoDB Ops Manager は修正版待ち</h3>
+  <ul>
+    <li>Grafana 13.4.1 / 13.3.4 / 13.2.9 / 13.1.13 / 13.0.16 / 12.4.18。Viewer 権限（匿名の閲覧を許していれば誰でも）で、サーバーの停止かコード実行のおそれ。12.1〜12.3 に修正は出ない。</li>
+    <li>SQL Expressions は 13.1.0 から標準で有効。すぐ上げられなければ <code>[feature_toggles]</code> で <code>sqlExpressions</code> を <code>false</code> に（アラートや記録ルールでも使われるので依存を先に見る）。</li>
+    <li>MongoDB Ops Manager CVE-2026-155101（9.3）：大文字・小文字だけ違う名前のアカウントを使い、全体の管理者のパスワードを変えられる。9.0.3・8.0.29 も対象で、修正版はまだ示されていない。<code>mms.user.invitationOnly</code> を <code>true</code> にし、パスワード再設定の監査ログを見る。</li>
+  </ul>
+
+  <h3>3. npm・Go：Web 開発でよく使うものの更新</h3>
+  <ul>
+    <li><code>@line/liff</code> 2.31.1（CVE-2026-112148）：2.20.0〜2.31.0 で、細工した URL を外部ブラウザで開くと LIFF アプリのオリジンでスクリプトが動く。</li>
+    <li><code>better-auth</code> 1.7.16（CVE-2026-134322）：電話番号プラグインで、確認前の番号を他人のアカウントに紐づけられる。</li>
+    <li><code>axios</code> 1.21.0（CVE-2026-139876、fetch アダプターの DoS。別のプロトタイプ汚染が前提）、<code>es-toolkit</code> 1.53.1（CVE-2026-144776、<code>compat</code> の <code>template</code>）、<code>sanitize-html</code> 2.18.2（CVE-2026-145156、SVG のアニメーションを許す設定のとき）。</li>
+    <li><code>hono</code> 4.13.26 / <code>@hono/aws-lambda</code> 1.0.3（CVE-2026-154431、ALB の後ろの Lambda）、<code>domutils</code> 4.1.0（DoS）、<code>vm2</code> 3.12.1（CVE-2026-93603・93606、サンドボックスを抜けてコード実行）。</li>
+    <li>Go 1.27.5 / 1.26.12（12/8）：<code>encoding/json</code>（1.27 のみ）・<code>mime/multipart</code>・<code>net/http</code> の6件。バイナリは作り直す。</li>
+  </ul>
+
+  <h3>4. 悪性パッケージと、乗っ取られたサイトの手口</h3>
+  <ul>
+    <li>PyPI <code>claudeeyes</code>（1.0.4・1.0.5・1.1.0・1.2.0）：import で認証情報・SSH 鍵を送り、<code>.pth</code> で常駐する。<code>wsebetvsex</code> 1.2.0・<code>tg-host-helper-99</code> も情報を盗む。</li>
+    <li>npm <code>replit-agent</code>、<code>paraglide</code>（<code>@inlang/paraglide-js</code> とは別の名前）、<code>@okki-aireach/*</code>・<code>@okkishops/*</code>・<code>@okki-global/*</code>、<code>@dcdavidev/thehouse-win32-x64</code> 2.9.1 など。入れた端末は侵害されたものとして、別の端末から鍵を交換。</li>
+    <li>ダウンロードサイトの乗っ取りの入り口は、SQL インジェクションのほか、WordPress の WP Rocket（CVE-2026-125812、9.8。3.24.2 で修正）や Page View Count（CVE-2022-0434）。AI の侵入テスト用ツールで進められた。</li>
+    <li>DarkSword（iOS 18.1.1・18.4.0〜18.6.2・18.7.0〜18.7.2）は、サイトの JavaScript に iframe を足して配られた。テンプレート・テーマ・プラグインに覚えのないスクリプトがないか見る。</li>
+  </ul>
+
+  <h3>5. 漏れた鍵は「保存先から消す」だけでは止まらない（Redis・Scylla・Ivanti・富士フイルム）</h3>
+  <ul>
+    <li>Redis：盗まれた認証情報が使われたと 12/22 に発表。配布物の改ざんは無く、版の固定や入れ直しは不要。<code>packages.redis.io</code> から入れている所は、次の更新の前に古い署名鍵を新しい鍵に替える。</li>
+    <li>Scylla Cloud：Jenkins から消した認証情報が、発行元では有効なままで再び入られた。無効化は発行元で行う。</li>
+    <li>Ivanti の ITSM：盗んだ認証情報で顧客の Microsoft Entra ID に入り、攻撃者が自分用のシークレットを足した。12/17 以降に足されたシークレット・証明書を調べる。無料プランのログは7日で消える。</li>
+    <li>富士フイルムビジネスイノベーション（IWpro・Working Folder など）：連携用のシークレット 684件・トークン 15,761件が流出の可能性。管理者は無効化か作り直しを。</li>
+  </ul>
+
+  <h3>6. 証明書：セコムの入れ替えは 12/25 まで、Firefox も P-256 鍵の CA を外す</h3>
+  <ul>
+    <li>セコムトラストシステムズ：12/22 17:17 の時点で未失効の TLS 証明書は 4,170件。日本時間 12/27 8:59 までに失効し、延期の予定はない。</li>
+    <li>Mozilla は 12/10 に、P-256 鍵の中間・ルート CA を 2027/3/15 から信頼しないと発表していた。前号までの「日付未定」は誤りでした。Chrome・Edge・Apple と同じ日になる。サイト自身の鍵が P-256 なのは対象外。</li>
+    <li><code>openssl s_client -connect ホスト:443 -showcerts</code> でチェーンを見て、P-256 の CA があり 3/15 より先まで有効な証明書は、早めに取り直す。</li>
+  </ul>
+
+  <h3>7. 情報漏洩から学ぶこと</h3>
+  <ul>
+    <li>じゃんぱら：サイト制作の委託先の「開発環境」から本番のサーバーに入られた。開発環境と本番の鍵・経路を分ける。</li>
+    <li>損保ジャパン：アンケートの委託先（スカラコミュニケーションズの i-entry）で、共用のデータベースから 8社分が持ち出された。回答を集め終えたら消す。自由記述にも個人情報が入る。</li>
+    <li>カバー：Notion AI の処理の再委託先（Fireworks AI）経由で 784件。AI に渡す文章に、誰の情報が入っているかを決めておく。</li>
+    <li>JRE MALL：会員 最大150,268人・注文 最大234,035件。共通 ID のサーバーにも入られた。</li>
+  </ul>
+
+  <h3>8. 続いている話</h3>
+  <ul>
+    <li>Chrome 159.0.8154.112 / .113、Node.js 22.24.0 / 24.24.0 / 26.15.1 のあとに、新しいセキュリティ更新は見つからない。iOS の CVE-2026-145459 の CISA の期限は 12/25。</li>
+    <li>Linux カーネルの CVE が 12/22 に 548件。番号をまとめて付けたもので、攻撃の報告はない。TUN の CVE-2026-146388 は 6.18.69 / 6.12.123 / 6.6.166 / 6.1.196 で修正。</li>
+    <li>マイナポータルの電子申請は止まったまま。再開・漏えいの有無の新しい発表は見つからない。eMudhra も新しい公式の発表はない。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html">iPhone への攻撃（The Hacker News）</a> ／ <a href="https://www.itmedia.co.jp/news/article/2612/23/2000004331/">銀行アプリの iOS（ITmedia）</a> ／ <a href="https://www.itmedia.co.jp/news/article/2612/22/2000004274/">三菱UFJ銀行の注意喚起（ITmedia）</a> ／ <a href="https://ascii.jp/elem/000/004/463/4463399/">全国銀行協会の注意喚起（アスキー）</a> ／ <a href="https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html">ダウンロードサイトの乗っ取り（The Hacker News）</a></li>
+    <li><a href="https://akiba-pc.watch.impress.co.jp/docs/news/news/2167483.html">じゃんぱら（AKIBA PC Hotline!）</a> ／ <a href="https://www.itmedia.co.jp/news/article/2612/21/2000004258/">損保ジャパン（ITmedia）</a> ／ <a href="https://dmdepart.jp/news/292.html">大丸松坂屋の発表</a> ／ <a href="https://www.sej.co.jp/company/important/185581.html">セブン‐イレブンの発表</a> ／ <a href="https://internet.watch.impress.co.jp/docs/news/2167414.html">インプレス（INTERNET Watch）</a> ／ <a href="https://www.fujifilm.com/fb/ja/news/14942">富士フイルムビジネスイノベーションの発表</a> ／ <a href="https://www.itmedia.co.jp/news/article/2612/21/2000004252/">JRE MALL（ITmedia）</a> ／ <a href="https://cover-corp.com/news/detail/c2026122301">カバーの発表</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/22/215554">マイナポータル（piyolog）</a></li>
+    <li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA の悪用済みの一覧（JSON）</a> ／ <a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html">Grafana（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html">MongoDB Ops Manager（The Hacker News）</a> ／ <a href="https://osv.dev/vulnerability/GHSA-wppr-qmp4-w627">LIFF（OSV）</a> ／ <a href="https://osv.dev/vulnerability/GHSA-q747-mqgr-4gh7">better-auth（OSV）</a> ／ <a href="https://osv.dev/vulnerability/GHSA-6746-99mh-37fc">axios（OSV）</a> ／ <a href="https://osv.dev/vulnerability/GHSA-fchq-xxfc-3c5m">Hono（OSV）</a> ／ <a href="https://osv.dev/vulnerability/GHSA-j89j-5m6r-cr2q">vm2（OSV）</a> ／ <a href="https://go.dev/doc/devel/release">Go のリリース履歴</a> ／ <a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html">Linux カーネル（The Hacker News）</a></li>
+    <li><a href="https://osv.dev/vulnerability/MAL-2026-22305">claudeeyes（OSV）</a> ／ <a href="https://osv.dev/vulnerability/MAL-2026-22303">replit-agent（OSV）</a> ／ <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">Redis の告知</a> ／ <a href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html">Scylla（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html">Ivanti（The Hacker News）</a> ／ <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2104473">セコムの失効（Bugzilla）</a> ／ <a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">P-256 の期限（Mozilla）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
