@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/25（金）</title>
+<meta name="description" content="ケンタッキーの会員 最大約1,745万人、ドスパラ 約728万人、アイリスプラザ 最大約875万人の情報が漏えいのおそれ。お名前.com のホームページ・メールに再び不正アクセス。みずほ銀行アプリも古い iOS の対応を終了へ。開発者向けには Forgejo・PaperCut・Movable Type の悪用、Windows の SMB 署名、Argo CD・Convex Auth の更新、決済ページのスキミング。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月25日（金）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：ケンタッキーやアイリスプラザで使った暗証番号・パスワードを、ほかでも使っていたら、今日変えましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>ケンタッキー・ドスパラ・アイリスプラザで、大きな情報漏えい</h2>
+  <p class="lede">日本ケンタッキー・フライド・チキンが12月23日、アプリ会員の情報が最大で約1,745万人分漏れた可能性があると発表しました。</p>
+  <p>氏名・電話番号・生年月日に加えて、KFCカードの番号と暗証番号も含まれます（実際の人数は調査中。クレジットカード番号は含まれません）。パソコンの「ドスパラ」では、過去26年分の約728万人の氏名・住所・購入の記録や、中古買取のときの銀行口座が漏れた可能性があります。アイリスオーヤマの通販「アイリスプラザ」は、対象が最大約875万人に増え、会員はパスワードも含まれます。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>KFCカードと同じ4桁の暗証番号、アイリスプラザと同じ（似た）パスワードをほかで使っていたら、今日のうちに変える</li>
+      <li>「買ったパソコンの件」「買取の件」「ポイントの確認」などの電話やメールで、口座番号や暗証番号を聞かれても答えない</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>「お名前.com」のホームページ・メールのサービスに、また不正アクセス</h2>
+  <p class="lede">お店や会社のホームページ、メールアドレスに使われる「お名前.com」の一部のサービスで、ログインの情報が盗まれたおそれがあります。</p>
+  <p>12月21日と22日に不正アクセスがあり、対象になった人のパスワードは会社が使えないようにしました。今月2度目で、全面的に再開した直後でした。急にメールが送れない・受け取れないときは、これが原因かもしれません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>お名前.com でホームページやメールを使っている人は、届いた案内を確かめ、公式サイトの「お名前.com Navi」から入ってパスワードを作り直す</li>
+      <li>「パスワードを再設定してください」という偽メールが増えるおそれがあるので、メールの中のリンクからは入らない</li>
+      <li>同じパスワードをほかで使っていたら、そちらも変える</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>みずほ銀行のアプリも、古い iPhone では使えなくなる</h2>
+  <p class="lede">みずほ銀行は今日12月25日以降、iOS 18 より古い iPhone への対応を順に終えます。</p>
+  <p>古い iPhone を遠くから操り、お金を勝手に送る被害が心配されているためです。三井住友銀行と三菱UFJ銀行は23日から始めていて、りそなグループなどは28日から iOS 18.7.7 以上が必要になります。年末年始に振込や残高の確認ができずに困らないよう、早めに確かめましょう。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>「設定」→「一般」→「ソフトウェアアップデート」を開いて、最新にする</li>
+      <li>更新できない古い機種なら、パソコンなどのブラウザで使えるネットバンキングや ATM を、年末の前に確かめておく</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. Forgejo CVE-2026-159194（9.9、悪用あり）：プルリクエストから Actions の秘密情報を取られる</h3>
+  <ul>
+    <li>取り込み先にブランチでない Git の参照を指定でき、ログインした人が自分のワークフローを <code>pull_request_target</code> で動かせる。Codeberg 上の Forgejo 自身の組織で実際に使われた。</li>
+    <li>17.0.5 / 15.0.15（12/23）へ。16 系は 17.0.5 へ上げる。すぐ無理なら Actions を止める。</li>
+    <li>12月の <code>pull_request_target</code> の実行履歴を見て、覚えのないものがあれば、そのリポジトリの秘密情報を交換する。</li>
+  </ul>
+
+  <h3>2. PaperCut NG/MF：修正前の欠陥が攻撃中。修正版は 12/29 朝</h3>
+  <ul>
+    <li>26.0.8 / 25.0.15 が日本時間 12/29 8:00 に出る予定。26.0.7 / 25.0.14 も対象で、24 以前に修正は出ない。CVE 番号は未公表。</li>
+    <li>それまでは、リバースプロキシ経由も含めてインターネットからのアクセスを止める。覚えのない管理者、<code>server/lib-ext/</code> の見慣れないプラグイン、途中で切れた <code>server.log</code> を調べる。</li>
+  </ul>
+
+  <h3>3. Movable Type：悪用が3件に。CISA の期限は 12/26</h3>
+  <ul>
+    <li>コードを実行できる CVE-2026-139968 への攻撃も確認された（12/24 追記）。CVE-2026-144980・CVE-2026-125615 とあわせ、9.3.3 / 9.0.13 / 8.8.9（Premium は 9.3.3 / 9.0.13 / 2.21）で直る。</li>
+    <li>すぐ上げられなければ、Data API を止め、<code>mt.cgi</code> と <code>mt-data-api.cgi</code> にアクセス制限をかける。サポートの切れた 5.1 以降の版も対象。</li>
+  </ul>
+
+  <h3>4. Windows の SMB 署名 CVE-2026-126983（7.4）：修正版なし</h3>
+  <ul>
+    <li>AES-GMAC の署名で同じ nonce が2度使われ、通信に割り込める攻撃者が署名を偽造できる。Windows 11 23H2〜26H2、Windows Server 2022 / 2025 が対象。悪用の報告はない。</li>
+    <li>回避策はどれか1つ：SMB の暗号化を必須にする、署名の方式から AES-GMAC を外す（再起動が要る）、SMB マルチチャネルを止める。SMB over RDMA では暗号化だけが使える（ほかの署名方式だと Windows が落ちることがある）。</li>
+    <li>Samba は 4.25.3 / 4.24.10 / 4.23.14（12/10）で修正。12/17 にも別の15件の更新が出ているので、さらに新しい版へ。</li>
+  </ul>
+
+  <h3>5. Convex Auth・Argo CD・Laravel のパッケージなどの更新</h3>
+  <ul>
+    <li><code>@convex-dev/auth</code> 0.0.99（CVE-2026-159417、9.3）：電話番号でのログインを使うアプリで、他人のアカウントを乗っ取れる。確認コードの総当たり（CVE-2026-159421、9.1）は 0.0.98 で修正。</li>
+    <li>Argo CD 3.4.19 / 3.5.13 / 3.6.7：repo-server でコード実行（CVE-2026-159562・CVE-2026-159564、ともに 9.4）など約20件。2 系に修正は無い。</li>
+    <li><code>kirschbaum-development/eloquent-power-joins</code> 4.4.0（CVE-2026-159138、9.3）：<code>orderByPowerJoins()</code> の集計の指定に外からの入力を渡していると SQL インジェクション。</li>
+    <li><code>n8n</code> 2.50.19 / 3.7.5 / 3.8.1（CVE-2026-159204、7.1）、Open WebUI 0.13.5（CVE-2026-154786、9.6。ターミナルのサーバーをつないでいるとき）、psqlODBC 18.00.0010（CVE-2026-159039、8.1）。</li>
+    <li>MongoDB Ops Manager 7.0.23 / 8.0.25：再設定トークンが漏れる CVE-2026-159120（9.2）など。12/24 に載せた CVE-2026-155101 は、直った版が見つからないまま。</li>
+  </ul>
+
+  <h3>6. 決済ページのスキミングと、悪性パッケージ</h3>
+  <ul>
+    <li>8か国の 300 以上の決済ページで、外部の JavaScript に1行足してカード情報を盗む攻撃（PartyLine）。WebRTC で送るため CSP をすり抜けやすい。UserWay の <code>widget.js</code> も使われた。支払いのページでは外部のスクリプトを減らし、残すものは版を固定して SRI を付ける。</li>
+    <li>PyPI <code>pyxcp</code> 0.31.1：正規の公開の仕組みを悪用した改ざん版。import すると外のプログラムを取ってきて動かす。</li>
+    <li>RubyGems <code>awsma_rails</code>・<code>chemtrails</code>・<code>newrelic_nsq_plugin</code>（9.9.9 以降）：<code>bundle install</code> の時点で AWS・SSH・GitHub などの認証情報を集める。PyPI の <code>tg-flash-cloud-*</code>・<code>tg-cyber-*</code>・<code>tg-pyhost-sync*</code> も、入れるとファイルと環境変数を送る。</li>
+    <li>PromptLayer：預かっていた AI サービスの API キーを盗まれ、会社をたたむ。預けていた鍵はすべて無効にする。</li>
+  </ul>
+
+  <h3>7. 証明書：セコムの入れ替えは今日 12/25 まで</h3>
+  <ul>
+    <li>未失効の TLS 証明書 4,170件（12/22 17:17 時点）は、日本時間 12/27 8:59 までに失効する見込み。</li>
+    <li>数え漏れだった「プレ証明書」3件（正式な証明書は出ていない）が見つかり、12/24 に失効した。</li>
+    <li>P-256 鍵の中間・ルート CA は、Chrome・Edge・Apple・Firefox とも 2027/3/15 に信頼から外れる。eMudhra に新しい公式の発表はない。</li>
+  </ul>
+
+  <h3>8. 情報漏洩から学ぶこと</h3>
+  <ul>
+    <li>ケンタッキー：外部のデータ分析サービスから、カードの番号と暗証番号が持ち出された可能性。分析に使わない項目、とくに認証に使う値は渡さない。</li>
+    <li>アイリスプラザ：レビュー投稿の機能から不正なファイルを置かれた。アップロード先では実行を許さず、中身を確かめる。</li>
+    <li>ドスパラ：2000年からの記録が対象になった。使い終わった口座情報や古い記録は、期限を決めて消す。</li>
+    <li>Ci-en：システムの不備が 2021年2月から残っていた。クリエイター 24,940名（うち振込先口座 最大16,878名）に人数を訂正。</li>
+    <li>大丸松坂屋のコネスリーニュは、最大 448,675件から 571,999件に会社が訂正した。</li>
+  </ul>
+
+  <h3>9. 続いている話</h3>
+  <ul>
+    <li>Chrome 159.0.8154.112 / .113、Node.js 22.24.0 / 24.24.0 / 26.15.1、Go 1.27.5 / 1.26.12 のあとに、新しいセキュリティ更新は見つからない。iOS の CVE-2026-145459 の CISA の期限は今日 12/25。</li>
+    <li>富士フイルムビジネスイノベーション：IWpro・Working Folder・DocuWorks は 12/24 朝に再開。管理者は連携用のシークレットとトークンを作り直す。</li>
+    <li>マイナポータルの電子申請は止まったまま。再開の発表は見つからない。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li><a href="https://www.itmedia.co.jp/news/article/2612/24/2000004360/">ケンタッキー（ITmedia）</a> ／ <a href="https://cts.dospara.co.jp/5press/share_info.php?id=3765">ドスパラの発表</a> ／ <a href="https://www.security-next.com/194687">アイリスプラザ（Security NEXT）</a> ／ <a href="https://www.itmedia.co.jp/news/article/2612/24/2000004361/">お名前.com（ITmedia）</a> ／ <a href="https://internet.watch.impress.co.jp/docs/news/2167606.html">お名前.com（INTERNET Watch）</a> ／ <a href="https://www.itmedia.co.jp/news/article/2612/23/2000004331/">銀行アプリの iOS（ITmedia）</a></li>
+    <li><a href="https://info.eisys.co.jp/cien/ff087431ecc6cd50?locale=default">Ci-en の発表</a> ／ <a href="https://dmdepart.jp/news/292.html">大丸松坂屋の発表</a> ／ <a href="https://www.fujifilm.com/fb/ja/news/14942">富士フイルムビジネスイノベーションの発表</a></li>
+    <li><a href="https://forethreat.com/news/forgejo-cve-2026-159194-pull-request-workflow-secrets-exploited/">Forgejo（ForeThreat）</a> ／ <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html">PaperCut（The Hacker News）</a> ／ <a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html">Movable Type（シックス・アパート）</a> ／ <a href="https://www.jpcert.or.jp/at/2026/at260042.html">Movable Type（JPCERT/CC）</a> ／ <a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html">Windows の SMB（The Hacker News）</a> ／ <a href="https://www.security-next.com/194582">Samba（Security NEXT）</a> ／ <a href="https://cve.now/CVE-2026-159417.md">Convex Auth（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-159562.md">Argo CD（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-159138.md">eloquent-power-joins（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-159204.md">n8n（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-154786.md">Open WebUI（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-159039.md">psqlODBC（cve.now）</a> ／ <a href="https://cve.now/CVE-2026-159120.md">MongoDB Ops Manager（cve.now）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html">決済ページのスキミング（The Hacker News）</a> ／ <a href="https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html">12/24 のまとめ（The Hacker News）</a> ／ <a href="https://osv.dev/vulnerability/MAL-2026-22224">pyxcp（OSV）</a> ／ <a href="https://osv.dev/vulnerability/MAL-2026-22312">awsma_rails（OSV）</a> ／ <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2104473">セコムの失効（Bugzilla）</a> ／ <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA の悪用済みの一覧（JSON）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
