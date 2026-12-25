@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/26（土）</title>
+<meta name="description" content="iPhone の人は週末のうちに更新を。ゆうちょ・りそなの銀行アプリは28日から古い iOS で使えなくなる。マイナポータルの電子申請で約30万人分の情報が漏えいのおそれ。高齢者住宅の登録システムや図書館でも。開発者向けには pnpm 12.31.0、Movable Type の期限、PaperCut の修正待ち、二段階認証を越える SOURCEKIT、GitHub の偽の修正コメント。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月26日（土）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：iPhone の人は、この週末のうちに最新へ更新しましょう。28日（月）から、使えなくなる銀行アプリが増えます。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>28日（月）から、ゆうちょ・りそなのアプリも古い iPhone では使えなくなる</h2>
+  <p class="lede">ゆうちょ銀行の「ゆうちょ通帳アプリ」「ゆうちょ認証アプリ」と、りそなグループのアプリは、12月28日から順に、iOS 18.7.7 以上でないと使えなくなります。</p>
+  <p>古い iPhone を遠くから操り、お金を勝手に送る被害を防ぐためです。iOS 18 が入っていても、更新を止めたままだと対象になることがあります。年末年始に残高の確認や振込ができずに困らないよう、土日のうちに済ませておくと安心です。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>「設定」→「一般」→「ソフトウェアアップデート」を開いて、最新にする（その前にバックアップと充電を）</li>
+      <li>更新できない古い機種なら、ATM やブラウザで使えるネットバンキングなど、代わりの方法を今のうちに確かめる</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>マイナポータルの電子申請で、約30万人分の情報が漏えいのおそれ</h2>
+  <p class="lede">デジタル庁は12月25日、マイナポータルから使う電子申請のシステムへの不正アクセスで、約30万人分の氏名や住所などが漏れた可能性があると発表しました。</p>
+  <p>このうち約9,000人分はマイナンバー、約1万1,000人分は給付金などの申請で入れた口座番号も含まれます。主に、申請を途中でやめて保存されていたデータです。マイナポータル本体と、マイナ保険証の仕組みには侵入されていないとしています。引っ越しやパスポートなどの電子申請は止まったままで、再開は2027年1月の見込みです。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>「給付金の手続き」「口座の再登録」「マイナンバーの確認」といったメール・SMS・電話には応じず、リンクも開かない</li>
+      <li>電子申請で口座番号を入れたことがある人は、覚えのない入出金がないか見る</li>
+      <li>急ぐ手続きは、役所の窓口や郵送でできるか確かめる（年末年始の休みに注意）</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>高齢者向け住宅の登録システム、図書館、食事記録アプリでも漏えい</h2>
+  <p class="lede">「サービス付き高齢者向け住宅」の登録システムから、事業者など62,202名の情報が漏れました（入居者の情報は含まれません）。</p>
+  <p>東京の台東区立図書館では、パスワードを大量に試す攻撃で1,456名のページに入られ、氏名・住所や読書の記録などを見られたおそれがあります。食事やカロリーを記録するアプリ「YAZIO」では、世界の約2,650万人のメールアドレス・生年月日・体重などが対象になりました（パスワードは含まれません）。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>図書館など、ふだん気にしないサービスでも、ほかと同じパスワードを使っていたら変える</li>
+      <li>YAZIO を使ったことがある人は、体重やダイエットの話題で近づくメールのリンクを開かない</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. 休みに入る前に：Movable Type の期限は今日、PaperCut の修正は 12/29 朝</h3>
+  <ul>
+    <li>Movable Type：CVE-2026-139968・CVE-2026-144980・CVE-2026-125615 の3件が悪用されている。CISA の期限は 12/26。9.3.3 / 9.0.13 / 8.8.9（Premium は 9.3.3 / 9.0.13 / 2.21）へ。すぐ無理なら <code>mt.cgi</code> と <code>mt-data-api.cgi</code> の両方にアクセス制限をかける。</li>
+    <li>PaperCut NG/MF：攻撃中の欠陥の修正版 26.0.8 / 25.0.15 は、日本時間 12/29 8:00 の予定のまま。CVE 番号は未公表。それまでインターネットからのアクセスを止め、更新の担当を決めておく。24 以前に修正は出ない。</li>
+    <li>Forgejo（CVE-2026-159194、9.9、悪用あり）：17.0.5 / 15.0.15 へ。すぐ無理なら Actions を止める。</li>
+    <li>Exchange Server（CVE-2026-145693、9.3、悪用あり）と Windows の SMB 署名（CVE-2026-126983、7.4）は、修正版が出たという話が見つからない。Exchange は緩和策が当たっているか（<code>MitigationsApplied</code> に M2）を確かめる。</li>
+  </ul>
+
+  <h3>2. pnpm 12.31.0（12/25）：認証情報の送り先の修正</h3>
+  <ul>
+    <li>レジストリの URL に書いた認証情報を、別のマシンの暗号化なし（HTTP）のレジストリへ送らないようにした。</li>
+    <li><code>node_modules/.bin</code> の入り口を作るとき、シェルが解釈する文字を含む1行目を写さない。tarball は npm と同じ読み方にするか、拒む。</li>
+    <li>CVE 番号と、11 系・10 系に同じ修正が出るかは確かめられなかった。<code>.npmrc</code> の URL に認証情報を直接書いていれば、HTTPS とトークンに直す。</li>
+    <li>Next.js の最新は 16.5.3（12/17）。セキュリティの修正は 16.5.2（12/15、15 系は 15.5.31）から入っている。</li>
+  </ul>
+
+  <h3>3. SOURCEKIT：二段階認証を越える、Gmail・Outlook の偽ログイン</h3>
+  <ul>
+    <li>攻撃者のサーバーで動く本物のブラウザの画面を見せ、パスワード・確認コード・セッションの Cookie を取る（Browser-in-the-Middle）。実際の被害は確かめられていない。</li>
+    <li>確認コードでは防げない。パスキーや FIDO2 にし、疑わしいときはパスワードの変更だけでなくセッションも無効にする。</li>
+  </ul>
+
+  <h3>4. GitHub の Issue に、偽の「直し方」</h3>
+  <ul>
+    <li>36 のアカウントが 45 のリポジトリに 50 件のコメント。もっともらしい原因と一緒に PowerShell の1行を勧め、実行するとマルウェアが入る。OpenAI Codex・Bambu Studio・v2rayN などの Issue で見つかった。</li>
+    <li>コメントのコマンドは、取ってくる中身を読むまで実行しない。自分のプロジェクトでは、見つけたら隠して報告する。</li>
+    <li><code>pymilvus</code> は改ざん版 3.0.6 が PyPI から消え、最新は 3.0.7。<code>pyxcp</code> の改ざん版は 0.31.1 と 0.31.2 の2つと伝えられている。</li>
+  </ul>
+
+  <h3>5. 証明書：セコムの残りは 12/27 8:59 までに失効する見込み</h3>
+  <ul>
+    <li>12/22 の時点で未失効だった TLS 4,170件が対象。完了の報告はまだ見つからない。入れ替えたつもりのサイトも、別のサーバーやロードバランサーに古い証明書が残っていないか見る。</li>
+    <li>P-256 鍵の中間・ルート CA は、Chrome・Edge・Apple・Firefox とも 2027/3/15 に信頼から外れる。eMudhra に新しい発表は見つからない。</li>
+  </ul>
+
+  <h3>6. 情報漏洩から学ぶこと</h3>
+  <ul>
+    <li>マイナポータルの電子申請：途中でやめた申請のデータが主な対象。下書きや中断データにも保存の期限を決め、番号や口座は送信まで持たない。</li>
+    <li>台東区立図書館：パスワードを大量に試された。試行の回数の制限と、漏えい済みのパスワードを拒む仕組みを入れる。</li>
+    <li>YAZIO：盗まれた社内の認証情報で、分析用の環境に入られた。分析環境にも多要素認証と、項目の絞り込みを。</li>
+    <li>国土交通省：職員のメールの一部を第三者に見られた（12/16 判明、12/25 公表）。手口と件数は公表されていない。</li>
+    <li>Cygames：第2報で、氏名・住所・メールなどの漏えいは無かったと発表。3タイトルが再開し、連携パスワードは無効になった。</li>
+  </ul>
+
+  <h3>7. 続いている話</h3>
+  <ul>
+    <li>Chrome 159.0.8154.112 / .113、Node.js 22.24.0 / 24.24.0 / 26.15.1、Go 1.27.5 のあとに、新しい修正版は出ていない。CISA の悪用済みの一覧への 12/24 以降の追加は、検索では見つからない。</li>
+    <li>競輪（KEIRIN.JP）：会員の情報が漏れた可能性。項目と人数は公表されていない。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li>今日は記事の本文を開けず、検索結果に出た要約を複数見比べて書きました。数字は、元の発表で確かめてください。</li>
+    <li><a href="https://www.jp-bank.japanpost.jp/news/2026/news_id002654.html">ゆうちょ銀行のお知らせ</a> ／ <a href="https://www.appbank.net/2026/12/24/iphone-news/3214458.php">りそな（AppBank）</a> ／ <a href="https://www.itmedia.co.jp/mobile/articles/2612/25/news087.html">マイナポータル（ITmedia Mobile）</a> ／ <a href="https://www.watch.impress.co.jp/docs/news/2168095.html">同（Impress Watch）</a> ／ <a href="https://news.web.nhk/newsweb/na/nd-20261225de97443">同（NHK）</a></li>
+    <li><a href="https://www.techno-edge.net/article/2026/12/25/6175.html">高齢者向け住宅（テクノエッジ）</a> ／ <a href="https://www.city.taito.lg.jp/library/news/lib_news/kyoutsu/2026fuseiakusesu.html">台東区立図書館の発表</a> ／ <a href="https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/">YAZIO（SecurityWeek）</a> ／ <a href="https://news.web.nhk/newsweb/na/nd-20261225de97520">国土交通省（NHK）</a> ／ <a href="https://rocket-boys.co.jp/security-measures-lab/cygames-cyberattack-three-games-resume-20261225/">Cygames（セキュリティ対策Lab）</a> ／ <a href="https://www.sbbit.jp/article/cont1/189633">競輪（ビジネス+IT）</a></li>
+    <li><a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/">PaperCut（BleepingComputer）</a> ／ <a href="https://github.com/pnpm/pnpm/releases">pnpm のリリース</a> ／ <a href="https://cybersecuritynews.com/new-sourcekit/">SOURCEKIT（Cyber Security News）</a> ／ <a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/">GitHub の偽の修正（BleepingComputer）</a></li>
+    <li>版の一覧（読んだもの）：<a href="https://nodejs.org/dist/index.json">Node.js</a> ／ <a href="https://pypi.org/project/pymilvus/">pymilvus（PyPI）</a> ／ <a href="https://www.npmjs.com/package/pnpm">pnpm（npm）</a> ／ <a href="https://www.npmjs.com/package/next">next（npm）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
