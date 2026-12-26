@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/27（日）</title>
+<meta name="description" content="セカンドストリートの通販で、カード番号とセキュリティコードなど約5万4千件が漏えい。イケア・フジッコ・チューリッヒ生命でも。銀行アプリの iOS の条件は明日から、マイナポータルは12月29日〜1月4日に全体が止まる。開発者向けには、ログに残ったカード情報の教訓、Yotpo の API キー、Hono・pnpm の更新、PaperCut の修正待ち、セコムの証明書。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月27日（日）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：セカンドストリートの通販でカードを使った人は、カード会社に再発行を頼みましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>セカンドストリートの通販で、カード情報が約5万4千件漏えい</h2>
+  <p class="lede">セカンドストリートの公式通販から、カード番号のすべての桁・有効期限・セキュリティコードを含む 54,059件が漏れたと、12月25日に発表されました。</p>
+  <p>対象は、今年の6月22日から12月21日の朝までに、注文の手続きでカード情報を入れた人です。配送先の氏名・住所・電話番号も含まれます。ネットでの買い物に使える情報がそろっているので、カードを新しくするのが確実です。店舗での支払いは、今のところ対象と確認されていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>当てはまる人は、カードの裏の番号などからカード会社に連絡し、再発行してもらう（費用はセカンドストリートが負担すると伝えられています）</li>
+      <li>カードの明細に、覚えのない請求がないか見る。少額のものも</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>イケア・フジッコ・チューリッヒ生命でも、大きな漏えい</h2>
+  <p class="lede">12月25日には、イケアの会員 約288万人、フジッコの通販 約243万件、チューリッヒ生命 最大150万件の発表も重なりました。</p>
+  <p>イケアは、2024年8月までに商品レビューのお願いメールの対象になった会員で、氏名・メールアドレス・注文の情報に漏れたおそれがあります。フジッコは、電話で注文した人や贈り物の届け先も含みます。チューリッヒ生命は、解約した人や資料を請求しただけの人も対象です。件数はデータの数で、人数とは限りません。どれも、パスワードが漏れたという発表は見つかっていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>買った商品名や証券番号を言い当てる相手でも、信用しない。メールや SMS のリンクは開かず、公式サイトやアプリから確かめる</li>
+      <li>「返金」「契約の確認」を理由に、カード番号や口座番号を聞かれても答えない</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>明日から年始にかけて、使えなくなるもの</h2>
+  <p class="lede">12月28日（月）から古い iPhone で使えない銀行アプリが増え、29日（火）から1月4日（月）の朝まではマイナポータルが全体で止まります。</p>
+  <p>ゆうちょ銀行とりそなグループのアプリは、28日から順に iOS 18.7.7 以上が必要になります。マイナポータルは 29日 0:00 から 1月4日 8:30 まで、医療費の確認やマイナ保険証の初めての登録もできません。28日の夜 11時からも一部が止まります。引っ越しなどの電子申請は、不正アクセスのため止まったままです。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>iPhone の人は今日のうちに「設定」→「一般」→「ソフトウェアアップデート」で最新にする（先にバックアップと充電を）</li>
+      <li>医療費の確認などは、28日の夜までに済ませる</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. カード情報がログに残っていた：セカンドストリートの漏えいから</h3>
+  <ul>
+    <li>注文時の入力が、システムのログに6か月残る作りだったと伝えられている。漏れたのはカード番号の全桁・有効期限・セキュリティコードを含む 54,059件。</li>
+    <li>自分のサービスでも、リクエストの本文・例外の記録・監視ツールへの送信に、カードやパスワードが入っていないか実際のログで確かめる。セキュリティコードは、決済の承認のあとに保存してはいけない。</li>
+    <li>カードの入力は、決済会社の画面やトークン化に任せ、自分のサーバーを通さない。</li>
+  </ul>
+
+  <h3>2. Yotpo を組み込んだ店は、API キーを作り直す</h3>
+  <ul>
+    <li>通販のレビュー機能 Yotpo が、社内のシステムからデータを取られた（12/10 に取引先へ通知）。侵入の経路は公表されていない。</li>
+    <li>Yotpo は、利用する全社に Yotpo API secret と Loyalty の API キーの作り直しを勧めている。独自のコードや中継のサーバーに入れた分も差し替える。</li>
+    <li>レビューの依頼のために渡した氏名・メール・注文情報が対象になる。外部サービスへ渡す項目と、保存の期限を見直す。</li>
+  </ul>
+
+  <h3>3. Hono 5.0.5 / 4.13.28（12/22）と pnpm 12.31.0（12/25）</h3>
+  <ul>
+    <li>Hono：<code>hono/jsx/dom/server</code> の <code>renderToReadableStream()</code> に、文字列に解決する Promise を直接渡すと、エスケープされない（GHSA-c3fr-c59r-vjqg、4.7、XSS）。5 系の最新は 5.0.6。</li>
+    <li>pnpm：公開から間もない版を避ける <code>minimumReleaseAge</code> が、日付の欠けた版が1つあるだけでパッケージごと効かなくなっていたのを直した。URL に書いた認証情報を、別のマシンの HTTP のレジストリへ送らない修正も入っている。</li>
+    <li>pnpm の 11 系（11.29.1）・10 系（10.34.10）は 12/10 の版が最新で、12/25 に合わせた版は出ていない。</li>
+    <li>Vite 8.4.6（12/24）は不具合の修正だけ。</li>
+  </ul>
+
+  <h3>4. 悪用中：PaperCut の修正は 12/29 朝、Movable Type は期限切れ</h3>
+  <ul>
+    <li>PaperCut NG/MF：修正版 26.0.8 / 25.0.15 は日本時間 12/29 8:00 の予定。それまでインターネットからのアクセスを止める。24 以前は 26 に上げてから当てる。</li>
+    <li>Movable Type：9.3.3 / 9.0.13 / 8.8.9（Premium は 9.3.3 / 9.0.13 / 2.21）へ。CISA の一覧にあるのは CVE-2026-144980・CVE-2026-125615 の2件で、期限の 12/26 を過ぎた。CVE-2026-139968 も攻撃が確認されている。</li>
+    <li>Forgejo（CVE-2026-159194、9.9）：17.0.5 / 15.0.15 へ。</li>
+    <li>Exchange Server（CVE-2026-145693、9.3）：12 月の更新でも直っておらず、修正の日程は出ていない。緩和策 M2 が当たっているか確かめる。Windows の SMB 署名（CVE-2026-126983、7.4）も修正待ち。</li>
+    <li>CISA の悪用済みの一覧は 12/23 の版が最新で、その後の追加はない。</li>
+  </ul>
+
+  <h3>5. WA Sync：WhatsApp Web とブラウザの認証情報を盗む</h3>
+  <ul>
+    <li>Windows が対象。WhatsApp で届いたファイルから入り、ログイン済みのセッション・Cookie・保存したパスワードを取る。狙いは東南アジアの中小企業が中心と伝えられている。</li>
+    <li>遠隔管理のソフトが残るため、WhatsApp からのログアウトだけでは止まらない。感染した端末は初期化し、別の端末からパスワードとセッションを無効にする。</li>
+  </ul>
+
+  <h3>6. 証明書：セコムの残りは今日 8:59 までに失効する見込み</h3>
+  <ul>
+    <li>12/22 の時点で未失効だった TLS 4,170件が対象。完了の報告は、朝 7 時ごろの時点では見つからない。9 時以降に、自分のサイトと接続先の API を確かめる。</li>
+    <li>P-256 鍵の中間・ルート CA は、Chrome・Edge・Apple・Firefox とも 2027/3/15 に信頼から外れる。eMudhra に新しい発表は見つからない。</li>
+  </ul>
+
+  <h3>7. そのほかの漏えいと、版の動き</h3>
+  <ul>
+    <li>佐川急便の「お荷物問い合わせサービス」（最大 約5,323万件、9/30 公表）：タミヤ・DCM・NPB の公式通販・Zoff など、委託元の発表が続いている。配送を委託していれば、対象の連絡が来ていないか確かめる。</li>
+    <li>ひめじポイント（姫路市・xID）：5,684件。2人分のポイントが勝手に交換された。</li>
+    <li>フジッコ：不正なファイルを通じて、データベースを操作されたと伝えられている。</li>
+    <li>Chrome 159.0.8154.112 / .113、Node.js 22.24.0 / 24.24.0 / 26.15.1、Go 1.27.5、Next.js 16.5.3 のあとに、新しい安定版は無い（Chrome 160 は一部への先行配信）。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li>今日もニュース記事の本文を開けず、検索結果に出た要約を複数見比べて書きました。数字は、元の発表で確かめてください。</li>
+    <li><a href="https://game.watch.impress.co.jp/docs/news/2168178.html">セカンドストリート（GAME Watch）</a> ／ <a href="https://rocket-boys.co.jp/security-measures-lab/secondstreet-credit-card-data-breach-54059-20261225/">同（セキュリティ対策Lab）</a> ／ <a href="https://www.j-cast.com/2026/12/25520133.html?p=all">同（J-CAST）</a></li>
+    <li><a href="https://news.web.nhk/newsweb/na/nd-20261225de97901">イケア（NHK）</a> ／ <a href="https://coki.jp/article/column/104535/">フジッコ（coki）</a> ／ <a href="https://www.techno-edge.net/article/2026/12/25/6163.html">チューリッヒ生命（テクノエッジ）</a></li>
+    <li><a href="https://myna.go.jp/html/info/index.html">マイナポータルの停止の案内</a> ／ <a href="https://www.jp-bank.japanpost.jp/news/2026/news_id002654.html">ゆうちょ銀行のお知らせ</a> ／ <a href="https://www.appbank.net/2026/12/24/iphone-news/3214458.php">りそな（AppBank）</a></li>
+    <li><a href="https://www.tamiya.com/japan/newstopics/news_2029">佐川急便の件（タミヤ）</a> ／ <a href="https://npb.jp/news/detail/20261225_01.html">同（NPB）</a> ／ <a href="https://www.city.himeji.lg.jp/shisei/0000035034.html">ひめじポイント（姫路市）</a></li>
+    <li><a href="https://www.yotpo.com/blog/notice-of-security-incident.md">Yotpo の告知</a> ／ <a href="https://intel.fencer.dev/GHSA-c3fr-c59r-vjqg">Hono の勧告</a> ／ <a href="https://bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks">PaperCut（BleepingComputer）</a> ／ <a href="https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html">WA Sync（The Hacker News）</a> ／ <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2104473">セコム（Bugzilla）</a></li>
+    <li>読んだもの：<a href="https://github.com/cisagov/kev-data">CISA の一覧</a> ／ <a href="https://www.npmjs.com/package/pnpm">pnpm（npm）</a> ／ <a href="https://www.npmjs.com/package/hono">Hono（npm）</a> ／ <a href="https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md">Vite の CHANGELOG</a> ／ <a href="https://nodejs.org/dist/index.json">Node.js</a></li>  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
