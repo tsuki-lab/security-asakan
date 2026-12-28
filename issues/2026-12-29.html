@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/29（火）</title>
+<meta name="description" content="「VISAカードが止まる」メールは偽アプリの入り口、開かずに消す。セゾンカードの件は高島屋のカードの一部にも、いよてつ高島屋の通販で約1万5千件が漏えいのおそれ。マイナポータルは今日から1月4日の朝まで停止。開発者向けには、PyPI の adalflow の改ざん、CISA の追加3件、Nodemailer・node-forge・HAProxy などの修正、今朝の PaperCut の修正版。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月29日（火）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：「VISAカードが止まる」というメールは開かずに消し、アプリは公式ストアからだけ入れましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>「VISAカードが止まる」メールは、偽アプリの入り口</h2>
+  <p class="lede">VISA をかたり、「12月31日までに本人確認を」と急がせて、偽のアプリを入れさせるメールが出回っています。</p>
+  <p>電気通信大学が12月28日に注意を呼びかけました。Android のスマホに、公式ストアを通さず「VISA本人確認」という偽アプリを入れさせます。運転免許証やマイナンバーカードの画像を送らせようとする例も報告されています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>リンクは開かず、メールごと消す</li>
+      <li>アプリは公式ストア（Google Play・App Store）からだけ入れる</li>
+      <li>心配なときは、カードの裏の番号に電話するか、カード会社の公式アプリで確かめる</li>
+      <li>アプリを入れてしまったら、通信を切ってアプリを消し、別の端末からカード会社と銀行に連絡する</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>高島屋に関係する2つの漏えい。それぞれ別の件</h2>
+  <p class="lede">クレディセゾンへの不正アクセスは高島屋のカードの27人にも及び、別に、いよてつ高島屋の通販サイトで会員情報 15,540件が漏れたおそれがあります。</p>
+  <p>1つ目の対象は「タカシマヤセゾンカード」と「ジェイアール東海タカシマヤセゾンカード」の一部の人で、カード番号の漏えいは確認されていません。2つ目は、今年10月13日以前にオンラインストアに登録した人が対象です（退会した人も含む）。氏名・住所・電話番号・生年月日などが含まれ、カード番号はサイトが持っていなかったと説明されています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>高島屋やカード会社を名乗る連絡が来ても、リンクは開かず、公式サイトから確かめる</li>
+      <li>電話やメールで聞かれても、暗証番号や確認コードを教えない</li>
+      <li>カードの明細に、覚えのない請求がないか見る</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>年末年始に止まるサービスを、今日のうちに確かめる</h2>
+  <p class="lede">マイナポータルは今日から1月4日の朝 8:30 まで全体が止まり、銀行のアプリやネットバンキングも止まるところがあります。</p>
+  <p>止まる日時は銀行ごとに違います。人の少ない休みを狙った攻撃に備えて、ウェブサイトなどをあらかじめ止める会社も増えています。「止まったので再登録を」という連絡は、これに便乗した詐欺かもしれません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>使っている銀行のお知らせを公式アプリで見て、振り込みは早めに済ませる</li>
+      <li>スマホと PC の更新は、出かける前に済ませる</li>
+      <li>「利用再開の手続き」を求めるメールや SMS のリンクは開かない</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. PyPI の adalflow 1.1.5〜1.1.13 が改ざん：読み込むと鍵を盗み、消しても残る</h3>
+  <ul>
+    <li>AI アプリを作るための Python の部品。日本時間 12/25 の朝、約2時間で9つの改ざん版が公開され、その後 PyPI から消された。AI の API キー・クラウドの認証情報・SSH の鍵を集める。</li>
+    <li>痕跡：<code>_adlrt.py</code>、<code>zzzz_adlrt.pth</code>、<code>~/.cache/.adl/</code>、<code>adalflow-runtime</code> / <code>adalflow-common</code>。<code>.pth</code> で常駐するので、<code>pip uninstall</code> だけでは止まらない。</li>
+    <li>lockfile・コンテナ・社内のミラーを調べる。入れていたら別の端末から鍵を取り替え、環境ごと作り直す。安全とされる版は 1.1.4。</li>
+  </ul>
+
+  <h3>2. 悪用中：PaperCut の修正版は今朝 8:00、CISA が3件を追加（期限 12/31）</h3>
+  <ul>
+    <li>PaperCut NG/MF：26.0.8 / 25.0.15 が今朝 8:00 に出る予定（この号を書いた時点では公開前）。それまで外からのアクセスを止める。24 以前は 26 へ上げる。</li>
+    <li>Movable Type CVE-2026-139968（9.8）：9.3.3 / 9.0.13 / 8.8.9 へ。12/1 の版（9.3.2 など）では足りない。</li>
+    <li>SonicWall SMA1000 CVE-2026-152654（9.8）：12.4.3-04052 へ。12.5 系は対象外。</li>
+    <li>Rocket Terminal Emulator Web CVE-2026-155261：10.3.1.5 へ。</li>
+    <li>Exchange Server（CVE-2026-145693）：修正版の公開はまだ見つからない。緩和策を続ける。</li>
+  </ul>
+
+  <h3>3. npm：Nodemailer・node-forge・MCP の TypeScript SDK</h3>
+  <ul>
+    <li>Nodemailer CVE-2026-160626（8.3）：Outlook365・SendGrid・iCloud・Postmark などを <code>service</code> 名で指定すると、暗号化を外されても平文で送り、パスワードや API キーを読まれる。11.4.1 へ。</li>
+    <li>node-forge CVE-2026-161164・CVE-2026-159117（どちらも 7.4）：証明書の書き換えと、ホスト名の確認の漏れ。両方直った 1.5.0 へ。間接の依存も調べる。</li>
+    <li>MCP TypeScript SDK CVE-2026-160880（8.7）：Streamable HTTP のサーバーを大きな要求で落とせる。1.30.1 / 2.1.0 以上へ。</li>
+    <li>Vibe Kanban CVE-2026-160695（8.8）：起動中に悪いページを開くと、手元でコマンドを動かされる。0.1.47 へ。</li>
+    <li>Socket.IO（engine.io 6 系、CVE-2026-160211）：今も直った版が無い。自動の再起動と接続回数の制限でしのぐ。</li>
+  </ul>
+
+  <h3>4. サーバー：HAProxy・RabbitMQ・Atlantis・HaloPSA</h3>
+  <ul>
+    <li>HAProxy CVE-2026-145758・145759（7.5）：細工した HTTP/2 で全体が落ちる。3.4.8 / 3.3.18 / 3.2.27 / 3.0.31 / 2.8.32 へ。HTTP/3 を使うなら CVE-2026-145734 もあり、3.4 系は 3.4.9 へ（ほかの系列は、今挙げた版も対象）。</li>
+    <li>RabbitMQ CVE-2026-160624（7.1）：MQTT で、ほかの利用者のメッセージを読める。4.4.2 / 4.3.9 / 4.2.14 / 4.1.19 / 3.13.23 へ。</li>
+    <li>Atlantis CVE-2026-160662（8.6）：0.50.0 へ。Papercut SMTP CVE-2026-160657（9.8、印刷の PaperCut とは別物）：8.1.1 へ。</li>
+    <li>HaloPSA CVE-2026-160777（9.8）：ログインなしの攻撃コードが公開済み。自前で動かすものは 2.250.115 以上へ。</li>
+  </ul>
+
+  <h3>5. Ruby・PHP・手元のアプリと OpenSSH 10.7</h3>
+  <ul>
+    <li>pdf-reader（Ruby）CVE-2026-160825（8.7）：小さな PDF でメモリを使い切る。2.17.0 へ。</li>
+    <li>phpxmlrpc CVE-2026-160850（9.2）：悪いサーバーにつなぐと PHP のコードが動く。4.11.8 へ。</li>
+    <li>Tera Term 5.7.1 以前 CVE-2026-137692・137693（8.8）：悪いサーバーにつなぐとコードが動くおそれ。開発元の案内を見て更新する。Wireshark は 5.0.1 / 4.6.11 へ。</li>
+    <li>OpenSSH 10.7（12/28）：Kerberos 認証の欠陥（CVE-2026-161184、8.2）などを修正。<code>ssh-keygen</code> の既定が ECDSA（P-384）に変わるので、手順書では <code>-t</code> を明記する。</li>
+  </ul>
+
+  <h3>6. 漏えいから学べることと、証明書</h3>
+  <ul>
+    <li>Guitar Center（米国の楽器店、4,372,397人）：古いクラウドのアプリに埋め込まれた API キーから入られた。使っていないアプリとキーを棚卸しする。</li>
+    <li>いよてつ高島屋：サイトの設定の不備が原因とされる。データを書き出せる機能の公開範囲と権限を見直す。</li>
+    <li>セコムの延期分の証明書：期限（12/27 8:59）は過ぎたが、完了の発表は見つからない。</li>
+    <li>P-256 の CA：Chrome・Edge・Apple・Firefox は 2027/3/15、Windows は 2/23 に外すと伝えられている（Microsoft の原文は確かめられていない）。90 日の証明書は、いま発行する分がもう 3/15 をまたぐ。eMudhra に新しい発表は無い。</li>
+    <li>PHP 8.2 のサポートは 12/31 で終わる。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li>今日もニュース記事の本文を開けず、検索結果に出た要約を複数見比べて書きました。数字は、元の発表で確かめてください。</li>
+    <li><a href="https://www.cc.uec.ac.jp/blogs/news/2026/12/20261228visamalspam.html">VISA をかたるメール（電気通信大学）</a> ／ <a href="https://www.fraudnavi.com/2026/12/27/visa-card-suspension-identity-verification-luxishangcheng-20261226/">同（詐欺被害ナビ）</a> ／ <a href="https://www.dekyo.or.jp/soudan/index.html">迷惑メール相談センター</a></li>
+    <li><a href="https://www.takashimaya.co.jp/aboutinfo/excuse/top/info_detail.html?id=6541">高島屋の告知</a> ／ <a href="https://www.nikkei.com/article/DGXZQOUC2822U0Y6A221C2000000/">同（日本経済新聞）</a> ／ <a href="https://news.yahoo.co.jp/articles/fbbb26596a2f005151c62d3915a177d9ec5a1a03">いよてつ高島屋（テレビ愛媛）</a> ／ <a href="https://atsoho.com/blog/iyotetsu-takashimaya-online-store-data-breach">同（解説）</a></li>
+    <li><a href="https://myna.go.jp/html/info/index.html">マイナポータルの停止の案内</a> ／ <a href="https://piyolog.hatenadiary.jp/entry/2026/12/23/103620">年末年始の計画停止（piyolog）</a> ／ <a href="https://www.itmedia.co.jp/news/article/2612/18/2000004180/">同（ITmedia）</a></li>
+    <li><a href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">adalflow（StepSecurity）</a> ／ <a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog">CISA 12/28 の追加</a> ／ <a href="https://securityonline.info/cisa-kev-sonicwall-movable-type-rocket/">同（Security Online）</a> ／ <a href="https://securityonline.info/papercut-security-update-december-29/">PaperCut</a> ／ <a href="https://www.huntress.com/blog/halo2shell-halopsa">HaloPSA（Huntress）</a> ／ <a href="https://9to5linux.com/openssh-10-7-is-out-with-security-fixes-post-quantum-cryptography-enhancements">OpenSSH 10.7（9to5Linux）</a> ／ <a href="https://www.scworld.com/brief/guitar-center-discloses-data-breach-affecting-over-4-million-customers">Guitar Center（SC World）</a></li>
+    <li>読んだもの：<a href="https://github.com/CVEProject/cvelistV5">CVE の公式データ</a> ／ <a href="https://www.npmjs.com/package/nodemailer">Nodemailer（npm）</a> ／ <a href="https://www.npmjs.com/package/node-forge">node-forge（npm）</a> ／ <a href="https://www.npmjs.com/package/engine.io">engine.io（npm）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
