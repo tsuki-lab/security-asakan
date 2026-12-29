@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/30（水）</title>
+<meta name="description" content="小学館ID などから約228万人分が漏えいのおそれ、ソフマップへの問い合わせも約11万件が漏えい。「協会けんぽ」をかたるメールは偽アプリの入り口。開発者向けには、PaperCut の修正版と7件の CVE、CISA の追加4件（vnu・GLPI など）、vite-plus・tar・needle・Meteor・Flask-CORS の修正、OpenSSL の告知。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月30日（水）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：小学館やソフマップ、協会けんぽを名乗るメールが来ても、リンクは開かず、公式サイトを自分で開いて確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>小学館ID などに不正アクセス、約228万人分が漏えいのおそれ</h2>
+  <p class="lede">小学館が12月29日に、「小学館ID」などのシステムに不正アクセスがあり、約228万人分の個人情報が漏れたおそれがあると発表しました。</p>
+  <p>対象は、メールアドレス・氏名・購入や配送に関する情報などです。クレジットカードの情報は含まれていません。約228万人は推計で、実際に漏れた人数は調査中です。止まっていた小学館ID は、もう使えるようになっています。パスワードが漏れたかどうかは、発表に書かれていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>小学館を名乗るメールのリンクは開かない（小学館は、メールでパスワードやカード番号の入力を求めることはないとしています）</li>
+      <li>小学館ID と同じパスワードをほかでも使っていたら、公式サイトを自分で開いて、別々のものに変える</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>ソフマップへの問い合わせ、約11万件が漏えい</h2>
+  <p class="lede">ソフマップが問い合わせの対応に使っていた外部のシステムから、110,798件の個人情報が漏れました。</p>
+  <p>対象は、2017年9月26日から2026年11月6日までの問い合わせです。氏名やメールアドレスなどが含まれ、電話番号・住所・通販サイトのパスワードは含まれないとされています。ただ、ポイントカードの番号を書く欄に、クレジットカードの番号とみられるものが14件ありました。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>ソフマップを名乗るメールのリンクは開かず、公式サイトから確かめる</li>
+      <li>問い合わせのときにカード番号を書いた覚えがあれば、明細に覚えのない請求がないか見る</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>「協会けんぽ」をかたるメールで、スマホが操作できなくなる被害</h2>
+  <p class="lede">健康保険の「協会けんぽ」を名乗り、偽のアプリを入れさせるメールが出回っています。</p>
+  <p>協会けんぽへの電話相談は、12月18日までの3週間で7,730件ありました。偽アプリを入れてスマホが操作できなくなった人や、マイナンバーカードの画像を送ってしまった人もいます。協会けんぽは給付の記録とメールアドレスを結び付けていないので、「手続きが終わっていません」というメールは偽物と考えてかまいません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>リンクは開かず、メールごと消す</li>
+      <li>アプリは公式ストア（Google Play・App Store）からだけ入れる</li>
+      <li>アプリを入れたり画像を送ったりしてしまったら、警察の相談電話 #9110 に相談する</li>
+      <li>帰省したときに、家族にもこの話を伝える</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. 悪用中：PaperCut の修正版が公開、CVE は7件</h3>
+  <ul>
+    <li>26 系と 24 以前は 26.0.8、25 系は 25.0.15 へ。更新すると一部の機能の動きが変わるので、先に公式の更新チェックリストを読む。</li>
+    <li>CVE-2026-160619（9.2）は、機器との連携が細工したデータを読み込んでコードを動かす。CVE-2026-160620（9.2）は、正規化すると管理者と同じになる名前で登録して権限を奪う。ほかに CVE-2026-160616・160617・160618・160621・150054。</li>
+    <li>更新だけでは、すでに入られた分は直らない。覚えのない管理者・設定の変更・プラグインを調べる。</li>
+  </ul>
+
+  <h3>2. 悪用中：CISA が4件を追加（期限 1/1）。前号の3件の期限は明日 12/31</h3>
+  <ul>
+    <li>Nu Html Checker（vnu）CVE-2026-161211（9.8）：Web サービスとして動かすと、認証なしでコマンドを動かされる。26.12.22 へ。外から届く状態だったなら、侵入された前提で調べる。</li>
+    <li>GLPI の GenericObject プラグイン CVE-2026-52728：PHP のコードを埋め込まれる。2.14.15 へ。GLPI 本体は 2020 年の CVE-2020-15175（9.5.2 より前）も追加された。</li>
+    <li>CAREL boss CVE-2026-149358：内蔵の管理者アカウントの認証情報を推測できる。修正版は確かめられていないので、管理画面を外に出さない。</li>
+    <li>Movable Type（9.3.3 / 9.0.13 / 8.8.9）・SonicWall SMA1000（12.4.3-04052）・Rocket Terminal Emulator Web（10.3.1.5）は 12/31 が期限。</li>
+  </ul>
+
+  <h3>3. npm：vite-plus・tar・needle・adm-zip・jimp・Meteor</h3>
+  <ul>
+    <li>vite-plus：悪意のあるリポジトリの中で <code>vp</code> を動かす、Tab で補完するなどでコードが動く（CVE-2026-162118・162119・162142・162169・162180）。1.12.0 へ。</li>
+    <li>tar（node-tar）：展開先の外を指すリンク（CVE-2026-162009）、途中で切れた gzip でプロセスが落ちる（CVE-2026-162048）など。8.2.2 以上へ（最新は 8.2.3）。</li>
+    <li>needle CVE-2026-162148（9.1）：agent を使い回すと、証明書の確認を切った設定がほかの相手にも残る。3.5.3 / 4.0.1 以上へ。</li>
+    <li>adm-zip 0.6.2（CVE-2026-162149）・jimp 2.4.0（CVE-2026-161886）・MQTT.js 5.18.0（CVE-2026-161566）：細工したファイルや通信で落とされる（どれも 8.7）。</li>
+    <li>Meteor CVE-2026-162163・162164（9.3）：ログインなしで、パスワード再設定の情報を割り出される。3.4.4 / 3.5.5 以上へ。</li>
+  </ul>
+
+  <h3>4. Python：Flask-CORS の修正版、psycopg2、dj-rest-auth</h3>
+  <ul>
+    <li>Flask-CORS 6.1.0（12/29）：<code>origins</code> の正規表現が、似た名前のサイトも通していた。全体の一致に変わるので、<code>http://localhost:*</code> のような書き方は <code>r"http://localhost:\d+"</code> に直す。</li>
+    <li>psycopg2 2.4.1〜2.9.12 CVE-2026-158640（8.8）：細工した bytea の値でメモリを壊す。2.9.13 へ。</li>
+    <li>dj-rest-auth 7.2.0〜7.3.1 CVE-2026-162050（9.1）：使い終わった確認コードをもう一度使える。7.3.2 へ。</li>
+    <li>PyPI の adalflow 1.1.5〜1.1.13 は改ざん版。消しても <code>.pth</code> で残るので、入れていたら別の端末から鍵を取り替え、環境ごと作り直す。安全とされる版は 1.1.4。</li>
+  </ul>
+
+  <h3>5. サーバーと道具：ArangoDB・XWiki・Template Toolkit・Pulumi MCP Server</h3>
+  <ul>
+    <li>ArangoDB CVE-2026-161262（9.9）：ログインした人が、ほかのデータベースまで管理者として操作できる。3.12.10 へ。3.10・3.11 には修正が出ない。</li>
+    <li>XWiki CVE-2026-161908（9.3）：アカウントなしでコードを実行。16.10.18 / 17.10.9 / 18.4.0 へ。</li>
+    <li>Template Toolkit（Perl）3.107：利用者が書いたテンプレートから Perl を動かせるなど（CVE-2026-155610 ほか、9.8）。</li>
+    <li>Pulumi MCP Server CVE-2026-82515（9.8）：HTTP で動かすと認証なしでコードを実行される。0.3.0 へ。</li>
+    <li>修正待ち：Exchange Server（CVE-2026-145693、悪用あり。緩和策を続ける）、Socket.IO（engine.io 6 系）、FFmpeg の <code>colormatrix</code>・<code>fieldhint</code> フィルター（9.1 以前、CVE-2026-161865・161866）。</li>
+  </ul>
+
+  <h3>6. 漏えいから学べることと、証明書</h3>
+  <ul>
+    <li>小学館：管理者の認証情報が悪用されたと伝えられている。管理画面は多要素認証と接続元の制限で守る。</li>
+    <li>ソフマップ：外部の FAQ システム（PKSHA FAQ）の管理画面に不正にログインされた。問い合わせのデータは保存期間を決めて消し、カード番号が書き込まれない作りにする。</li>
+    <li>OpenSSL（12/29）：深刻度「低」の4件を公表（CVE-2026-107495・72896・133887・136763）。修正を含む版は 2027/1/26 の予定で、まだ出ていない。</li>
+    <li>P-256 の CA：Chrome・Edge・Apple・Firefox は 2027/3/15、Windows は 2/23 に外すと伝えられている（Microsoft の原文は確かめられていない）。Google Trust Services は 1/11 までに P-256 の系統からの発行をやめる予定。</li>
+    <li>eMudhra に新しい発表は無い。セコムの延期分の証明書も、失効が完了したという発表は見つからない。PHP 8.2 のサポートは明日 12/31 で終わる。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li>今日もニュース記事の本文を開けず、検索結果に出た要約を複数見比べて書きました。数字は、元の発表で確かめてください。</li>
+    <li><a href="https://news.yahoo.co.jp/articles/f8ff508a70ebe7e3e588ebaf05fd7daf066fcab5">小学館（朝日新聞）</a> ／ <a href="https://news.web.nhk/newsweb/na/nd-20261229de99318">同（NHK）</a> ／ <a href="https://news.yahoo.co.jp/articles/9fa471e1084dcd1d45f71fddc0e2883872a2bf3a">同（ビジネス+IT）</a> ／ <a href="https://mediadogs.jp/2026/12/29/shogakukan-id-unauthorized-access/">同（MediaDogs）</a></li>
+    <li><a href="https://news.web.nhk/newsweb/na/nd-20261229de99282">ソフマップ（NHK）</a> ／ <a href="https://smartscope.blog/blog/sofmap-data-breach-110-798-customer-inquiry-records-2026">同（SmartScope）</a> ／ <a href="https://cybersixt.com/originals/pksha-faq-data-breach">同（Cybersixt）</a> ／ <a href="https://www.kyoukaikenpo.or.jp/news/r08_dec/7609.html">協会けんぽの注意喚起</a></li>
+    <li><a href="https://securityonline.info/papercut-26-0-8-cve-2026-160619/">PaperCut（Security Online）</a> ／ <a href="https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers">同（Field Effect）</a> ／ <a href="https://osv.dev/vulnerability/CVE-2026-52728">GenericObject（OSV）</a> ／ <a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442">Exchange（Microsoft）</a> ／ <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2104141">Google Trust Services（Bugzilla）</a></li>
+    <li>読んだもの：<a href="https://github.com/CVEProject/cvelistV5">CVE の公式データ</a> ／ <a href="https://github.com/cisagov/kev-data">CISA の悪用済みの一覧（12/29 の版）</a> ／ <a href="https://github.com/openssl/release-metadata/blob/main/secadv/20261229.txt">OpenSSL の告知</a> ／ <a href="https://github.com/corydolphin/flask-cors/blob/main/CHANGELOG.md">Flask-CORS の変更履歴</a> ／ <a href="https://www.npmjs.com/package/vite-plus">vite-plus（npm）</a> ／ <a href="https://www.npmjs.com/package/tar">tar（npm）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
