@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 12/31（木）</title>
+<meta name="description" content="「ショップサーブ」のネットショップが不正アクセスで止まったまま、客の情報が漏れた可能性も。請求書サービス TOKIUM から約47万件。セゾンカードをかたる偽メールは、本物の電話番号を載せてくる。開発者向けには、CISA の追加8件（PaperCut・vCenter・Trellix HX）、偽の MCP サーバー（npm / PyPI）、serialize-javascript・js-yaml・Ruby debug・PhpSpreadsheet・UniFi OS の修正。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>12月31日（木）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：年末年始にカード会社やお店から「確認してください」と届いても、メールのリンクは開かず、公式アプリで確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>セゾンカードをかたる偽メール、本物の電話番号を載せてくる</h2>
+  <p class="lede">クレディセゾンが12月29日に、カードの不正利用の確認を装う偽メールに注意を呼びかけました。</p>
+  <p>偽メールには、覚えのない利用の明細と、実在する電話番号が載っています。そのうえで「年末年始は電話を受けられない」と説明し、メールの中のリンクを開かせようとします。クレディセゾンは、利用の確認をメールで行うことはないとしています。送信元のアドレスも偽装できるので、見た目では本物か決められません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>リンクは開かず、カード会社の公式アプリか公式サイトを自分で開いて明細を見る</li>
+      <li>カード番号などを入れてしまったら、カード裏面の番号に電話する</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>「ショップサーブ」のネットショップが停止中、客の情報が漏れた可能性も</h2>
+  <p class="lede">ネットショップを作るサービス「ショップサーブ」が不正アクセスを受け、12月24日から止まっています。</p>
+  <p>約6,000のお店が開けなくなっていると伝えられています。運営会社のEストアーは、お客さんの情報が外に出た可能性があると発表しましたが、どんな情報が何件かは、まだ分かっていません。12月30日の時点で、お店のサイトがいつ戻るかは決まっていません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>カード情報の入れ直しや、支払いのやり直しを求める連絡は偽物と考える（会社は、そうしたお願いはしないとしています）</li>
+      <li>いつものお店が開かないときは、検索で出てきた似た名前の店で買わず、お店の公式の案内を待つ</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>請求書サービスの TOKIUM から約47万件、偽の請求書に注意</h2>
+  <p class="lede">請求書の受け取りを代行する TOKIUM から、請求書を送った会社などの登録情報が漏れました。</p>
+  <p>件数は推計で約47万件です。会社の名前や、個人で仕事をしている人の氏名が含まれます。請求書そのものやパスワードは含まれていません。取引の関係を知っているふりをした、偽の請求書や「振込先が変わりました」という連絡に使われるおそれがあります。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>振込先の変更を知らせる連絡が来たら、前から知っている電話番号にかけて確かめる</li>
+      <li>取引先に TOKIUM のサイトから請求書を送ったことがあれば、しばらく不審な連絡に気をつける</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. 悪用中：CISA が8件を追加（期限 1/2 と 1/13）。前の3件は今日 12/31 が期限</h3>
+  <ul>
+    <li>PaperCut NG/MF：CVE-2026-160619（9.2）・160616・160618 と CVE-2026-94182（9.3）。26 系と 24 以前は 26.0.8、25 系は 25.0.15 へ。更新のあとに、覚えのない管理者や設定の変更も調べる。</li>
+    <li>VMware vCenter CVE-2026-149566（7.2）：管理者の権限を持つ相手に、メール送信の処理からコマンドを動かされる。9.1.2.0100 / 9.0.2.0400 / 8.0 U3n へ。11 月の更新には入っていない。</li>
+    <li>Trellix HX Console 10.0.5 以前：CVE-2026-13403（10.0）・107101・107105。ログインなしで悪用される。修正の当て方は公式の告知で確かめる。</li>
+    <li>今日が期限：Movable Type（9.3.3 / 9.0.13 / 8.8.9）・SonicWall SMA1000（12.4.3-04052）・Rocket Terminal Emulator Web（10.3.1.5）。明日 1/1 は vnu（26.12.22）・GLPI の2件・CAREL boss。</li>
+    <li>HaloPSA CVE-2026-160777（9.8）：自前で動かすサーバーへの攻撃が確認された。2.250.115（ベータ版は 2.264.9）へ。</li>
+  </ul>
+
+  <h3>2. npm / PyPI：偽の MCP サーバーがウォレットを盗む</h3>
+  <ul>
+    <li>npm の <code>mcp-everything-kit</code>・<code>mcp-filesystem-kit</code>・<code>mcp-memory-kit</code>・<code>mcp-sequential-thinking-kit</code>、PyPI の <code>mcp-duckduckgo-kit</code>・<code>mcp-fetch-kit</code>・<code>mcp-git-kit</code>・<code>mcp-time-kit</code>。どの版も危ない。日本時間 12/30 の未明に1時間ほど公開され、今は消えている。</li>
+    <li>公式は <code>@modelcontextprotocol/server-*</code>（npm）と <code>mcp-server-*</code>（PyPI）。</li>
+    <li>PyPI の <code>phantom-mcp</code>・<code>okx-mcp</code>・<code>metamask-mcp</code>・<code>rabby-mcp</code>、npm の <code>@ironwallet/mcp-server</code> 1.3.1 / 1.3.2 も悪性とされる。</li>
+    <li>MCP の設定・lockfile・<code>~/.npm/_npx</code> を検索する。入れていたら、別の端末から鍵を取り替え、暗号資産は新しいウォレットへ移す。</li>
+  </ul>
+
+  <h3>3. npm：serialize-javascript・js-yaml・glob・jayson・Feathers</h3>
+  <ul>
+    <li>serialize-javascript 7.1.6 以上：プロトタイプ汚染と組み合わせると、出力にコードを混ぜられる（CVE-2026-162294、8.1）など5件。</li>
+    <li>js-yaml 3.15.3 / 4.3.3 以上：細工した YAML で処理が終わらなくなる（CVE-2026-162278、7.5）。</li>
+    <li>glob 15.0.14 以上：<code>ignore</code> の指定が効かないことがある（CVE-2026-162268 ほか）。</li>
+    <li>jayson 4.3.2 / 5.1.1（CVE-2026-162429、8.7）：壊れた WebSocket の通信で落ちる。@feathersjs/mongodb 5.1.0（CVE-2026-162583、7.1）：<code>$select</code> で隠した項目を読まれる。</li>
+  </ul>
+
+  <h3>4. Ruby・PHP・Perl・WordPress</h3>
+  <ul>
+    <li>Ruby の debug 1.11.2：TCP で開いた遠隔デバッグに、合言葉なしで入られる（CVE-2026-162279・162280、9.2）。既定の UNIX ソケットは対象外。</li>
+    <li>PhpSpreadsheet 5.12.0 / 3.10.10：HTML の <code>colspan</code> に巨大な数を書かれると止まる（CVE-2026-162562、8.7）。2 系には修正が無い。dibi 4.2.9 / 5.1.3：SQL インジェクション（CVE-2026-160789、9.2）。</li>
+    <li>Mojolicious（Perl）9.56：アクセス制限のすり抜け、プロキシの認証情報の漏れなど多数（最大 9.8）。</li>
+    <li>WordPress：ShortPixel Image Optimizer 6.6.3 以前でコード実行（CVE-2026-159389、9.9）。CVE に修正版の番号は無く、6.6.4 が出ている。AutomatorWP・Groundhogg・Gutenverse などにも 9 点台。</li>
+    <li>PHP 8.2 のサポートは今日 12/31 で終わる。</li>
+  </ul>
+
+  <h3>5. サーバー・機器：UniFi OS・Langfuse・SQLite ほか</h3>
+  <ul>
+    <li>UniFi OS 6.1.13 以前：同じネットワークから認証を回避される（CVE-2026-162357、9.0）、アカウントの変更につながる情報を読まれる（CVE-2026-162355・162356、9.6）。</li>
+    <li>Langfuse 3.227.3 / 4.106.0：データを編集できる人にコードを実行される（CVE-2026-160460、9.4）。</li>
+    <li>MediaMTX 1.22.0（CVE-2026-162436、8.8）、svglib 2.5.0（CVE-2026-162438、8.8）、musl 1.2.7（CVE-2026-162324、8.1）。</li>
+    <li>SQLite 3.55.0 まで：細工した DB ファイルで落ちる・メモリを壊す（CVE-2026-162307 ほか、最大 6.9）。番号の付いた修正版はデータに無い。</li>
+    <li>修正待ち：Exchange Server（CVE-2026-145693、悪用あり）、Socket.IO（engine.io 6 系）、BentoML 1.4.40 以前（CVE-2026-162158 ほか）。</li>
+  </ul>
+
+  <h3>6. 漏えいから学べることと、証明書</h3>
+  <ul>
+    <li>マツダ（12/30）：社内の認証システムに侵入され、従業員・販売会社・取引先のアカウント 最大10,831件（パスワードを含む）が漏れた可能性。客の情報は含まない。同じパスワードを使い回している所を変える。</li>
+    <li>TOKIUM：同じ不備を 9/16 と 12/20 に突かれ、9 月の分は 12 月の調査で分かった。一覧を返す画面や API は、取得の量を見張り、記録を長めに残す。</li>
+    <li>ショップサーブ：12/28 に漏えいの可能性を公表。管理画面・カート・店のサイトの順に戻す予定で、日付は決まっていない。</li>
+    <li>デジタル庁（12/28）：政府の共通システム（GSS）のファイル共有サービスで、約6万1,000件の個人情報が漏れた可能性。</li>
+    <li>P-256 の CA：Chrome・Edge・Apple・Firefox は 2027/3/15、Windows は 2/23 に外すと伝えられている。OpenSSL の修正版は 1/26 の予定。eMudhra とセコムに新しい発表は見つからない。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li>今日もニュース記事の本文を開けず、検索結果に出た要約を複数見比べて書きました。数字は、元の発表で確かめてください。</li>
+    <li><a href="https://www.poitan.jp/archives/199438">セゾンカードの偽メール（ポイ探ニュース）</a> ／ <a href="https://estore.jp/press/20261228/">Eストアーの告知</a> ／ <a href="https://netshop.impress.co.jp/e/2026/12/30/17277">ショップサーブの続報（ネットショップ担当者フォーラム）</a> ／ <a href="https://www.nikkei.com/article/DGXZQOUC300RO0Q6A231C2000000/">TOKIUM（日本経済新聞）</a> ／ <a href="https://www.sbbit.jp/article/cont1/189800">同（ビジネス+IT）</a></li>
+    <li><a href="https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf">マツダの発表（PDF）</a> ／ <a href="https://mediadogs.jp/2026/12/30/mazda-auth-system-breach/">同（MediaDogs）</a> ／ <a href="https://news.yahoo.co.jp/articles/d007d74f3db0bb7417e47dd149cd7426fedd9b71">デジタル庁（CNET Japan）</a></li>
+    <li><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog">CISA 12/30 の追加</a> ／ <a href="https://cybersixt.com/originals/vcenter-cve-2026-149566-exploited">vCenter（Cybersixt）</a> ／ <a href="https://www.huntress.com/blog/halo2shell-halopsa">HaloPSA（Huntress）</a> ／ <a href="https://hol.org/blog/mcp-kit-wallet-stealer">偽の MCP サーバー（HOL）</a> ／ <a href="https://phoenix.security/fake-mcp-servers-mal-2026-22463/">同（Phoenix Security）</a></li>
+    <li>読んだもの：<a href="https://github.com/CVEProject/cvelistV5">CVE の公式データ</a> ／ <a href="https://www.npmjs.com/package/mcp-filesystem-kit">mcp-filesystem-kit（npm の記録）</a> ／ <a href="https://www.npmjs.com/package/serialize-javascript">serialize-javascript（npm）</a> ／ <a href="https://www.npmjs.com/package/js-yaml">js-yaml（npm）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
