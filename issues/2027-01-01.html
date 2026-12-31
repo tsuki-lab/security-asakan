@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 1/1（金）</title>
+<meta name="description" content="シャープの公式通販で約19万8千人、本の通販バリューブックスで約6万7千人の情報が漏えい。葬儀の保険のベル少額短期保険でも延べ約9万6千人分のおそれ。お正月の「お年玉」「配送」メールに注意。開発者向けには、ZeroTier への侵入、CISA の追加（HaloPSA）、PyPI の偽のウォレット用 MCP サーバー、Craft CMS・Puma・OAuth2 Proxy・Elementor の修正。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>1月1日（金）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：お正月に届く「お年玉」「当選」「お荷物」の連絡は、リンクを開かず、いつもの公式アプリで確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>シャープとバリューブックスの通販で、お客さんの情報が漏えい</h2>
+  <p class="lede">シャープの公式通販「COCORO STORE」で約19万8千人、本の通販「バリューブックス」で約6万7千人の情報が漏れました。</p>
+  <p>シャープは、応募やアンケートのフォームが不正アクセスを受けました。氏名・住所・電話番号・生年月日などで、退会した人も含むと伝えられています。バリューブックスは、氏名や住所に加えて注文の内容も漏れました。どちらも、カード番号とパスワードは含まれていないと説明されています。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>シャープやバリューブックス、配送会社を名乗る連絡が来ても、リンクは開かず公式サイトを自分で開いて確かめる</li>
+      <li>注文した本の名前を知っている相手でも、本物とは限らないと考える</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>葬儀の保険「ベル少額短期保険」で、延べ約9万6千人分が漏れたおそれ</h2>
+  <p class="lede">葬儀に備える保険の会社、ベル少額短期保険が不正アクセスを受けました。</p>
+  <p>契約した人のほか、保険の対象の人や受取人も含まれます。住所・生年月日・契約の金額などで、解約した人の分もあります。会社からのお知らせは、1月4日から順に郵便で届く予定です。高齢の家族が契約していることもあるので、伝えておくと安心です。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>家族に契約している人がいれば、「保険の返金」「手続きが必要」という電話やメールに注意するよう伝える</li>
+      <li>口座番号や暗証番号を聞かれたら答えず、契約の書類に書いてある番号にかけ直す</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>お正月の「お年玉」「当選」「お荷物」メールに注意</h2>
+  <p class="lede">年末年始は、偽のメールやSMS、偽のアプリが増える時期です。</p>
+  <p>ドコモが12月23日に注意を呼びかけました。12月30日には、Amazon・VISA・イオンカードをかたるメールも見つかっています。以前には、PayPay の「お年玉」を装って偽サイトに誘い込む手口もありました。「安全対策のため」と言って、偽のアプリを入れさせるメールもあります。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>キャンペーンや荷物のことは、リンクからでなく公式アプリで確かめる</li>
+      <li>アプリは App Store か Google Play からだけ入れる</li>
+      <li>カード番号を入れてしまったら、カード裏面の番号に電話する</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. ZeroTier に侵入。ネットワークの作り直しが勧められている</h3>
+  <ul>
+    <li>12/18〜22 に、旧版の管理画面 Legacy Central の未知の欠陥を突かれたとみられる。社内のネットワーク・データベース・一部の請求の情報に届き、ソースコードにも届いた可能性がある。</li>
+    <li>ZeroTier が動かすコントローラーの鍵は、見られた証拠は無いが否定もできないとしている。鍵があれば、知らない端末を加えられる。</li>
+    <li>やること：新しいネットワークを作って全部の端末を移し、二段階認証を設定し直す。端末と管理者の一覧も確かめる。自前のコントローラーと ZeroTier One は影響なしとされる。</li>
+  </ul>
+
+  <h3>2. 悪用中：CISA が HaloPSA を追加。期限は 1/1〜1/3 に集中</h3>
+  <ul>
+    <li>HaloPSA CVE-2026-160777（9.8、期限 1/3）：2.250.115（ベータ版は 2.264.9）へ。更新のあとに侵入の跡も調べる。</li>
+    <li>今日 1/1：vnu（26.12.22）・GLPI の2件・CAREL boss。</li>
+    <li>明日 1/2：PaperCut の CVE-2026-160619・94182（26.0.8 / 25.0.15）、vCenter の CVE-2026-149566、Trellix HX の3件。PaperCut の 160616・160618 は 1/13。</li>
+  </ul>
+
+  <h3>3. PyPI：偽のウォレット用 MCP サーバーが計15個に</h3>
+  <ul>
+    <li>新しく分かった名前：<code>evm-mcp</code>・<code>evm-wallet-mcp</code>・<code>mcp-wallet</code>・<code>mcp-wallet-kit</code>・<code>chain-wallet-mcp</code>・<code>coinbase-mcp</code>・<code>trustwallet-mcp</code>・<code>phantom-wallet-mcp</code>。前号の <code>phantom-mcp</code>・<code>okx-mcp</code>・<code>metamask-mcp</code>・<code>rabby-mcp</code> と同じ流れ。どれも PyPI からは消えている。</li>
+    <li>入れるだけ、または import するだけで、ウォレット・SSH の鍵・クラウドの鍵・<code>.env</code> を ntfy.sh へ送る。コピーした送金先のアドレスも書き換える。</li>
+    <li>lockfile・コンテナのイメージ・MCP の設定を検索する。入れていたら、別の端末から鍵を取り替える。npm の同名のパッケージは別物のことがある。</li>
+  </ul>
+
+  <h3>4. Craft CMS・Puma・WordPress</h3>
+  <ul>
+    <li>Craft CMS 5.12.9 / 6.0.0-beta.7：GraphQL からログインなしでコードを実行される（CVE-2026-163604、9.8）。すぐ上げられなければ、公開スキーマを切る。</li>
+    <li>Puma 8.2.1 / 8.1.5 / 8.0.6 / 7.2.5：ほかの客の処理を止められるなど13件（最大 8.7、CVE-2026-162791 ほか）。</li>
+    <li>WordPress：Elementor 4.4.5（CVE-2026-109880、8.8 ほか）、LiteSpeed Cache 7.9.6、MasterStudy LMS 3.7.62、Cost Calculator Builder 4.0.22、WS Form LITE 1.12.28、Calculated Fields Form 5.6.1.9。</li>
+    <li>PHP 8.2 のサポートは 12/31 で終わった。</li>
+  </ul>
+
+  <h3>5. 認証まわりとサーバー</h3>
+  <ul>
+    <li>OAuth2 Proxy 7.15.5：<code>--skip-auth-route</code> などを使っていると、認証をすり抜けられる（CVE-2026-162896、9.3）。</li>
+    <li>haproxy-auth-request（コミット a6dada1 以降）：客が送ったヘッダーが残り、別人になりすませる（CVE-2026-162897、8.6）。</li>
+    <li>LibreChat 0.9.0（CVE-2026-162891、9.3）、Semaphore UI 2.20.23（CVE-2026-162888、9.1）。Dolibarr 24.0.4 まで（CVE-2026-162901、9.2）は、修正版の番号がデータに無い。</li>
+    <li>Kroki 0.37.1：初期設定の公式イメージで、ログインなしにコマンドを動かされる（CVE-2026-162920、9.8）。</li>
+    <li>Dokploy 0.31.1（CVE-2026-163475 ほか、8.6）、CyberPanel 3.0.9（CVE-2027-21409・21410、8.8）、Weaviate 1.39.3（CVE-2026-162908、8.5）。Asterisk 24.0.0 まで（CVE-2026-162887、8.8）は修正版が書かれていない。</li>
+    <li>Perl：Cpanel::JSON::XS 4.84、JSON::PP 4.19、libnet 3.19。</li>
+    <li>修正待ち：Exchange Server（CVE-2026-145693、悪用あり）、Socket.IO（engine.io 6 系）、orjson。</li>
+  </ul>
+
+  <h3>6. 漏えいから学べることと、証明書</h3>
+  <ul>
+    <li>バリューブックス：会員 66,587名・注文 134,877件。12/12 の侵入に 12/29 に気づいた。ベル少額短期保険も、10/20 と 11/29 の読み取りが 12 月末の調査で分かった。大量の読み取りに気づける見張りと、長めの記録が要る。</li>
+    <li>プエンテ：7つのサービスで 263名分のおそれ。権限の設定の不備を突かれ、管理者の権限も取られた。</li>
+    <li>ショップサーブ：管理画面の再開目標が 1/3 に延びた。漏れた項目と件数は未公表。</li>
+    <li>P-256 の CA：Chrome・Edge・Apple・Firefox は 2027/3/15、Windows は 2/23 に外すと伝えられている。OpenSSL の修正版は 1/26 の予定。eMudhra とセコムに新しい発表は見つからない。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li>今日もニュース記事の本文を開けず、検索結果に出た要約を複数見比べて書きました。数字は、元の発表で確かめてください。</li>
+    <li><a href="https://corporate.jp.sharp/info/notices/261229-a.html">シャープの告知</a> ／ <a href="https://smhn.info/202612-sharp-cocoro-store-data-breach-198466-people-former-members">同（すまほん!!）</a> ／ <a href="https://www.valuebooks.jp/notice/20261230">バリューブックスの告知</a> ／ <a href="https://www.prsol.cc/2026/12/31/valuebooks-sales-system-breach-66587-analysis/">同（PRSOL:CC）</a> ／ <a href="https://ufocatch.com/document/TD2026123000053">ベル少額短期保険（鎌倉新書の開示）</a> ／ <a href="https://www.prsol.cc/2026/12/31/bell-shotan-breach-96000-insurance-data-analysis/">同（PRSOL:CC）</a></li>
+    <li><a href="https://www.docomo.ne.jp/info/notice/page/261223_00.html">ドコモの注意喚起</a> ／ <a href="https://phishing.jp/phishing/">偽メールの一覧（フィッシングJP）</a> ／ <a href="https://www.antiphishing.jp/news/alert/apcmal_20261204.html">偽の対策アプリ（フィッシング対策協議会）</a> ／ <a href="https://www.itmedia.co.jp/news/articles/2412/05/news142.html">PayPay をかたる例（ITmedia、2024年）</a></li>
+    <li><a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html">ZeroTier（The Hacker News）</a> ／ <a href="https://www.scworld.com/brief/zerotier-discloses-security-breach-involving-potential-exposure-of-controller-keys">同（SC World）</a> ／ <a href="https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves">偽のウォレット用 MCP（SafeDep）</a> ／ <a href="https://hol.org/blog/wallet-context-protocol-fake-wallet-mcp-servers">同（HOL）</a> ／ <a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog">CISA 12/31 の追加</a> ／ <a href="https://prtimes.com/main/html/rd/p/000000094.000161935.html">プエンテの発表</a> ／ <a href="https://news.yahoo.co.jp/articles/c8aa465579dc6096978360613f80d4dfe5e159a9">ショップサーブの延期（ネットショップ担当者フォーラム）</a></li>
+    <li>読んだもの：<a href="https://github.com/CVEProject/cvelistV5">CVE の公式データ</a> ／ <a href="https://github.com/cisagov/kev-data">CISA の悪用済みの一覧（GitHub の写し）</a> ／ <a href="https://github.com/craftcms/cms/blob/5.x/CHANGELOG.md">Craft CMS の変更履歴</a> ／ <a href="https://rubygems.org/gems/puma">Puma（RubyGems）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
