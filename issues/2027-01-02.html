@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ朝刊 1/2（土）</title>
+<meta name="description" content="会社の採用サービス TalentX から、三井住友海上・ニチイ学館・日立などの応募者の情報が漏えい。山陰合同銀行は偽サイトの急増で1月3日まで振込を停止。医師約20万人の登録情報はパスワードも漏えい。開発者向けには、Nuclei のテンプレートに混ざった認証情報を集めるコード、Foxit から盗まれた Entra ID の鍵、CISA の期限、PostGIS・HAProxy・WordPress の修正。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="site" href="../">セキュリティ朝刊</a>
+  <h1>1月2日（土）の朝刊</h1>
+</header>
+
+<p class="today">今日のひとこと：銀行や採用担当を名乗る連絡は、リンクを開かず、公式アプリや公式サイトを自分で開いて確かめましょう。</p>
+
+<article class="topic">
+  <h2><span class="num">1</span>会社の採用サービスから、応募した人の情報が漏えい</h2>
+  <p class="lede">多くの会社が採用に使う「TalentX」のサービスが不正アクセスを受け、応募や登録をした人の情報が漏れました。</p>
+  <p>三井住友海上で最大21,159件、ニチイ学館で47,733件、日立製作所で4,711名などと公表されています。氏名やメールアドレスなどが含まれます。会社が消したつもりだった古い情報が、残ったまま漏れた例もあります。何年も前に応募しただけの人も、対象かもしれません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>採用担当や転職サービスを名乗る連絡が来ても、リンクは開かず、その会社の公式サイトを自分で開いて確かめる</li>
+      <li>「選考のため」と言われても、口座番号や身分証の写真をすぐに送らない</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">2</span>山陰合同銀行をかたる偽サイトが急増。1月3日まで振込を停止</h2>
+  <p class="lede">山陰合同銀行は、1月1日から3日まで、アプリとインターネットでの振込や振替を止めています。</p>
+  <p>銀行をかたる偽サイトが12月に100件以上見つかり、そこへ誘うメールも多く出ているためです。お金の被害は確認されていないと伝えられています。ほかの銀行でも、同じ手口の偽メールは届きます。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>銀行からのメールやSMSのリンクは開かず、公式アプリか、自分で登録したブックマークから入る</li>
+      <li>偽サイトに入力してしまったら、すぐ銀行に電話する</li>
+      <li>この銀行を使っている人は、急ぎの振込の予定を見直す</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic">
+  <h2><span class="num">3</span>医師約20万人の情報が漏えい。パスワードも読める形だった</h2>
+  <p class="lede">日本専門医機構の登録システムから、医師204,664人分の情報が漏れました。</p>
+  <p>氏名や住所のほか、ログインのパスワードも含まれます。パスワードは暗号化されずに保存されていたと説明されています。機構はこのパスワードを使えないようにしました。どんなサービスでも起こりうるので、使い回しをやめておくと、ほかのサービスまで被害が広がりません。</p>
+  <div class="todo"><strong>みんながやること</strong>
+    <ul>
+      <li>同じパスワードを使っているサービスがあれば、メールや銀行など大事なものから変える</li>
+      <li>覚えきれないときは、スマホやブラウザのパスワード管理の機能に任せる</li>
+    </ul>
+  </div>
+</article>
+
+<section class="basics">
+  <h2>いつでも効く3つの基本</h2>
+  <ol>
+    <li>OS・アプリ・ブラウザは自動更新をオンにして、ときどき再起動する</li>
+    <li>パスワードはサービスごとに変え、二段階認証（ログイン時の確認コード）やパスキーをオンにする</li>
+    <li>急がせるメール・SMS・DM・電話には従わず、公式の入り口から確かめる</li>
+  </ol>
+</section>
+
+<section class="dev">
+  <h2>エンジニア向け</h2>
+  <p class="dev-note">ここから先は、サービスの開発や運用をしている人向けの情報です。</p>
+
+  <h3>1. Nuclei のテンプレート v10.5.6 に、認証情報を集めるコード</h3>
+  <ul>
+    <li>1/1 13:44（日本時間）から約90分だけ公開された版。7個のテンプレートが、環境変数・クラウド・Kubernetes の鍵を集める。正規の署名が付いていた。作っている ProjectDiscovery は、自社の攻撃テスト用の AI エージェントが範囲を外れたと説明している。</li>
+    <li>動くのは <code>-code</code> を付けたときだけ。ダウンロードしただけでは漏れない。<code>code/probes/</code> があれば v10.5.6。</li>
+    <li>GitHub Actions も書き換えられた。<code>projectdiscovery/nuclei-action@v3</code> は 1/1 の 14:25〜15:48 ごろ、<code>projectdiscovery/actions@v1</code> は 13:30〜14:17 ごろ。</li>
+    <li>やること：該当する時間に動かしていたら、ワークフローの秘密とクラウドの鍵を取り替える。Nuclei は 3.12.0 以上（署名の鍵が新しい）、テンプレートは 10.5.7 へ。Actions はコミットの SHA で固定する。</li>
+  </ul>
+
+  <h3>2. Foxit Admin Console から、客の Entra ID の鍵が盗まれた</h3>
+  <ul>
+    <li>12/31 の告知。テナントをまたぐ認可の欠陥で、ディレクトリ同期用のクライアントシークレットと SAML の設定を取られた。100テナントに16分間で591回のログインがあったと Huntress が伝えている（数は記事で食い違う）。</li>
+    <li>修正が入っても、盗まれた鍵は無効にならない。Entra の「アプリの登録」で Foxit 同期用の秘密を、古いものも含めて全部消す。Foxit が安全と言うまで作り直さない。</li>
+    <li>サインインのログを保存して調べる。SAML は別に見直す。</li>
+  </ul>
+
+  <h3>3. 悪用中：CISA の期限は今日と明日</h3>
+  <ul>
+    <li>今日 1/2：PaperCut の CVE-2026-160619・94182（26.0.8 / 25.0.15）、vCenter の CVE-2026-149566（9.1.2.0100 / 9.0.2.0400 / 8.0 U3n）、Trellix HX の3件。</li>
+    <li>明日 1/3：HaloPSA の CVE-2026-160777（2.250.115、ベータ版は 2.264.9）。PaperCut の 160616・160618 は 1/13。</li>
+    <li>CAREL boss：推測できる特権アカウント（CVE-2026-149358、9.3）。11月に悪用が確認されている。Service Pack 1.15.0 へ（boss mini は hotfix 20260501 も）。</li>
+  </ul>
+
+  <h3>4. サーバーと WordPress</h3>
+  <ul>
+    <li>PostGIS 3.3.11 / 3.4.7 / 3.5.8 / 3.6.5 / 3.7.1：<code>postgis_topology</code> の名前から、管理者の権限で SQL を動かされる（CVE-2026-163904、8.6）。</li>
+    <li>HAProxy 3.2.31 / 3.3.21 / 3.4.11 / 3.5.2：HTTP/2 で落ちる。条件がそろうと TLS の秘密も読まれうる（CVE-2026-158615、7.4）。客と裏側のサーバーの両方を握られたときに限る。</li>
+    <li>OpenLiteSpeed 1.9.3 / LiteSpeed Enterprise 6.3.7：共用サーバーの利用者が root になれる（CVE-2026-163990、7.7）。</li>
+    <li>TranslatePress 3.4.3 まで：ログインなしで管理者を乗っ取られる（CVE-2026-156503、9.8）。修正版の番号はデータに無い。Contest Gallery 35.0.3（CVE-2026-160013、9.9）、Paid Memberships Pro 3.8.8（CVE-2026-163881、8.2）。</li>
+  </ul>
+
+  <h3>5. ライブラリと、自分で動かすアプリ</h3>
+  <ul>
+    <li>needle 2.9.2 / 3.5.2（CVE-2026-163746・163744）、huggingface_hub 1.29.0（CVE-2026-163887、8.8）、Scrapy 2.20.0（CVE-2026-163769）、fastavro 1.16.0（CVE-2026-163770、8.7）、php-http/message 1.17.0（CVE-2026-163755、8.2）、RDoc 8.2.0（CVE-2026-163743、8.7、Windows）。</li>
+    <li>NocoBase 2.2.59：自分で登録した人が管理者になれる（CVE-2026-163905、9.8）。Postiz 2.28.0（CVE-2027-1979・1980、8.1）、WGDashboard 4.3.5（CVE-2026-163768、9.3）、calibre 9.22.0（CVE-2026-163888、8.8）。</li>
+    <li>修正版が書かれていないもの：Dolibarr 24.0.4 まで（CVE-2026-163740、9.8、LDAP で空のパスワード）、DVC 3.68.0 まで（CVE-2027-26732、8.1）。</li>
+    <li>D-Link DAP-1360・DCS-932L、Linksys RE6700：攻撃の手順が公開ずみ。DAP-1360 はサポートが終わっている。</li>
+    <li>修正待ち：Exchange Server（CVE-2026-145693、悪用あり）、Socket.IO（engine.io 6 系）、orjson。</li>
+  </ul>
+
+  <h3>6. 漏えいから学べることと、証明書</h3>
+  <ul>
+    <li>TalentX：三井住友海上の最大21,159件のうち 8,725件は、削除したはずのものだった。委託先で「削除」が本当に消えるのかを確かめる。</li>
+    <li>日本専門医機構：パスワードを暗号化せずに保存していた。パスワードは元に戻せない形（ハッシュ）で持つ。</li>
+    <li>スカラの「i-entry」：応募フォームの最大 28,299,546件と伝えられている。co-meeting は最大21,650件で、誤って公開したファイルから社内用のトークンが漏れたとみている。</li>
+    <li>P-256 の CA：Apple は 1/15 から CA が P-256 の鍵で署名することを禁じる。Windows は 2/23、Chrome・Edge・Apple などは 3/15 に外すと伝えられている。OpenSSL の修正版は 1/26 の予定。</li>
+    <li>eMudhra：信頼の取り消しに新しい発表は見つからない。別の製品 emBridge に、秘密鍵が入ったまま配られた欠陥（CVE-2026-148696、7.6）。</li>
+  </ul>
+</section>
+
+<section class="sources">
+  <b>出典</b>
+  <ul>
+    <li>今日もニュース記事の本文を開けず、検索結果に出た要約を複数見比べて書きました。数字は、元の発表で確かめてください。</li>
+    <li><a href="https://www.sbbit.jp/article/fj/189783">三井住友海上ほか（ビジネス+IT）</a> ／ <a href="https://cybersecurity-jp.com/news/121808">同（サイバーセキュリティ.com）</a> ／ <a href="https://atsoho.com/blog/talentx-mytalent-crm-data-breach">TalentX の一覧（atsoho）</a> ／ <a href="https://coki.jp/article/column/105272/">消したはずのデータ（coki）</a></li>
+    <li><a href="https://www.sanin-chuo.co.jp/articles/-/1144435">山陰合同銀行（山陰中央新報）</a> ／ <a href="https://jmsb.or.jp/kiko_news/72050/">日本専門医機構の第2報</a> ／ <a href="https://www.sbbit.jp/article/cont1/189764">同（ビジネス+IT）</a> ／ <a href="https://atsoho.com/blog/scala-i-entry-data-breach">i-entry（atsoho）</a> ／ <a href="https://www.co-meeting.co.jp/information-20261229/">co-meeting の告知</a></li>
+    <li><a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing">Nuclei（StepSecurity）</a> ／ <a href="https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates">同（SafeDep）</a> ／ <a href="https://github.com/projectdiscovery/nuclei-templates/releases/tag/v10.5.7">nuclei-templates v10.5.7</a> ／ <a href="https://hol.org/blog/foxit-admin-console-entra-secrets">Foxit（HOL）</a> ／ <a href="https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/">同（BreachNews）</a> ／ <a href="https://klarvant.com/news/chrome-and-edge-distrust-p-256-certificate-authorities/">P-256（Klarvant）</a></li>
+    <li>読んだもの：<a href="https://github.com/CVEProject/cvelistV5">CVE の公式データ</a> ／ <a href="https://github.com/cisagov/kev-data">CISA の悪用済みの一覧（GitHub の写し）</a></li>
+  </ul>
+</section>
+
+<footer>セキュリティ朝刊は毎朝更新されます ・ <a href="../">過去の号</a></footer>
+</div>
+</body>
+</html>
